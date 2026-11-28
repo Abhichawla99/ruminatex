@@ -110,7 +110,8 @@ export default function Page() {
       <GuideStudio title={`${studio} makes AI video ads, commercials and brand films with no shoot`}>
         <p>
           Every frame generated, your real logo and product set in the edit from your brand files, and a human editor on
-          every frame before delivery. See <Link href="/ai-commercial-production">AI commercial production</Link>.
+          every frame before delivery. How {studio} works as an{' '}
+          <Link href="/ai-commercial-production">AI commercial production company</Link>.
         </p>
       </GuideStudio>
 

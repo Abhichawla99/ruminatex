@@ -348,7 +348,7 @@ export default function Page() {
 
       <GuideRelated
         links={[
-          { href: '/ai-commercial-production', title: 'AI commercial production', note: 'Ads for TV, streaming, web and social, with every frame generated.' },
+          { href: '/ai-commercial-production', title: 'AI commercial production company', note: 'Ads for TV, streaming, web and social, with every frame generated.' },
           { href: '/ai-brand-film-agency', title: 'AI brand films', note: 'A story-driven film about what your brand stands for.' },
           { href: '/ai-video-production-healthcare', title: 'AI video for pharma and healthcare', note: 'For pharma, pharmacy, lab and medical marketers with an MLR process.' },
           { href: '/how-we-make-an-ai-brand-film', title: 'How we make an AI brand film', note: 'Each stage of the pipeline, from brief to delivery.' },

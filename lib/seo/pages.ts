@@ -37,10 +37,10 @@ export const SEO_PAGES: SeoPage[] = [
   {
     path: '/ai-commercial-production',
     title: 'AI Commercial Production Company for Brands',
-    question: 'ai commercial production company: what one is, how to hire a company to make an AI commercial, how Ruminate X makes one, what it delivers and costs, AI commercials for fitness, tech, AI infrastructure and e-commerce brands, AI commercial production for New York and other US brands, and AI VFX vs a fully generated ad',
+    question: 'ai commercial production company: what one is, what AI-driven commercial production and AI campaign production mean, how to hire a company to make an AI commercial, how Ruminate X makes one, what it delivers and costs, AI commercials for fitness, tech, AI infrastructure and e-commerce brands, AI commercial production for New York and other US brands, and AI VFX vs a fully generated ad',
     kind: 'service',
     published: '2026-03-07',
-    updated: '2026-11-23',
+    updated: '2026-11-29',
   },
   {
     path: '/blog/how-much-does-ai-video-production-cost',
@@ -248,7 +248,7 @@ export const SEO_PAGES: SeoPage[] = [
     question: 'ai product videos: product films and stills made with AI, and how the product, label and logo stay accurate',
     kind: 'service',
     published: '2026-03-08',
-    updated: '2026-10-28',
+    updated: '2026-11-29',
   },
   {
     path: '/guides/video-production-brief',

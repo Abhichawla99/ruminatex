@@ -24,7 +24,7 @@ const PAGE = {
   title: 'AI Product Videos and Stills for Brands',
   description: `${studio} makes AI product videos and stills for brands: the product reproduced from your real product images, every frame generated, and the label, logo and on-screen text set in the edit from your files. What a product video costs, where generated product shots go wrong, and the mock-up rule for product demos.`,
   published: '2026-03-08',
-  updated: '2026-10-28',
+  updated: '2026-11-29',
   keywords: [
     'ai product video production',
     'ai product videos',
@@ -87,10 +87,11 @@ export default function Page() {
 
       <GuideAnswer>
         <p>
-          An AI product video puts your product in generated scenes, light and motion, with no studio day or location
-          shoot. {studio}, an AI film studio in {SITE.city}, makes {visuals.plain} for brands: every frame generated with
-          AI, with the script, boards, edit, sound and grade done by people. The product is reproduced from your real
-          product images, and the label, logo and on-screen text are set in the edit from your own files, never generated.
+          {studio} is an AI film studio that makes AI product videos and stills ({visuals.plain}) for brands, with the
+          product reproduced from your real product images. An AI product video puts your product in generated scenes,
+          light and motion, with no studio day or location shoot: every frame is generated with AI, and the script,
+          boards, edit, sound and grade are done by people at {studio} in {SITE.city}. The label, logo and on-screen
+          text are set in the edit from your own files, never generated. {priceLine('product-visuals')}.
           {' '}{MARKETS.line}
         </p>
       </GuideAnswer>

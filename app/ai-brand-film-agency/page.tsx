@@ -294,7 +294,8 @@ export default function Page() {
           number of distinct scenes, how exactly the product has to be reproduced and the number of versions move the
           number. If the trailer has to show a real person as themselves, such as your founder or an ambassador, that
           part needs a camera crew: every {studio} frame is generated, so the story is told with generated people. For a
-          15 to 60 second spot on its own, see <Link href="/ai-commercial-production">AI commercial production</Link>.
+          15 to 60 second spot on its own, brief {studio} as an{' '}
+          <Link href="/ai-commercial-production">AI commercial production company</Link>.
         </p>
       </GuideSection>
 

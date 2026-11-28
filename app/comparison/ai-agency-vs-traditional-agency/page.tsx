@@ -148,7 +148,8 @@ export default function Page() {
       <GuideStudio title={`${studio} makes AI commercials and brand films with no shoot to book`}>
         <p>
           Every frame is generated, so the quote has no crew days, locations or reshoots in it, and people write, board,
-          edit, mix and grade every film. See <Link href="/ai-commercial-production">AI commercial production</Link> and{' '}
+          edit, mix and grade every film. See {studio} as an{' '}
+          <Link href="/ai-commercial-production">AI commercial production company</Link> and as a maker of{' '}
           <Link href="/ai-brand-film-agency">AI brand films</Link>.
         </p>
       </GuideStudio>
