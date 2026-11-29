@@ -231,7 +231,7 @@ export default function Page() {
       <GuideSection eyebrow="How it works" title="How a project runs from Calgary">
         <ol>
           <li>
-            <strong>Brief.</strong> What the film is for, who has to see it, where it runs and how long it can be.
+            <strong>Brief.</strong> What the film is for, who has to see it, where it runs and how long it can be.{' '}
             {studio} hands back a creative brief and a quote, and nothing is generated until you approve it.
           </li>
           <li>

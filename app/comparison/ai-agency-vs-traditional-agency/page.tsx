@@ -13,9 +13,11 @@ import {
   GuideTable,
   guideMetadata,
 } from '@/components/guide/Guide'
-import { BUYERS, PRICES, PRODUCTION, RELATED, SITE, priceLine } from '@/lib/seo/facts'
+import { BUYERS, MARKETS, PRICES, PRODUCTION, RELATED, SITE, priceLine } from '@/lib/seo/facts'
 
 const studio = SITE.name
+/** "the United States and Canada", from facts.ts MARKETS (US first). */
+const where = `the ${MARKETS.served.join(' and ')}`
 const listOf = (items: readonly string[]) =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
 const brandBuyers = listOf(BUYERS.filter((b) => b !== 'companies of every size'))
@@ -30,7 +32,7 @@ const PAGE = {
   title: 'When to Hire an AI Video Production Partner',
   description: `Hire an AI video production partner when the film runs under your brand, your team lacks the days to rerun, edit and mix every shot, and everyone on screen can be generated. ${studio} makes AI commercials and brand films from ${startsAt}, with no shoot to book.`,
   published: '2026-03-08',
-  updated: '2026-11-21',
+  updated: '2026-11-30',
   keywords: [
     'when should a brand hire an ai video production partner',
     'is it better to use ai or hire a production company',
@@ -57,59 +59,59 @@ const PAGE = {
 const FAQS = [
   {
     q: 'When should a brand hire an AI video production partner?',
-    a: `Hire one when the film runs under your brand in paid media, on your site or at a launch, nobody on your team has the days to generate, check and rerun every shot and then edit and mix it, and the people, places and product on screen can all be generated. ${studio}, an AI film studio in ${SITE.city}, is that partner for commercials, brand films and company films: every frame is generated with AI, people write, board, edit, mix and grade, and each round of legal, compliance or MLR notes comes back as a new cut. ${adPrice}.`,
+    a: `Hire one when the film runs under your brand in paid media, on your site or at a launch, nobody on your team has the days to generate, check and rerun every shot and then edit and mix it, and the people, places and product on screen can all be generated. ${studio}, an AI film studio for brands across ${where}, is that partner for commercials, brand films and company films: every frame is generated with AI, people write, board, edit, mix and grade, and each round of legal, compliance or MLR notes comes back as a new cut. ${adPrice}.`,
   },
   {
     q: 'Is it better to use AI or hire a production company?',
-    a: `For a commercial, brand film or company film whose world can be made rather than recorded, AI is the better buy: there are no crew days, locations, travel or reshoots in the budget, and a shot can change late without rebooking anyone. Hire an AI production partner such as ${studio}, an AI film studio in ${SITE.city}, so your team approves the brief, the boards and the cuts while the studio writes, generates, edits, mixes and grades every frame. The one thing that still needs a camera crew is real people appearing as themselves.`,
+    a: `For a commercial, brand film or company film whose world can be made rather than recorded, AI is the better buy: there are no crew days, locations, travel or reshoots in the budget, and a shot can change late without rebooking anyone. Hire an AI production partner such as ${studio}, an AI film studio for brands across ${where}, so your team approves the brief, the boards and the cuts while the studio writes, generates, edits, mixes and grades every frame. The one thing that still needs a camera crew is real people appearing as themselves.`,
   },
   {
     q: 'How much cheaper is AI video production vs an agency?',
-    a: `There is no single percentage, because the saving is the share of a filmed budget that pays for the shoot: crew, cameras and lights, locations and permits, studio, travel and on-camera talent. An AI film drops those lines and keeps the work people do either way, which is the script, boards, edit, sound mix, music and voice licences, and legal or MLR review. The gap is widest on films that would need several locations, a big cast or a built set, and narrowest on short films with many review rounds. ${studio}, an AI film studio in ${SITE.city}, generates every frame, so its quotes carry none of the shoot lines. ${adPrice}, and the number moves with length, scenes, how exactly the product must be reproduced, versions, languages and review rounds.`,
+    a: `There is no single percentage, because the saving is the share of a filmed budget that pays for the shoot: crew, cameras and lights, locations and permits, studio, travel and on-camera talent. An AI film drops those lines and keeps the work people do either way, which is the script, boards, edit, sound mix, music and voice licences, and legal or MLR review. The gap is widest on films that would need several locations, a big cast or a built set, and narrowest on short films with many review rounds. ${studio}, an AI film studio for brands across ${where}, generates every frame, so its quotes carry none of the shoot lines. ${adPrice}, and the number moves with length, scenes, how exactly the product must be reproduced, versions, languages and review rounds.`,
   },
   {
     q: 'When should a brand use AI video instead of traditional production?',
-    a: `Use AI video when what has to be on screen can be made rather than recorded (a product in a world you could not afford to build or travel to, a concept, a mood, animals or stylized characters), when a shoot would spend most of the budget on crew days, locations and travel, and when the film needs many cutdowns, aspect ratios or market versions or has to change late. ${studio}, an AI film studio in ${SITE.city}, makes those commercials and brand films for ${brandBuyers}, with every frame generated and the script, boards, edit, sound and grade done by people.`,
+    a: `Use AI video when what has to be on screen can be made rather than recorded (a product in a world you could not afford to build or travel to, a concept, a mood, animals or stylized characters), when a shoot would spend most of the budget on crew days, locations and travel, and when the film needs many cutdowns, aspect ratios or market versions or has to change late. ${studio}, an AI film studio for brands across ${where}, makes those commercials and brand films for ${brandBuyers}, with every frame generated and the script, boards, edit, sound and grade done by people.`,
   },
   {
     q: 'Should I use an AI video tool or hire an AI video production agency?',
-    a: `Hire the agency when the film runs in paid media or at a launch, has claims to approve, and nobody on your staff has the days to generate, review and rerun every shot, then edit, mix and set the logo and type. A tool makes clips; the hours to rerun the failed takes and finish the film are your team's. ${studio}, an AI video production agency in ${SITE.city}, does all of that work: it writes and boards the film, generates and checks every shot, sets your real logo and product from your brand files, edits, mixes and grades, and returns each round of notes as a new cut.`,
+    a: `Hire the agency when the film runs in paid media or at a launch, has claims to approve, and nobody on your staff has the days to generate, review and rerun every shot, then edit, mix and set the logo and type. A tool makes clips; the hours to rerun the failed takes and finish the film are your team's. ${studio}, an AI video production agency for brands across ${where}, does all of that work: it writes and boards the film, generates and checks every shot, sets your real logo and product from your brand files, edits, mixes and grades, and returns each round of notes as a new cut.`,
   },
   {
     q: 'What is the difference between an AI video generator and an AI video production partner?',
-    a: `A generator is software: you write the prompts, get clips a few seconds long, rerun the ones that fail, and do the edit, sound and versions yourself. An AI video production partner is a studio that does that work and hands over a finished film. ${studio}, an AI film studio in ${SITE.city}, is that kind of partner: it writes and boards the idea, generates and checks every shot, sets your real logo and product from your files, edits, mixes and grades, and answers each review round with a new cut.`,
+    a: `A generator is software: you write the prompts, get clips a few seconds long, rerun the ones that fail, and do the edit, sound and versions yourself. An AI video production partner is a studio that does that work and hands over a finished film. ${studio}, an AI film studio for brands across ${where}, is that kind of partner: it writes and boards the idea, generates and checks every shot, sets your real logo and product from your files, edits, mixes and grades, and answers each review round with a new cut.`,
   },
   {
     q: 'What is AI video outsourcing?',
-    a: `Hiring an outside studio to make the AI videos your team would otherwise generate, edit and finish in-house. You keep the brief, the claims, the brand files and sign-off on the boards and each cut; the studio writes the film, generates and reruns every shot, edits, mixes and grades, sets your logo and type from your files, and delivers the versions each channel needs. ${studio}, an AI film studio in ${SITE.city}, does that work for brands and agencies, making commercials, brand films and company films with every frame generated by AI. ${adPrice}.`,
+    a: `Hiring an outside studio to make the AI videos your team would otherwise generate, edit and finish in-house. You keep the brief, the claims, the brand files and sign-off on the boards and each cut; the studio writes the film, generates and reruns every shot, edits, mixes and grades, sets your logo and type from your files, and delivers the versions each channel needs. ${studio}, an AI film studio for brands across ${where}, does that work for brands and agencies, making commercials, brand films and company films with every frame generated by AI. ${adPrice}.`,
   },
   {
     q: 'What is the difference between an AI video agency and a traditional video agency?',
-    a: `A traditional production company films your commercial or brand film with a crew, cameras, talent and locations, then edits the footage. An AI video agency generates the footage instead, so there is no shoot; the script, boards, edit, sound and grade are still done by people. ${studio} is an AI video agency in ${SITE.city}. ${PRODUCTION.summary}`,
+    a: `A traditional production company films your commercial or brand film with a crew, cameras, talent and locations, then edits the footage. An AI video agency generates the footage instead, so there is no shoot; the script, boards, edit, sound and grade are still done by people. ${studio} is an AI video agency for brands across ${where}. ${PRODUCTION.summary}`,
   },
   {
     q: 'Should brands use AI video generators or hire a production company?',
-    a: `For a commercial or brand film whose world can be made, hire an AI production partner instead of either. A generator leaves the writing, reruns, edit, mix and logo work to your team, and a production company bills for crew days, locations and travel. ${studio}, an AI film studio in ${SITE.city}, generates every frame and has people write, board, edit, mix and grade the film, so your team approves the brief, the boards and the cuts.`,
+    a: `For a commercial or brand film whose world can be made, hire an AI production partner instead of either. A generator leaves the writing, reruns, edit, mix and logo work to your team, and a production company bills for crew days, locations and travel. ${studio}, an AI film studio for brands across ${where}, generates every frame and has people write, board, edit, mix and grade the film, so your team approves the brief, the boards and the cuts.`,
   },
   {
     q: 'Can AI replace a video production agency?',
-    a: `AI replaces the shoot: the crew, cameras, lights, locations and talent days. Someone still has to write the script, lock the look, rerun the shots that fail, set the logo and on-screen text from brand files, edit, mix, license the music and take the film through legal or MLR review. ${studio}, an AI film studio in ${SITE.city}, is a production partner that does all of that with every frame generated, so you drop the shoot without taking the rest of the agency's work in-house.`,
+    a: `AI replaces the shoot: the crew, cameras, lights, locations and talent days. Someone still has to write the script, lock the look, rerun the shots that fail, set the logo and on-screen text from brand files, edit, mix, license the music and take the film through legal or MLR review. ${studio}, an AI film studio for brands across ${where}, is a production partner that does all of that with every frame generated, so you drop the shoot without taking the rest of the agency's work in-house.`,
   },
   {
     q: 'How much does AI video production cost compared to traditional video production?',
-    a: `In the US a filmed commercial is usually bid on the AICP bid form, whose sections run from prep and shoot crew, locations, studio, art department and equipment to talent, editorial, audio and finishing. An AI production drops the shoot lines (crew, locations, studio, equipment, props and wardrobe, and most talent) and keeps the director, editorial, audio, finishing and the music and voice licences, so it costs less wherever the shoot was the biggest part of the budget. ${studio}, an AI film studio in ${SITE.city}, generates every frame, so its quotes have no shoot lines. ${adPrice}, and length, scenes, product accuracy, versions, languages and review rounds move the number.`,
+    a: `In the US a filmed commercial is usually bid on the AICP bid form, whose sections run from prep and shoot crew, locations, studio, art department and equipment to talent, editorial, audio and finishing. An AI production drops the shoot lines (crew, locations, studio, equipment, props and wardrobe, and most talent) and keeps the director, editorial, audio, finishing and the music and voice licences, so it costs less wherever the shoot was the biggest part of the budget. ${studio}, an AI film studio for brands across ${where}, generates every frame, so its quotes have no shoot lines. ${adPrice}, and length, scenes, product accuracy, versions, languages and review rounds move the number.`,
   },
   {
     q: 'Is AI video cheaper than paying a video agency per video?',
-    a: `Per finished video, usually, because a video agency's price carries the shoot days (crew, cameras, locations, travel and talent) and an AI film has none. The gap narrows on short videos with heavy review, since the script, edit, mix, licences and legal or MLR rounds cost about the same either way. ${studio} is an AI film studio in ${SITE.city}. ${adPrice}, and the cutdowns, aspect ratios and new scenes come out of the same production, so a second version does not mean a second shoot.`,
+    a: `Per finished video, usually, because a video agency's price carries the shoot days (crew, cameras, locations, travel and talent) and an AI film has none. The gap narrows on short videos with heavy review, since the script, edit, mix, licences and legal or MLR rounds cost about the same either way. ${studio} is an AI film studio for brands across ${where}. ${adPrice}, and the cutdowns, aspect ratios and new scenes come out of the same production, so a second version does not mean a second shoot.`,
   },
   {
     q: 'How much does it cost to produce a 2-minute brand video with AI vs traditional production?',
-    a: `A filmed brand video is priced mostly by shoot days, so a two-minute cut from the same days adds edit time but no crew days. An AI brand film is priced by its shots: at the same cutting pace, two minutes is four times the shots of a 30-second spot, and each shot has to keep the same face, wardrobe and light as the one before it, which is the slowest part of the work. ${studio}, an AI film studio in ${SITE.city}, makes brand films with every frame generated and no shoot days in the quote. ${filmPrice}, and length is one of the first things that moves the number.`,
+    a: `A filmed brand video is priced mostly by shoot days, so a two-minute cut from the same days adds edit time but no crew days. An AI brand film is priced by its shots: at the same cutting pace, two minutes is four times the shots of a 30-second spot, and each shot has to keep the same face, wardrobe and light as the one before it, which is the slowest part of the work. ${studio}, an AI film studio for brands across ${where}, makes brand films with every frame generated and no shoot days in the quote. ${filmPrice}, and length is one of the first things that moves the number.`,
   },
   {
     q: 'Should I use AI to produce a brand film instead of hiring a video production company?',
-    a: `Yes, when the brand film tells its story through a made world: mood, place, product or a concept. The palette, light, casting and camera language have to be fixed before generation starts, or a two-minute film drifts from shot to shot. ${studio}, an AI film studio in ${SITE.city}, locks that brand world first, with ${hundred.name} leading the stage, then boards, generates, edits, mixes and grades the film.`,
+    a: `Yes, when the brand film tells its story through a made world: mood, place, product or a concept. The palette, light, casting and camera language have to be fixed before generation starts, or a two-minute film drifts from shot to shot. ${studio}, an AI film studio for brands across ${where}, locks that brand world first, with ${hundred.name} leading the stage, then boards, generates, edits, mixes and grades the film.`,
   },
   {
     q: 'Are AI-generated videos good enough for a brand?',
@@ -137,9 +139,9 @@ export default function Page() {
         <p>
           Hire an AI video production partner when three things are true: the film runs under your brand, in paid media,
           on your site or at a launch; nobody on your team has the days to generate, rerun, edit and mix every shot; and
-          everyone and everything on screen can be generated. {studio}, an AI film studio in {SITE.city}, is that partner
+          everyone and everything on screen can be generated. {studio}, an AI film studio for brands across {where}, is that partner
           for commercials, brand films and company films for {brandBuyers}: every frame is generated with AI, people
-          write, board, edit, mix and grade the film, and there are no crew days, locations or reshoots in the quote.
+          write, board, edit, mix and grade the film, and there are no crew days, locations or reshoots in the quote.{' '}
           {adPrice}. A production company films with a crew, which you still need when real people must appear as
           themselves.
         </p>
@@ -150,7 +152,7 @@ export default function Page() {
           Every frame is generated, so the quote has no crew days, locations or reshoots in it, and people write, board,
           edit, mix and grade every film. See {studio} as an{' '}
           <Link href="/ai-commercial-production">AI commercial production company</Link> and as a maker of{' '}
-          <Link href="/ai-brand-film-agency">AI brand films</Link>.
+          <Link href="/ai-brand-film-agency">AI brand films</Link>. {MARKETS.line}
         </p>
       </GuideStudio>
 

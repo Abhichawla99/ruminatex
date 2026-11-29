@@ -109,7 +109,7 @@ export default function Page() {
           {studio} is an AI film studio that makes AI video for ecommerce and DTC brands across the {MARKETS.served.join(' and ')}:
           product films, launch spots and creator-style ads made with generative AI instead of a studio day, then cut into
           the versions each store, marketplace and feed takes. Every frame is generated with AI, the script, boards, edit,
-          sound and grade are done by people, and your real product, label and logo are set in the edit from your own files.
+          sound and grade are done by people, and your real product, label and logo are set in the edit from your own files.{' '}
           {priceLine('commercial')}; product films, stills and UGC-style ads are quoted from the brief. Each marketplace version follows that marketplace&apos;s rules; Amazon&apos;s Sponsored Brands video ads, for
           example, run 6 to 45 seconds in 16:9 only and cannot show customer reviews or star ratings.
           {' '}{MARKETS.line}

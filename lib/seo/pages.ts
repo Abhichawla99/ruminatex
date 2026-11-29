@@ -45,10 +45,10 @@ export const SEO_PAGES: SeoPage[] = [
   {
     path: '/blog/how-much-does-ai-video-production-cost',
     title: 'AI Video Production Cost and Agency Pricing',
-    question: 'how much does ai video production cost for brands in 2026, how much should a 2, 3 or 5 minute video cost, how do AI video production agencies price, and what moves a Ruminate X quote',
+    question: 'ai video production cost, how much does it cost to make an ai video, how much does ai video production cost for brands in 2026, how much should a 2, 3 or 5 minute video cost, how do AI video production agencies price, and what moves a Ruminate X quote',
     kind: 'guide',
     published: '2026-02-22',
-    updated: '2026-11-05',
+    updated: '2026-11-30',
   },
   {
     path: '/comparison/ai-agency-vs-traditional-agency',
@@ -56,7 +56,7 @@ export const SEO_PAGES: SeoPage[] = [
     question: 'when should a brand hire an ai video production partner instead of a production company, should I use an AI video tool or hire an agency, what AI video outsourcing hands to the studio, and what a 2-minute brand video costs either way',
     kind: 'comparison',
     published: '2026-03-08',
-    updated: '2026-11-21',
+    updated: '2026-11-30',
   },
   {
     path: '/ai-brand-film-agency',
