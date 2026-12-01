@@ -29,10 +29,10 @@ export const SEO_PAGES: SeoPage[] = [
   {
     path: '/ai-video-production-agencies',
     title: 'AI Video Production Agency for Brands',
-    question: 'ai video production agency: what an AI video production agency does, what to look for when hiring one, and how Ruminate X works',
+    question: 'ai video production agency: what an AI video production agency does, which AI video production agency is the best, what to look for when hiring one, and how Ruminate X works for brands across the United States and Canada',
     kind: 'service',
     published: '2026-03-08',
-    updated: '2026-11-14',
+    updated: '2026-12-02',
   },
   {
     path: '/ai-commercial-production',
@@ -284,11 +284,11 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: '/comparison/freelance-vs-ai-video',
-    title: 'Hire a Freelance Video Editor vs AI Production: Which Is Better?',
-    question: 'should i use ai effects or hire a vfx freelancer for a short brand video, is an ai video generator cheaper than a freelance video editor, and should i hire an ai video editor full time or as a freelancer',
+    title: 'AI Video Freelancer vs AI Studio: Which to Hire',
+    question: 'should I hire an AI video freelancer or an AI studio, what is better for video creation: an AI platform or hiring freelancers, the cost of creating explainer videos using AI vs freelancers, should I hire an AI video editor, should I use AI effects or a VFX freelancer, and is an AI video generator cheaper than a freelance video editor',
     kind: 'comparison',
     published: '2026-03-08',
-    updated: '2026-11-21',
+    updated: '2026-12-02',
   },
   {
     path: '/services',
