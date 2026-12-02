@@ -325,10 +325,10 @@ export const SEO_PAGES: SeoPage[] = [
   {
     path: '/guides/ai-ad-labeling-laws',
     title: 'AI Ad Labeling Laws in the US',
-    question: 'are AI ads legal, and do ads have to say if they use AI: the New York synthetic performer law (GBL 396-b), Pennsylvania Act 99, which states require AI disclosure in ads, California\'s AI Transparency Act, the FTC reviews rule and Endorsement Guides, FDA drug ads, Meta, Google and TikTok labels, and how Ruminate X sets the disclosure in the edit',
+    question: 'are AI ads legal, and do commercials have to disclose AI: the New York synthetic performer law (GBL 396-b), Pennsylvania Act 99, which states require AI disclosure in ads, California\'s AI Transparency Act, the FTC reviews rule and Endorsement Guides, FDA drug ads, Meta, Google and TikTok labels, and how Ruminate X sets the disclosure in the edit',
     kind: 'guide',
     published: '2026-11-14',
-    updated: '2026-11-24',
+    updated: '2026-12-03',
   },
   {
     path: '/ai-video-production-ecommerce',
@@ -353,5 +353,13 @@ export const SEO_PAGES: SeoPage[] = [
     kind: 'guide',
     published: '2026-11-27',
     updated: '2026-11-27',
+  },
+  {
+    path: '/guides/unbranded-pharma-campaigns',
+    title: 'Unbranded Pharma Campaigns: Awareness Video',
+    question: 'what is an unbranded pharma campaign, what FDA says a help-seeking or disease awareness ad may and may not show, branded vs unbranded pharma ads (product claim, reminder, help-seeking), when an unbranded ad is treated as advertising, how to keep an unbranded film perceptually distinct from the branded one, and how Ruminate X makes disease awareness films with AI',
+    kind: 'guide',
+    published: '2026-12-03',
+    updated: '2026-12-03',
   },
 ]

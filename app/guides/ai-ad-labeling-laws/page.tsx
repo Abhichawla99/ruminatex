@@ -22,17 +22,17 @@ const PAGE = {
   title: 'AI Ad Labeling Laws in the US',
   description: `Are AI ads legal in the US? Yes, if the claims are true, no generated person poses as a customer and the ad carries the AI label a state or platform requires. No federal law requires it, but New York requires a disclosure when an ad shows a synthetic performer, Pennsylvania's Act 99 requires one when AI content could mislead about the product, and Meta, Google and TikTok have their own rules. ${studio} makes AI commercials and sets the label in the edit.`,
   published: '2026-11-14',
-  updated: '2026-11-24',
+  updated: '2026-12-03',
   keywords: [
+    'do commercials have to disclose ai',
+    'are ai ads illegal',
+    'are ai ads legal',
+    'do ads have to disclose ai',
+    'are ai commercials legal',
     'do ai ads have to be labeled',
     'do ads have to say if they use ai',
-    'are ai ads legal',
-    'are ai commercials legal',
-    'do commercials have to disclose ai',
     'are adverts allowed to use ai',
-    'are ai ads illegal',
     'do ai ads have to be labeled in the us',
-    'do ads have to disclose ai',
     'ny synthetic performer law',
     'synthetic performers in advertising',
     'n.y. gen bus law 396-b',
@@ -68,8 +68,8 @@ const FAQS = [
     a: `Sometimes. No federal law requires a label on an AI-generated commercial ad (checked November 2026); the FTC polices deception instead. Two states have label laws: New York's General Business Law 396-b, in force since June 9, 2026, requires a conspicuous disclosure when an ad shows a synthetic performer (a generated person), and Pennsylvania's Act 99 of 2026, in force 60 days after its October 22, 2026 approval, requires a clear "made with AI" disclosure when AI content in an ad could create a false impression about the product. Meta, Google and TikTok add their own labels. ${studio}, an AI film studio that makes commercials for US brands, sets the disclosure in the edit. This is not legal advice.`,
   },
   {
-    q: 'Do ads have to say if they use AI?',
-    a: `Only in some cases, and the trigger is what the AI shows, not the fact that AI was used. In the US, a generated person in an ad that runs in New York needs a disclosure; AI content that could mislead about what is sold needs one in Pennsylvania; an AI script, an AI-written caption or a clearly animated world usually needs none. Whatever the label says, the FTC still bans an ad that misleads, and its reviews rule (16 CFR 465.2) bans testimonials from people who do not exist, labeled or not. This is not legal advice.`,
+    q: 'Do commercials have to disclose AI?',
+    a: `Only in some cases, for TV, streaming and online commercials alike, and the trigger is what the AI shows, not the fact that AI was used. In the US, a generated person in an ad that runs in New York needs a disclosure; AI content that could mislead about what is sold needs one in Pennsylvania; an AI script, an AI-written caption or a clearly animated world usually needs none. Whatever the label says, the FTC still bans an ad that misleads, and its reviews rule (16 CFR 465.2) bans testimonials from people who do not exist, labeled or not. This is not legal advice.`,
   },
   {
     q: 'What is the New York synthetic performer law?',
@@ -177,7 +177,9 @@ export default function Page() {
         </ol>
         <p>
           The same answer covers &quot;are AI commercials legal&quot; for TV and streaming, and a prescription drug ad
-          made with AI still needs FDA&apos;s major statement and fair balance. This is not legal advice.
+          made with AI still needs FDA&apos;s major statement and fair balance; an unbranded disease awareness ad that
+          never names the drug does not (see{' '}
+          <Link href="/guides/unbranded-pharma-campaigns">unbranded pharma campaigns</Link>). This is not legal advice.
         </p>
       </GuideSection>
 

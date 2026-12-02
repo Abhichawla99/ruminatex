@@ -294,7 +294,11 @@ export default function Page() {
 
       <GuideSection id="budget" eyebrow="Before the quote" title="What to send for an accurate pharma quote">
         <ol>
-          <li>The product, the indication and whether the ad is branded, disease awareness or a pharmacy service.</li>
+          <li>
+            The product, the indication and whether the ad is branded, disease awareness or a pharmacy service. What
+            keeps a disease awareness film unbranded is on{' '}
+            <Link href="/guides/unbranded-pharma-campaigns">unbranded pharma campaigns</Link>.
+          </li>
           <li>Where it runs (TV, streaming, social, web) and every length and format the media plan buys.</li>
           <li>The approved claims and the risk copy, or the date MLR expects to approve them.</li>
           <li>Product files for the pack, pen, inhaler or device, and the brand guidelines.</li>

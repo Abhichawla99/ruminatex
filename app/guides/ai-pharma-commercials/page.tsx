@@ -311,7 +311,8 @@ export default function Page() {
             consumer-friendly language, run as audio and on-screen text at the same time, be easy to read, and carry no
             audio or visual elements &ldquo;likely to interfere with comprehension&rdquo;. Each condition, and what it
             means for a 60, 30 and 15-second cut, is on <Link href="/guides/isi-pharma-video-ads">ISI in pharma video
-            ads</Link>.
+            ads</Link>. A disease awareness ad that never names or suggests the drug falls outside these rules; how to
+            keep it that way is on <Link href="/guides/unbranded-pharma-campaigns">unbranded pharma campaigns</Link>.
           </li>
           <li>
             <strong>Distracting visuals.</strong> On September 9, 2025 FDA posted untitled letters over TV ads, including{' '}
