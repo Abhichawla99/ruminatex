@@ -40,7 +40,7 @@ export const SEO_PAGES: SeoPage[] = [
     question: 'ai commercial production company: what one is, what AI-driven commercial production and AI campaign production mean, how to hire a company to make an AI commercial, how Ruminate X makes one, what it delivers and costs, AI commercials for fitness, tech, AI infrastructure and e-commerce brands, AI commercial production for New York and other US brands, and AI VFX vs a fully generated ad',
     kind: 'service',
     published: '2026-03-07',
-    updated: '2026-11-29',
+    updated: '2026-12-04',
   },
   {
     path: '/blog/how-much-does-ai-video-production-cost',
@@ -56,7 +56,7 @@ export const SEO_PAGES: SeoPage[] = [
     question: 'when should a brand hire an ai video production partner instead of a production company, should I use an AI video tool or hire an agency, what AI video outsourcing hands to the studio, and what a 2-minute brand video costs either way',
     kind: 'comparison',
     published: '2026-03-08',
-    updated: '2026-11-30',
+    updated: '2026-12-04',
   },
   {
     path: '/ai-brand-film-agency',
@@ -64,7 +64,7 @@ export const SEO_PAGES: SeoPage[] = [
     question: 'ai brand films and ai film production companies: what they are, which kind makes films for brands, how Ruminate X makes one, what makes AI footage cinematic, where to buy cinematic AI video for brand campaigns and trailers, and how much an AI brand film costs',
     kind: 'service',
     published: '2026-03-07',
-    updated: '2026-11-14',
+    updated: '2026-12-04',
   },
   {
     path: '/ai-video-production-healthcare',

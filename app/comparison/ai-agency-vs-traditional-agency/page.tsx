@@ -11,8 +11,10 @@ import {
   GuideSection,
   GuideStudio,
   GuideTable,
+  film,
   guideMetadata,
 } from '@/components/guide/Guide'
+import { kindLabel } from '@/lib/portfolio'
 import { BUYERS, MARKETS, PRICES, PRODUCTION, RELATED, SITE, priceLine } from '@/lib/seo/facts'
 
 const studio = SITE.name
@@ -25,6 +27,10 @@ const hundred = RELATED.find((r) => r.name === '100creatives')!
 const adPrice = priceLine('commercial')
 const filmPrice = priceLine('brand-film')
 const startsAt = PRICES.find((p) => p.offer === 'commercial')!.from
+/** Portfolio films this page shows. Kind labels come from lib/portfolio.ts. */
+const FIZZ = film('YvX_bCxhjDU')
+const LAST = film('hjz5Xq7hJgE')
+const kindOf = (item: typeof FIZZ) => (item.kind ? kindLabel[item.kind].toLowerCase() : 'portfolio film')
 const AICP_2019 = 'https://aicp.com/news-roundup/news-from-aicp/aicp-introduces-updated-and-revised-bid-form'
 
 const PAGE = {
@@ -32,7 +38,7 @@ const PAGE = {
   title: 'When to Hire an AI Video Production Partner',
   description: `Hire an AI video production partner when the film runs under your brand, your team lacks the days to rerun, edit and mix every shot, and everyone on screen can be generated. ${studio} makes AI commercials and brand films from ${startsAt}, with no shoot to book.`,
   published: '2026-03-08',
-  updated: '2026-11-30',
+  updated: '2026-12-04',
   keywords: [
     'when should a brand hire an ai video production partner',
     'is it better to use ai or hire a production company',
@@ -115,7 +121,7 @@ const FAQS = [
   },
   {
     q: 'Are AI-generated videos good enough for a brand?',
-    a: `For product, lifestyle, concept and world-building films, yes, when the studio reruns the shots that fail and finishes the film properly. Generated footage is weakest at faces that must stay the same across shots, hands, exact product packaging, logos and on-screen text. ${studio} gives faces, hands and the product the most generation passes and sets the real logo and type in the edit from your brand files; its Keen Footwear spec ad is a product film in which the shoe has to stay the same shoe in every shot.`,
+    a: `For product, lifestyle, concept and world-building films, yes, when the studio reruns the shots that fail and finishes the film properly. Generated footage is weakest at faces that must stay the same across shots, hands, exact product packaging, logos and on-screen text. ${studio} gives faces, hands and the product the most generation passes and sets the real logo and type in the edit from your brand files; its Keen Footwear spec ad is a product film in which the shoe has to stay the same shoe in every shot, and ${FIZZ.title}, a ${FIZZ.durationSeconds}-second ${kindOf(FIZZ)}, is a heist comedy in an opera house during a mariachi show, with an audience and a band and no set.`,
   },
   {
     q: 'What happens when I need to change an AI video after it is made?',
@@ -127,7 +133,7 @@ export const metadata = guideMetadata(PAGE)
 
 export default function Page() {
   return (
-    <Guide page={PAGE} faqs={FAQS} films={['Zytga7zsShI', 'LYA3Do3KEN0']}>
+    <Guide page={PAGE} faqs={FAQS} films={['Zytga7zsShI', FIZZ.youtubeId, 'LYA3Do3KEN0']}>
       <GuideHero
         eyebrow="AI or a production company"
         title="When to hire an AI video production partner instead of a production company"
@@ -400,6 +406,22 @@ export default function Page() {
           id="LYA3Do3KEN0"
           caption={`The Love of Trail Running, an original ${studio} film (not client work). Every shot generated.`}
         />
+        <p>
+          The same test applies to a commercial that needs a set and a crowd. To film {FIZZ.title}, a production company
+          would book an opera house, dress an audience, hire a mariachi band and cast the heist, then light the hall
+          for a day. {studio} generated all of it for a {FIZZ.durationSeconds}-second comedy spot made for a soda invented
+          for an ad contest ({kindOf(FIZZ)}). A brief like this is where AI production saves the most against a
+          shoot, because the location, the extras and the set build are lines an AI studio&apos;s quote does not carry.
+        </p>
+        <GuideFilm
+          id={FIZZ.youtubeId}
+          caption={`${FIZZ.title}, an ${kindOf(FIZZ)} by ${studio}, for an invented soda. An audience, a band and a set, every frame generated.`}
+        />
+        <p>
+          For scale at the far end, {LAST.title} is a trailer for an original {studio} action film: a city on fire, a
+          fallen government, and one man opening a crate. It is on the <Link href="/work">work page</Link> with the
+          rest of the {studio} films.
+        </p>
       </GuideSection>
 
       <GuideFit
