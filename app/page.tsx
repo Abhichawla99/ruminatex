@@ -286,8 +286,8 @@ export default function HomePage() {
           preload="metadata"
           poster="/reel/poster.jpg?v=2"
         >
-          <source src="/reel/reel-720.mp4?v=2" type="video/mp4" media="(max-width: 768px)" />
-          <source src="/reel/reel-1080.mp4?v=2" type="video/mp4" />
+          <source src="/reel/reel-720.mp4?v=3" type="video/mp4" media="(max-width: 768px)" />
+          <source src="/reel/reel-1080.mp4?v=3" type="video/mp4" />
         </video>
         {/* Darken so the headline stays readable over any shot */}
         <div className="absolute inset-0 bg-[#080808]/60" />
