@@ -46,3 +46,122 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/* ───────────── The Slate: motion and film-tool details ─────────────
+   One easing curve and three durations everywhere: 180ms hover, 450ms UI, 900ms the open.
+   Everything below turns off under prefers-reduced-motion (end of file). */
+:root {
+  --rx-ease: cubic-bezier(.2, .7, .2, 1);
+  --rx-y: #ebff00;
+}
+
+/* Buttons whose label rolls up on hover */
+.rx-btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  height: 44px; padding: 0 1.4rem;
+  font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  color: #fff; border: 1px solid rgba(255,255,255,.28);
+  transition: border-color 180ms, background-color 180ms, color 180ms;
+}
+.rx-btn:hover { border-color: #fff; }
+.rx-btn-y { background: var(--rx-y); color: #080808; border-color: var(--rx-y); }
+.rx-btn-y:hover { background: #fff; border-color: #fff; }
+.rx-btn-lg { height: 52px; padding: 0 1.75rem; font-size: 14px; }
+.rx-btn:focus-visible, .rx-menu a:focus-visible { outline: 2px solid var(--rx-y); outline-offset: 3px; }
+.rx-roll { display: inline-grid; overflow: hidden; height: 1.3em; line-height: 1.3em; }
+.rx-roll > span { grid-area: 1 / 1; transition: transform 380ms var(--rx-ease); }
+.rx-roll > span + span { transform: translateY(100%); }
+a:hover > .rx-roll > span:first-child, button:hover > .rx-roll > span:first-child { transform: translateY(-100%); }
+a:hover > .rx-roll > span + span, button:hover > .rx-roll > span + span { transform: none; }
+
+/* Menu button: two lines that cross */
+.rx-burger { position: absolute; left: 11px; right: 11px; top: 17px; height: 10px; }
+.rx-burger::before, .rx-burger::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform 450ms var(--rx-ease); }
+.rx-burger::before { top: 0; }
+.rx-burger::after { bottom: 0; }
+.rx-burger.is-open::before { transform: translateY(4px) rotate(45deg); }
+.rx-burger.is-open::after { transform: translateY(-4px) rotate(-45deg); }
+
+/* Full-screen menu */
+.rx-menu { position: fixed; inset: 0; z-index: 40; background: #000; display: flex; flex-direction: column; justify-content: center;
+  padding: 96px clamp(24px, 7vw, 120px) 96px; opacity: 0; visibility: hidden; transition: opacity 450ms var(--rx-ease), visibility 0s 450ms; }
+.rx-menu.is-open { opacity: 1; visibility: visible; transition: opacity 450ms var(--rx-ease), visibility 0s; }
+.rx-menu ul { list-style: none; margin: 0; padding: 0; position: relative; z-index: 2; }
+.rx-menu li { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 36px); overflow: hidden; }
+.rx-menu li a { font-family: var(--font-bebas-neue), sans-serif; font-size: clamp(56px, 10vw, 140px); line-height: .98; color: #fff;
+  display: inline-flex; align-items: center; gap: 18px; transform: translateY(110%);
+  transition: opacity 250ms, transform 800ms var(--rx-ease); }
+.rx-menu li a::before { content: ''; flex: none; width: clamp(10px, 1.1vw, 16px); height: clamp(10px, 1.1vw, 16px); background: var(--rx-y); transform: scale(0); transition: transform 300ms var(--rx-ease); }
+.rx-menu li a.is-on::before { transform: scale(.6); }
+.rx-menu.is-open li a { transform: none; }
+.rx-menu.is-open li:nth-child(2) a { transition-delay: 0ms, 60ms; }
+.rx-menu.is-open li:nth-child(3) a { transition-delay: 0ms, 120ms; }
+.rx-menu.is-open li:nth-child(4) a { transition-delay: 0ms, 180ms; }
+.rx-menu-note { font-size: 15px; color: #d9d9d4; max-width: 30ch; opacity: 0; transform: translateX(-8px); transition: opacity 250ms, transform 450ms var(--rx-ease); }
+@media (hover: hover) {
+  .rx-menu ul:hover li a, .rx-menu ul:focus-within li a { opacity: .3; }
+  .rx-menu li:hover a, .rx-menu li a:focus { opacity: 1 !important; }
+  .rx-menu li:hover a::before, .rx-menu li a:focus::before { transform: scale(1); }
+  .rx-menu li:hover .rx-menu-note, .rx-menu li a:focus + .rx-menu-note { opacity: 1; transform: none; }
+}
+@media (hover: none), (max-width: 700px) {
+  .rx-menu li { flex-wrap: wrap; }
+  .rx-menu-note { opacity: 1; transform: none; flex-basis: 100%; margin: -2px 0 14px clamp(28px, 4vw, 34px); font-size: 14px; color: #8a8a86; }
+}
+.rx-menu-clip { position: absolute; right: clamp(24px, 5vw, 80px); bottom: clamp(24px, 6vw, 96px); width: min(34vw, 480px); aspect-ratio: 16 / 9; z-index: 1; background: #111; opacity: 0; transition: opacity 400ms var(--rx-ease); }
+.rx-menu-clip.is-on { opacity: 1; }
+.rx-menu-clip video { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) { .rx-menu-clip { display: none; } }
+.rx-menu-foot { position: absolute; left: clamp(24px, 7vw, 120px); bottom: 28px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; color: #8a8a86; }
+.rx-menu-foot a:hover { color: #fff; }
+
+/* Section titles and frames reveal once as they scroll in (MotionObserver adds data-in) */
+/* Hidden states apply only once JavaScript has run (html.rx-js), so nothing stays hidden if it fails. */
+[data-reveal="mask"] { overflow: hidden; }
+[data-reveal="mask"] > * { display: block; }
+.rx-js [data-reveal="mask"] > * { transform: translateY(105%); transition: transform 800ms var(--rx-ease); }
+.rx-js [data-reveal="mask"][data-in] > * { transform: none; }
+.rx-js [data-reveal="frame"] { clip-path: inset(12% 0 0 0); transition: clip-path 900ms var(--rx-ease); }
+.rx-js [data-reveal="frame"][data-in] { clip-path: inset(0); }
+
+/* Film grain over the hero and full-bleed films */
+.rx-grain { position: absolute; inset: -50%; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: rx-grain 1s steps(4) infinite; }
+@keyframes rx-grain { 0% { transform: translate(0,0) } 25% { transform: translate(-6%,4%) } 50% { transform: translate(5%,-3%) } 75% { transform: translate(-3%,-6%) } 100% { transform: translate(0,0) } }
+
+/* Hero open: letterbox bars slide off, headline lines rise out of their masks, the rest fades in.
+   CSS animations, so it runs before JavaScript loads. html.rx-seen (set by an inline script on the
+   second page view of a session) skips straight to the end. */
+.rx-bar { position: absolute; left: 0; right: 0; height: 12.5vh; background: #000; z-index: 4; animation: 900ms var(--rx-ease) 150ms both; pointer-events: none; }
+.rx-bar-t { top: 0; animation-name: rx-bar-up; }
+.rx-bar-b { bottom: 0; animation-name: rx-bar-down; }
+@keyframes rx-bar-up { to { transform: translateY(-100%); } }
+@keyframes rx-bar-down { to { transform: translateY(100%); } }
+.rx-line { display: block; overflow: hidden; padding-bottom: .04em; }
+.rx-line > span { display: block; animation: rx-rise 800ms var(--rx-ease) 300ms both; }
+.rx-line + .rx-line > span { animation-delay: 390ms; }
+@keyframes rx-rise { from { transform: translateY(105%); } to { transform: none; } }
+.rx-fade { animation: rx-fade 700ms var(--rx-ease) 750ms both; }
+@keyframes rx-fade { from { opacity: 0; } to { opacity: 1; } }
+.rx-seen .rx-bar { display: none; }
+.rx-seen .rx-line > span, .rx-seen .rx-fade { animation: none; }
+
+/* Play cursor: a yellow tag that follows the pointer over films (desktop only) */
+.rx-cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; background: var(--rx-y); color: #080808;
+  font: 600 12px/1 var(--font-mono), monospace; padding: 7px 10px; white-space: nowrap; opacity: 0; transition: opacity 180ms; }
+.rx-cursor.is-on { opacity: 1; }
+
+/* Page cut: a beat of black on every navigation */
+.rx-cut { position: fixed; inset: 0; z-index: 70; background: #000; pointer-events: none; animation: rx-cut 320ms var(--rx-ease) forwards; }
+@keyframes rx-cut { 0%, 30% { opacity: 1 } 100% { opacity: 0; visibility: hidden } }
+
+.font-mono-rx { font-family: var(--font-mono), ui-monospace, monospace; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; }
+  [data-reveal] > *, [data-reveal], .rx-line > span, .rx-fade { transform: none !important; clip-path: none !important; opacity: 1 !important; }
+  .rx-bar, .rx-cut, .rx-grain { display: none; }
+  html { scroll-behavior: auto; }
+}

@@ -42,7 +42,7 @@ export default function FilmCard({ film, index, variant = 'tile', showDescriptio
   }, [])
 
   return (
-    <div ref={cardRef}>
+    <div ref={cardRef} data-cursor={runtime ? `Play ${runtime}` : 'Play'} data-reveal="frame">
       <VideoModal
         youtubeId={film.youtubeId}
         title={film.title}
@@ -87,7 +87,7 @@ export default function FilmCard({ film, index, variant = 'tile', showDescriptio
           <span className="text-[#ebff00]" style={{ ...display, fontSize: isLead ? 28 : 22, letterSpacing: '0.05em' }}>
             {number}
           </span>
-          {runtime && <span className="text-white/60 tabular-nums">{runtime}</span>}
+          {runtime && <span className="font-mono-rx text-white/70 tabular-nums tracking-normal">{runtime}</span>}
         </div>
 
         {/* Bottom: title block */}

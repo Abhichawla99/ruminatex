@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
-import { Bebas_Neue, Inter } from 'next/font/google'
+import { Bebas_Neue, Inter, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import MotionLayer from '@/components/MotionLayer'
 
 const bebasNeue = Bebas_Neue({
   weight: '400',
@@ -15,6 +16,14 @@ const bebasNeue = Bebas_Neue({
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+// Mono only for film-tool details: the slate line, runtimes, timecode.
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
   display: 'swap',
 })
 
@@ -87,18 +96,26 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${bebasNeue.variable} ${inter.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${bebasNeue.variable} ${inter.variable} ${mono.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://img.youtube.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <meta name="theme-color" content="#080808" />
+        {/* Before first paint: mark that JS runs (enables scroll reveals) and skip the hero open after the first page of a visit. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;d.classList.add('rx-js');try{if(sessionStorage.getItem('rx-v'))d.classList.add('rx-seen');sessionStorage.setItem('rx-v','1')}catch(e){}})()",
+          }}
+        />
       </head>
       <body className="bg-[#080808] text-white antialiased" style={{ fontFamily: 'var(--font-inter), sans-serif' }}>
         <Navigation />
         <main>{children}</main>
         <Footer />
+        <MotionLayer />
         <Analytics />
       </body>
     </html>
