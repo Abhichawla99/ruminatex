@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { GuideCta } from '@/components/guide/Guide'
 import { blogPosts, getBlogPost } from '@/lib/blog'
 
 type Props = {
@@ -61,7 +62,7 @@ function renderContent(content: string) {
         <h3
           key={i}
           style={{ ...displayStyle, fontSize: 'clamp(22px, 3vw, 32px)' }}
-          className="text-[#ebff00] leading-none mt-8 mb-4"
+          className="text-white leading-none mt-8 mb-4"
         >
           {line.slice(4)}
         </h3>
@@ -84,7 +85,7 @@ function renderContent(content: string) {
                 <thead key={ri}>
                   <tr>
                     {cells.map((cell, ci) => (
-                      <th key={ci} className="text-left text-xs uppercase tracking-[0.2em] text-[#ebff00] border-b border-[#1a1a1a] pb-3 pr-6">
+                      <th key={ci} className="text-left text-[13px] font-medium text-[#8a8a86] border-b border-[#1a1a1a] pb-3 pr-6">
                         {cell.trim()}
                       </th>
                     ))}
@@ -112,7 +113,7 @@ function renderContent(content: string) {
       if (match) {
         elements.push(
           <div key={i} className="flex gap-3 mb-3">
-            <span className="w-1 h-1 bg-[#ebff00] rounded-full flex-shrink-0 mt-2.5" />
+            <span className="w-[5px] h-[5px] bg-[#ebff00] flex-shrink-0 mt-2.5" />
             <p className="text-[#888888] text-base leading-relaxed">
               <strong className="text-white">{match[1]}</strong>
               {match[2]}
@@ -123,7 +124,7 @@ function renderContent(content: string) {
     } else if (line.startsWith('- ')) {
       elements.push(
         <div key={i} className="flex gap-3 mb-3">
-          <span className="w-1 h-1 bg-[#ebff00] rounded-full flex-shrink-0 mt-2.5" />
+          <span className="w-[5px] h-[5px] bg-[#ebff00] flex-shrink-0 mt-2.5" />
           <p className="text-[#888888] text-base leading-relaxed">{line.slice(2)}</p>
         </div>
       )
@@ -135,7 +136,7 @@ function renderContent(content: string) {
           <Link
             key={i}
             href={match[2]}
-            className="inline-flex items-center gap-2 text-[#ebff00] text-sm uppercase tracking-[0.2em] hover:text-white transition-colors mt-4"
+            className="inline-flex items-center gap-2 text-white text-[15px] underline decoration-[#ebff00] underline-offset-4 hover:text-[#ebff00] transition-colors mt-4"
           >
             {match[1]}
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -197,7 +198,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="mb-6">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#666666] hover:text-[#ebff00] transition-colors mb-6"
+            className="inline-flex items-center gap-2 text-sm text-[#8a8a86] hover:text-white transition-colors mb-6"
           >
             <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -207,7 +208,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         <div className="flex items-center gap-4 mb-6">
-          <span className="text-xs uppercase tracking-[0.2em] text-[#ebff00] border border-[#ebff00]/30 px-3 py-1">
+          <span className="text-[13px] text-[#cfcfcb] border border-[#2a2a28] px-3 py-1">
             {post.category}
           </span>
           <span className="text-xs text-[#666666]">{post.readTime}</span>
@@ -230,27 +231,10 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="border-t border-[#1a1a1a] py-24 text-center bg-[#050505]">
-        <div className="max-w-2xl mx-auto px-6">
-          <h2
-            style={{ ...displayStyle, fontSize: 'clamp(36px, 5vw, 60px)' }}
-            className="text-white leading-none mb-6"
-          >
-            READY TO CREATE<br />
-            <span style={{ color: '#ebff00' }}>THE IMPOSSIBLE?</span>
-          </h2>
-          <p className="text-[#888888] mb-8">
-            Tell us your brand, your vision, your wildest idea. We&apos;ll make it real.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors"
-          >
-            Start a Project
-          </Link>
-        </div>
-      </section>
+      <GuideCta
+        title="Send the brief."
+        body="Tell us what the film has to do, where it will run and when you need it. Every film is quoted from the brief."
+      />
     </>
   )
 }

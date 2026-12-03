@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { locations } from '@/lib/locations'
+import PageHero from '@/components/PageHero'
+import { GuideCta } from '@/components/guide/Guide'
+import { OFFERS, PRICES, PRODUCTION, SITE } from '@/lib/seo/facts'
 
 type Props = {
   params: Promise<{ city: string }>
@@ -21,16 +24,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: { index: false, follow: true },
     alternates: { canonical: `https://www.ruminatex.com/${location.slug}` },
     title: `AI Video Production ${location.city} | Cinematic Brand Films`,
-    description: `Ruminate X delivers AI-powered cinematic brand films and commercial production for brands in ${location.city}. ${location.description} No idea is impossible.`,
+    description: `Ruminate X delivers AI-powered cinematic brand films and commercial production for brands in ${location.city}. ${location.description}`,
     keywords: location.keywords,
     openGraph: {
       title: `AI Video Production ${location.city} | Ruminate X`,
-      description: `AI-powered cinematic brand content for ${location.city} brands. No idea is impossible.`,
+      description: `Brand films and AI commercials for ${location.city} brands, every frame made with AI.`,
     },
   }
 }
 
 const displayStyle = { fontFamily: 'var(--font-bebas-neue), sans-serif' }
+const brandFrom = PRICES.find((p) => p.offer === 'brand-film')?.from ?? 'US$5,000'
+const h2Style = { ...displayStyle, fontSize: 'clamp(40px, 6vw, 84px)' }
 
 export default async function CityPage({ params }: Props) {
   const { city } = await params
@@ -65,62 +70,38 @@ export default async function CityPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(citySchema) }}
       />
 
-      {/* Hero */}
-      <section className="pt-40 pb-16 max-w-7xl mx-auto px-6 lg:px-8">
-        <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">
-          Serving {location.city} · {location.country}
-        </p>
-        <h1
-          style={{ ...displayStyle, fontSize: 'clamp(48px, 10vw, 130px)' }}
-          className="text-white leading-none mb-6"
-        >
-          AI VIDEO<br />PRODUCTION<br />
-          <span style={{ color: '#ebff00' }}>{location.city.toUpperCase()}</span>
-        </h1>
-        <p className="text-[#888888] text-lg max-w-xl">{location.description}</p>
-      </section>
+      <PageHero
+        label={`For brands in ${location.city}, ${location.country}`}
+        lines={['AI video production', location.city]}
+        dek={<p>{location.description}</p>}
+      />
 
-      {/* Market Context */}
+      {/* How it works from Calgary */}
       <section className="border-t border-[#1a1a1a] py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <div>
-              <h2
-                style={{ ...displayStyle, fontSize: 'clamp(36px, 5vw, 60px)' }}
-                className="text-white leading-none mb-8"
-              >
-                WHY {location.city.toUpperCase()}<br />BRANDS CHOOSE US
-              </h2>
-              <p className="text-[#888888] leading-relaxed mb-6">{location.marketContext}</p>
-              <p className="text-[#888888] leading-relaxed">
-                Based in Calgary, Canada, Ruminate X serves {location.city} brands with the same
-                cinematic quality as any local studio, but with AI production capabilities that
-                make the impossible achievable at a fraction of local agency costs.
-              </p>
-            </div>
-            <div className="space-y-4">
-              {[
-                {
-                  title: '100% REMOTE',
-                  desc: 'AI-powered production means we deliver cinematic work anywhere in the world. No location limits.',
-                },
-                {
-                  title: 'RESPONSIVE COMMS',
-                  desc: 'We adapt our schedules to work seamlessly with your team, wherever you are.',
-                },
-                {
-                  title: 'GLOBAL RATES',
-                  desc: `World-class production quality without the overhead of a ${location.city}-based agency.`,
-                },
-              ].map(({ title, desc }) => (
-                <div key={title} className="border border-[#1a1a1a] p-8">
-                  <h3 style={{ ...displayStyle, fontSize: '28px', color: '#ebff00' }} className="mb-3">
-                    {title}
-                  </h3>
-                  <p className="text-[#888888] text-sm">{desc}</p>
-                </div>
-              ))}
-            </div>
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+          <div>
+            <h2 data-reveal="mask" style={h2Style} className="text-white leading-[0.9] mb-8">
+              <span>{`Films for ${location.city} brands`}</span>
+            </h2>
+            <p className="text-[#a3a3a3] text-lg leading-relaxed mb-6">{location.marketContext}</p>
+            <p className="text-[#a3a3a3] text-lg leading-relaxed">
+              {SITE.name} is based in Calgary. Nothing is filmed, so a brand in {location.city} works with the studio the
+              same way a brand next door does.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-px bg-[#1a1a1a] border border-[#1a1a1a] self-start">
+            {[
+              { title: 'Nothing is filmed', desc: PRODUCTION.summary },
+              { title: 'Online, brief to delivery', desc: 'The brief, the boards and every review round happen online, and the finished film is delivered in every cut you need.' },
+              { title: 'Quoted from the brief', desc: `Films start at ${brandFrom}. Length, scenes, versions and review rounds move the number.` },
+            ].map(({ title, desc }) => (
+              <div key={title} className="bg-[#080808] p-8">
+                <h3 style={{ ...displayStyle, fontSize: '30px', lineHeight: 1 }} className="text-white mb-3">
+                  {title}
+                </h3>
+                <p className="text-[#a3a3a3] leading-relaxed">{desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -128,19 +109,12 @@ export default async function CityPage({ params }: Props) {
       {/* Industries */}
       <section className="border-t border-[#1a1a1a] py-24 bg-[#050505]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Industries We Serve</p>
-          <h2
-            style={{ ...displayStyle, fontSize: 'clamp(36px, 5vw, 60px)' }}
-            className="text-white leading-none mb-12"
-          >
-            {location.city.toUpperCase()} BRANDS<br />WE WORK WITH
+          <h2 data-reveal="mask" style={h2Style} className="text-white leading-[0.9] mb-12">
+            <span>{`Industries we make films for in ${location.city}`}</span>
           </h2>
           <div className="flex flex-wrap gap-3">
             {location.industries.map((industry) => (
-              <span
-                key={industry}
-                className="text-sm uppercase tracking-[0.15em] px-5 py-3 border border-[#1a1a1a] text-[#888888] hover:border-[#ebff00]/30 hover:text-[#ebff00] transition-colors"
-              >
+              <span key={industry} className="text-[15px] px-5 py-3 border border-[#1a1a1a] text-[#cfcfcb]">
                 {industry}
               </span>
             ))}
@@ -148,59 +122,34 @@ export default async function CityPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Services */}
+      {/* What we make */}
       <section className="border-t border-[#1a1a1a] py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">
-            Production Services for {location.city} Brands
-          </p>
-          <h2
-            style={{ ...displayStyle, fontSize: 'clamp(36px, 5vw, 60px)' }}
-            className="text-white leading-none mb-12"
-          >
-            WHAT WE CREATE
+          <h2 data-reveal="mask" style={h2Style} className="text-white leading-[0.9] mb-12">
+            <span>What we make</span>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { title: 'Brand Films', desc: 'Cinematic brand stories, delivered to any market in the world.' },
-              { title: 'AI Commercials', desc: 'Impossible visuals for campaigns that stop any scroll, in any city.' },
-              { title: 'Fashion Content', desc: 'Editorial-grade video for fashion, beauty, and lifestyle brands.' },
-              { title: 'Social Content', desc: 'Volume at quality. Platform-optimized for every channel.' },
-              { title: 'Product Launches', desc: 'Launch campaigns built to create cultural moments.' },
-              { title: 'Campaign Strategy', desc: 'Creative direction and content strategy for the full campaign.' },
-            ].map(({ title, desc }) => (
-              <div key={title} className="border border-[#1a1a1a] p-8 hover:border-[#ebff00]/20 transition-colors">
-                <h3 style={{ ...displayStyle, fontSize: '28px' }} className="text-white mb-3">
-                  {title}
-                </h3>
-                <p className="text-[#666666] text-sm leading-relaxed">{desc}</p>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 border-t border-[#1a1a1a]">
+            {OFFERS.map((o) => (
+              <Link key={o.key} href={o.path ?? '/services'} className="group grid grid-cols-[minmax(0,1fr)_auto] gap-6 py-7 border-b border-[#1a1a1a]">
+                <div>
+                  <h3 style={{ ...displayStyle, fontSize: '30px', lineHeight: 1 }} className="text-white mb-2 group-hover:text-[#ebff00] transition-colors duration-200">
+                    {o.name}
+                  </h3>
+                  <p className="text-[#a3a3a3] text-[15px] leading-relaxed">{o.plain[0].toUpperCase() + o.plain.slice(1)}.</p>
+                </div>
+                <svg className="w-5 h-5 mt-1 text-[#8a8a86] group-hover:text-[#ebff00] group-hover:translate-x-1 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="border-t border-[#1a1a1a] py-24 text-center">
-        <div className="max-w-2xl mx-auto px-6">
-          <h2
-            style={{ ...displayStyle, fontSize: 'clamp(36px, 6vw, 80px)' }}
-            className="text-white leading-none mb-6"
-          >
-            {location.city.toUpperCase()} —<br />
-            <span style={{ color: '#ebff00' }}>BRING US THE SCENE.</span>
-          </h2>
-          <p className="text-[#888888] mb-8">
-            Tell us the story your brand has been trying to tell. We make films for brands in {location.city} and everywhere a great story deserves to be told.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors"
-          >
-            Start a Project
-          </Link>
-        </div>
-      </section>
+      <GuideCta
+        title="Send the brief."
+        body={`Tell us what the film has to do, where it will run and when you need it. Every film is quoted from the brief, from ${brandFrom}.`}
+      />
     </>
   )
 }

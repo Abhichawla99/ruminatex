@@ -46,7 +46,7 @@ export default function VideoModal({ youtubeId, title, className, style, childre
           <div className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setOpen(false)}
-              className="absolute -top-10 right-0 flex items-center gap-2 text-white/60 hover:text-[#ebff00] text-xs uppercase tracking-[0.2em] transition-colors"
+              className="absolute -top-10 right-0 flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors"
             >
               Close
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

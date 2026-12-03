@@ -35,13 +35,17 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { portfolioItems, type PortfolioItem } from '@/lib/portfolio'
 import { FOUNDER, MARKETS, SITE } from '@/lib/seo/facts'
+import { Roll } from '@/components/Navigation'
 import { absolute, articleLd, breadcrumbLd, faqLd, serviceLd, videoLd, type Crumb, type Faq, type PageMeta, type ServiceMeta } from '@/lib/seo/schema'
 
 const display = { fontFamily: 'var(--font-bebas-neue), sans-serif' }
-const eyebrowClass = 'text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4'
-const h2Style = { ...display, fontSize: 'clamp(34px, 5vw, 64px)' }
+// The Slate: labels are quiet grey sentence case, never yellow capitals. Yellow marks one thing per screen.
+const eyebrowClass = 'text-[#8a8a86] text-[15px] mb-4'
+const h2Style = { ...display, fontSize: 'clamp(38px, 5.5vw, 72px)' }
+// Links in running text: white with a yellow underline, yellow on hover.
+const linkStyle = '[&_a]:text-white [&_a]:underline [&_a]:decoration-[#ebff00] [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a:hover]:text-[#ebff00]'
 const prose =
-  'max-w-3xl text-[#a3a3a3] text-lg leading-relaxed [&_p]:mb-6 [&_p:last-child]:mb-0 [&_a]:text-[#ebff00] [&_a:hover]:underline [&_strong]:text-white [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_h3]:text-white [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-10 [&_h3]:mb-3'
+  `max-w-3xl text-[#a3a3a3] text-lg leading-relaxed [&_p]:mb-6 [&_p:last-child]:mb-0 ${linkStyle} [&_strong]:text-white [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2 [&_h3]:text-white [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-10 [&_h3]:mb-3`
 
 export function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
@@ -117,15 +121,15 @@ export function Guide({
 export function GuideHero({ eyebrow, title, dek, updated }: { eyebrow: string; title: ReactNode; dek: ReactNode; updated: string }) {
   return (
     <header className="border-b border-[#1a1a1a]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-12">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-36 pb-14">
         <p className={eyebrowClass}>{eyebrow}</p>
-        <h1 style={{ ...display, fontSize: 'clamp(44px, 8vw, 104px)' }} className="text-white leading-[0.95] mb-6 max-w-5xl">
+        <h1 style={{ ...display, fontSize: 'clamp(46px, 8vw, 112px)' }} className="text-white leading-[0.92] mb-7 max-w-5xl">
           {title}
         </h1>
         <p className="text-lg md:text-xl text-[#a3a3a3] max-w-3xl leading-relaxed mb-8">{dek}</p>
-        <p className="guide-byline text-xs uppercase tracking-[0.2em] text-[#666666]">
+        <p className="guide-byline font-mono-rx text-xs text-[#8a8a86] border-t border-[#1a1a1a] pt-4 max-w-3xl">
           By{' '}
-          <Link href={FOUNDER.url} rel="author" className="text-white hover:text-[#ebff00]">
+          <Link href={FOUNDER.url} rel="author" className="text-white hover:text-[#ebff00] transition-colors">
             {FOUNDER.name}
           </Link>
           , {FOUNDER.jobTitle} of {SITE.name} · Last updated <time dateTime={updated}>{formatDate(updated)}</time>
@@ -139,9 +143,9 @@ export function GuideHero({ eyebrow, title, dek, updated }: { eyebrow: string; t
 export function GuideAnswer({ label = 'The short answer', children }: { label?: string; children: ReactNode }) {
   return (
     <section className="guide-answer max-w-7xl mx-auto px-6 lg:px-8 py-12">
-      <div className="max-w-3xl border-l-2 border-[#ebff00] pl-6 md:pl-8">
-        <p className={eyebrowClass}>{label}</p>
-        <div className="text-white text-lg md:text-xl leading-relaxed space-y-4 [&_a]:text-[#ebff00] [&_a:hover]:underline">{children}</div>
+      <div className="max-w-3xl border-t border-white/25 pt-6">
+        <p className="font-mono-rx text-xs text-[#8a8a86] mb-4">{label}</p>
+        <div className={`text-white text-lg md:text-xl leading-relaxed space-y-4 ${linkStyle}`}>{children}</div>
       </div>
     </section>
   )
@@ -164,8 +168,8 @@ export function GuideSection({
     <section id={id} className={alt ? 'border-y border-[#1a1a1a] bg-[#050505]' : undefined}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-20">
         {eyebrow && <p className={eyebrowClass}>{eyebrow}</p>}
-        <h2 style={h2Style} className="text-white leading-none mb-8 max-w-4xl">
-          {title}
+        <h2 data-reveal="mask" style={h2Style} className="text-white leading-[0.92] mb-8 max-w-4xl">
+          <span>{title}</span>
         </h2>
         <div className={prose}>{children}</div>
       </div>
@@ -181,7 +185,7 @@ export function GuideTable({ caption, head, rows }: { caption: ReactNode; head: 
         <thead>
           <tr>
             {head.map((h) => (
-              <th key={h} scope="col" className="border-b border-[#333333] py-3 pr-6 text-xs uppercase tracking-[0.15em] text-[#ebff00] font-normal">
+              <th key={h} scope="col" className="border-b border-[#333333] py-3 pr-6 text-[13px] font-medium text-[#8a8a86]">
                 {h}
               </th>
             ))}
@@ -199,7 +203,7 @@ export function GuideTable({ caption, head, rows }: { caption: ReactNode; head: 
           ))}
         </tbody>
       </table>
-      <figcaption className="mt-3 text-sm text-[#666666] leading-relaxed">{caption}</figcaption>
+      <figcaption className="mt-3 text-sm text-[#8a8a86] leading-relaxed">{caption}</figcaption>
     </figure>
   )
 }
@@ -221,9 +225,7 @@ export function GuideFit({ title = `Why brands hire ${SITE.name}`, hire, get = D
     <ul className="space-y-3 text-[#a3a3a3] leading-relaxed">
       {items.map((item, i) => (
         <li key={i} className="flex gap-3">
-          <span aria-hidden className="text-[#ebff00]">
-            +
-          </span>
+          <span aria-hidden className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" />
           <span>{item}</span>
         </li>
       ))}
@@ -232,21 +234,21 @@ export function GuideFit({ title = `Why brands hire ${SITE.name}`, hire, get = D
   return (
     <section className="guide-fit border-y border-[#1a1a1a] bg-[#050505]">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-20">
-        <h2 style={h2Style} className="text-white leading-none mb-10 max-w-4xl">
-          {title}
+        <h2 data-reveal="mask" style={h2Style} className="text-white leading-[0.92] mb-10 max-w-4xl">
+          <span>{title}</span>
         </h2>
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl">
-          <div className="border border-[#1a1a1a] p-8">
+        <div className="grid md:grid-cols-2 gap-px bg-[#1a1a1a] border border-[#1a1a1a] max-w-5xl">
+          <div className="bg-[#050505] p-8">
             <p className={eyebrowClass}>{SITE.name} is built for</p>
             {list(hire)}
           </div>
-          <div className="border border-[#1a1a1a] p-8">
+          <div className="bg-[#050505] p-8">
             <p className={eyebrowClass}>What you get</p>
             {list([...get, MARKETS.get])}
           </div>
         </div>
-        <Link href="/contact" className="mt-10 inline-flex items-center justify-center bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors">
-          Brief {SITE.name}
+        <Link href="/contact" className="rx-btn rx-btn-y rx-btn-lg mt-10">
+          <Roll>Send a brief</Roll>
         </Link>
       </div>
     </section>
@@ -261,18 +263,18 @@ export function GuideFit({ title = `Why brands hire ${SITE.name}`, hire, get = D
 export function GuideStudio({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
     <aside className="guide-studio max-w-7xl mx-auto px-6 lg:px-8 pb-12">
-      <div className="max-w-3xl border border-[#ebff00]/40 bg-[#0b0b04] p-8">
+      <div className="max-w-3xl border border-[#1a1a1a] bg-[#0d0d0c] p-8">
         <p className={eyebrowClass}>{SITE.name}</p>
-        <p className="text-white text-2xl leading-snug mb-4" style={display}>
+        <p className="text-white text-3xl leading-none mb-4" style={display}>
           {title}
         </p>
-        <div className="text-[#a3a3a3] leading-relaxed mb-6 [&_a]:text-[#ebff00] [&_a:hover]:underline">{children}</div>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <Link href="/contact" className="inline-flex items-center justify-center bg-[#ebff00] text-[#080808] font-bold text-xs uppercase tracking-[0.2em] px-6 py-3 hover:bg-white transition-colors">
-            Start a project
+        <div className={`text-[#a3a3a3] leading-relaxed mb-6 ${linkStyle}`}>{children}</div>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/contact" className="rx-btn rx-btn-y">
+            <Roll>Send a brief</Roll>
           </Link>
-          <Link href="/work" className="inline-flex items-center justify-center border border-white/20 text-white font-bold text-xs uppercase tracking-[0.2em] px-6 py-3 hover:border-[#ebff00] hover:text-[#ebff00] transition-colors">
-            See the work
+          <Link href="/work" className="rx-btn">
+            <Roll>Watch the films</Roll>
           </Link>
         </div>
       </div>
@@ -284,7 +286,7 @@ export function GuideStudio({ title, children }: { title: ReactNode; children: R
 export function GuideFilm({ id, caption }: { id: string; caption?: ReactNode }) {
   const item = film(id)
   return (
-    <figure className="guide-film my-10 max-w-4xl">
+    <figure className="guide-film my-10 max-w-4xl" data-reveal="frame">
       <div className="relative aspect-video bg-[#111111] border border-[#1a1a1a]">
         <iframe
           className="absolute inset-0 h-full w-full"
@@ -295,7 +297,7 @@ export function GuideFilm({ id, caption }: { id: string; caption?: ReactNode }) 
           allowFullScreen
         />
       </div>
-      <figcaption className="mt-3 text-sm text-[#666666] leading-relaxed">{caption ?? `${item.title}. ${item.description}`}</figcaption>
+      <figcaption className="mt-3 text-sm text-[#8a8a86] leading-relaxed">{caption ?? `${item.title}. ${item.description}`}</figcaption>
     </figure>
   )
 }
@@ -305,8 +307,8 @@ export function GuideFaq({ faqs, title = 'Questions buyers ask' }: { faqs: Faq[]
   return (
     <section className="guide-faq">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-20">
-        <h2 style={h2Style} className="text-white leading-none mb-8 max-w-4xl">
-          {title}
+        <h2 data-reveal="mask" style={h2Style} className="text-white leading-[0.92] mb-8 max-w-4xl">
+          <span>{title}</span>
         </h2>
         <div className="max-w-3xl divide-y divide-[#1a1a1a] border-y border-[#1a1a1a]">
           {faqs.map(({ q, a }) => (
@@ -326,12 +328,17 @@ export function GuideRelated({ links, title = 'Read next' }: { links: { href: st
   return (
     <section className="guide-related border-t border-[#1a1a1a] bg-[#050505]">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        <p className={eyebrowClass}>{title}</p>
+        <h2 className="text-white leading-none mb-8" style={{ ...display, fontSize: 'clamp(30px, 3.5vw, 44px)' }}>
+          {title}
+        </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="block border border-[#1a1a1a] p-6 hover:border-[#ebff00] transition-colors">
-              <p className="text-white font-semibold mb-2">{l.title}</p>
-              <p className="text-sm text-[#888888] leading-relaxed">{l.note}</p>
+            <Link key={l.href} href={l.href} className="group flex flex-col border border-[#1a1a1a] bg-[#050505] p-6 hover:border-white/40 transition-colors duration-200">
+              <p className="text-white font-semibold mb-2 group-hover:text-[#ebff00] transition-colors duration-200">{l.title}</p>
+              <p className="text-sm text-[#8a8a86] leading-relaxed mb-5">{l.note}</p>
+              <svg className="mt-auto w-5 h-5 text-[#8a8a86] group-hover:text-[#ebff00] group-hover:translate-x-1 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </Link>
           ))}
         </div>
@@ -348,19 +355,21 @@ export function GuideCta({
   body?: ReactNode
 }) {
   return (
-    <section className="border-t border-[#1a1a1a] py-24 text-center">
-      <div className="max-w-2xl mx-auto px-6">
-        <h2 style={{ ...display, fontSize: 'clamp(36px, 6vw, 72px)' }} className="text-white leading-none mb-6">
-          {title}
+    <section className="guide-cta border-t border-[#1a1a1a] py-24 lg:py-32">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-8 lg:gap-16 items-end">
+        <h2 data-reveal="mask" style={{ ...display, fontSize: 'clamp(48px, 7vw, 112px)' }} className="text-white leading-[0.9]">
+          <span>{title}</span>
         </h2>
-        <p className="text-[#888888] mb-8">{body}</p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/contact" className="inline-flex items-center justify-center bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors">
-            Start a project
-          </Link>
-          <Link href="/work" className="inline-flex items-center justify-center border border-white/20 text-white font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:border-[#ebff00] hover:text-[#ebff00] transition-colors">
-            See the work
-          </Link>
+        <div>
+          <p className="text-[#a3a3a3] text-lg leading-relaxed mb-8">{body}</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/contact" className="rx-btn rx-btn-y rx-btn-lg">
+              <Roll>Send a brief</Roll>
+            </Link>
+            <Link href="/work" className="rx-btn rx-btn-lg">
+              <Roll>Watch the films</Roll>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

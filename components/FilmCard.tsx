@@ -83,7 +83,7 @@ export default function FilmCard({ film, index, variant = 'tile', showDescriptio
         />
 
         {/* Top row: number and runtime */}
-        <div className="absolute top-0 left-0 right-0 flex justify-between items-start p-5 md:p-6 text-xs uppercase tracking-[0.25em]">
+        <div className="absolute top-0 left-0 right-0 flex justify-between items-start p-5 md:p-6 text-xs">
           <span className="text-[#ebff00]" style={{ ...display, fontSize: isLead ? 28 : 22, letterSpacing: '0.05em' }}>
             {number}
           </span>
@@ -92,7 +92,7 @@ export default function FilmCard({ film, index, variant = 'tile', showDescriptio
 
         {/* Bottom: title block */}
         <div className={`absolute bottom-0 left-0 right-0 ${isLead ? 'p-6 md:p-10 lg:p-14 lg:max-w-[60%]' : 'p-5 md:p-6'}`}>
-          <p className="text-[#ebff00] text-[11px] uppercase tracking-[0.3em] mb-3">{meta}</p>
+          <p className="font-mono-rx text-[11px] md:text-xs text-white/75 mb-3">{meta}</p>
           <h3
             className="text-white leading-[0.9] mb-2"
             style={{ ...display, fontSize: isLead ? 'clamp(40px, 6vw, 104px)' : 'clamp(22px, 3vw, 40px)' }}
@@ -103,7 +103,7 @@ export default function FilmCard({ film, index, variant = 'tile', showDescriptio
           {isLead && (
             <>
               <p className="hidden lg:block text-[#a3a3a3] text-base leading-relaxed mt-5 max-w-lg">{film.description}</p>
-              <span className="mt-5 lg:mt-7 inline-flex items-center gap-3 bg-[#ebff00] text-[#080808] font-bold text-xs uppercase tracking-[0.25em] px-6 py-3.5 transition-colors duration-200 group-hover:bg-white">
+              <span className="mt-5 lg:mt-7 inline-flex items-center gap-3 h-12 bg-[#ebff00] text-[#080808] font-semibold text-sm px-6 transition-colors duration-200 group-hover:bg-white">
                 <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6 4v16l14-8z" />
                 </svg>

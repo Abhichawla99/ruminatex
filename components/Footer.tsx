@@ -40,7 +40,7 @@ export default function Footer() {
 
           {/* Studio links */}
           <div>
-            <h3 className="text-xs uppercase tracking-[0.2em] text-[#ebff00] mb-6">Studio</h3>
+            <h3 className="text-[#8a8a86] text-[15px] mb-6">Studio</h3>
             <div className="flex flex-col gap-3">
               {[
                 { label: 'Films', href: '/work' },
@@ -63,7 +63,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-xs uppercase tracking-[0.2em] text-[#ebff00] mb-6">Contact</h3>
+            <h3 className="text-[#8a8a86] text-[15px] mb-6">Contact</h3>
             <div className="flex flex-col gap-3">
               <a
                 href="mailto:abhi@paperkites.co"

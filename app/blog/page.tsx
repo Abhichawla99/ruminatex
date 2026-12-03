@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import PageHero from '@/components/PageHero'
+import { GuideCta } from '@/components/guide/Guide'
 import { blogPosts } from '@/lib/blog'
 
 export const metadata: Metadata = {
@@ -134,29 +136,21 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogIndexSchema) }}
       />
 
-      <section className="pt-40 pb-16 max-w-7xl mx-auto px-6 lg:px-8">
-        <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Insights</p>
-        <h1
-          style={{ ...displayStyle, fontSize: 'clamp(60px, 12vw, 150px)' }}
-          className="text-white leading-none mb-6"
-        >
-          THE BLOG
-        </h1>
-        <p className="text-[#888888] text-lg max-w-3xl leading-relaxed mb-6">
-          Guides from Ruminate X, the AI film studio in Calgary, for brand, marketing and comms leads planning an AI
-          brand film or commercial: what it costs, how to hire a studio, how the film gets made, and what the brands
-          that already ran AI ads learned. Start with{' '}
-          <Link href="/blog/how-much-does-ai-video-production-cost">AI video production agency pricing</Link> or{' '}
-          <Link href="/guides/ai-pharma-commercials">AI pharma commercials</Link>.
-        </p>
-        <div className="flex flex-wrap gap-3 text-xs uppercase tracking-[0.2em] text-[#666666]">
+      <PageHero
+        label="Guides"
+        lines={['The guides.']}
+        dek={<p></p>}
+      >
+        <div className="mt-8">
+        <div className="flex flex-wrap gap-3 text-[13px] text-[#8a8a86]">
           {['Pricing', 'Pharma & Medical', 'Hiring a Studio', 'Calgary', 'How It Gets Made'].map((topic) => (
             <span key={topic} className="border border-[#1a1a1a] px-3 py-2">
               {topic}
             </span>
           ))}
         </div>
-      </section>
+        </div>
+      </PageHero>
 
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -164,9 +158,9 @@ export default function BlogPage() {
             <Link
               key={resource.href}
               href={resource.href}
-              className="group border border-[#1a1a1a] bg-[#0b0b0b] p-8 hover:border-[#ebff00]/40 hover:bg-[#101010] transition-colors"
+              className="group border border-[#1a1a1a] bg-[#0b0b0b] p-8 hover:border-white/40 hover:bg-[#101010] transition-colors"
             >
-              <p className="text-[#ebff00] text-[11px] uppercase tracking-[0.25em] mb-4">{resource.type}</p>
+              <p className="text-[#8a8a86] text-[15px] mb-4">{resource.type}</p>
               <h2 className="text-white text-2xl font-semibold leading-snug mb-3 group-hover:text-[#ebff00] transition-colors">
                 {resource.title}
               </h2>
@@ -179,7 +173,7 @@ export default function BlogPage() {
       <section className="border-t border-[#1a1a1a] bg-[#050505] py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Hiring a Studio</p>
+            <p className="text-[#8a8a86] text-[15px] mb-4">Hiring a Studio</p>
             <h2
               style={{ ...displayStyle, fontSize: 'clamp(40px, 6vw, 84px)' }}
               className="text-white leading-none mb-6"
@@ -199,7 +193,7 @@ export default function BlogPage() {
               <Link
                 key={page.href}
                 href={page.href}
-                className="border border-[#1a1a1a] bg-[#080808] p-6 hover:border-[#ebff00]/40 hover:bg-[#0b0b0b] transition-colors"
+                className="border border-[#1a1a1a] bg-[#080808] p-6 hover:border-white/40 hover:bg-[#0b0b0b] transition-colors"
               >
                 <h3 className="text-white font-semibold mb-3">{page.title}</h3>
                 <p className="text-sm text-[#888888] leading-relaxed">{page.description}</p>
@@ -212,13 +206,13 @@ export default function BlogPage() {
       <section className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-14 items-start">
           <div>
-            <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Latest Articles</p>
+            <p className="text-[#8a8a86] text-[15px] mb-4">Latest Articles</p>
             <div className="divide-y divide-[#1a1a1a]">
               {blogPosts.map((post) => (
                 <article key={post.slug} className="group py-8">
                   <Link href={`/blog/${post.slug}`} className="block">
                     <div className="flex items-center gap-4 mb-3">
-                      <span className="text-xs uppercase tracking-[0.2em] text-[#ebff00] border border-[#ebff00]/30 px-3 py-1">
+                      <span className="text-[13px] text-[#cfcfcb] border border-[#2a2a28] px-3 py-1">
                         {post.category}
                       </span>
                       <span className="text-xs text-[#666666]">{post.readTime}</span>
@@ -237,13 +231,13 @@ export default function BlogPage() {
           </div>
 
           <div>
-            <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Planning Guides</p>
+            <p className="text-[#8a8a86] text-[15px] mb-4">Planning Guides</p>
             <div className="grid grid-cols-1 gap-4">
               {guides.map((guide) => (
                 <Link
                   key={guide.href}
                   href={guide.href}
-                  className="border border-[#1a1a1a] p-6 hover:border-[#ebff00]/40 hover:bg-[#0b0b0b] transition-colors"
+                  className="border border-[#1a1a1a] p-6 hover:border-white/40 hover:bg-[#0b0b0b] transition-colors"
                 >
                   <h3 className="text-white font-semibold mb-2">{guide.title}</h3>
                   <p className="text-sm text-[#888888] leading-relaxed">{guide.description}</p>
@@ -252,7 +246,7 @@ export default function BlogPage() {
             </div>
 
             <div className="mt-10 border border-[#1a1a1a] bg-[#050505] p-8">
-              <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Need a Local Starting Point?</p>
+              <p className="text-[#8a8a86] text-[15px] mb-4">Need a Local Starting Point?</p>
               <h3 className="text-white text-2xl font-semibold mb-3">Ruminate X is a Calgary studio</h3>
               <p className="text-sm text-[#888888] leading-relaxed mb-6">
                 Brand films and commercials for Calgary and Alberta brands, made without a shoot.
@@ -267,7 +261,7 @@ export default function BlogPage() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="border border-[#1a1a1a] px-4 py-3 text-sm text-[#888888] hover:text-white hover:border-[#ebff00]/40 transition-colors"
+                    className="border border-[#1a1a1a] px-4 py-3 text-sm text-[#888888] hover:text-white hover:border-white/40 transition-colors"
                   >
                     → {item.label}
                   </Link>
@@ -278,25 +272,10 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="border-t border-[#1a1a1a] py-24 text-center">
-        <div className="max-w-2xl mx-auto px-6">
-          <h2
-            style={{ ...displayStyle, fontSize: 'clamp(36px, 5vw, 60px)' }}
-            className="text-white leading-none mb-6"
-          >
-            READY TO CREATE?
-          </h2>
-          <p className="text-[#888888] mb-8">
-            Send Ruminate X the brief: what the film has to do, who has to see it, where it runs and when.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors"
-          >
-            Start a Project
-          </Link>
-        </div>
-      </section>
+      <GuideCta
+        title="Send the brief."
+        body="Send Ruminate X the brief: what the film has to do, who has to see it, where it runs and when."
+      />
     </>
   )
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { FOUNDER, OFFERS, PRODUCTION, RELATED, SITE, STUDIO_LINE } from '@/lib/seo/facts'
+import { FOUNDER, MARKETS, OFFERS, PRICES, PRODUCTION, RELATED, SITE, STUDIO_LINE } from '@/lib/seo/facts'
+import PageHero from '@/components/PageHero'
+import { GuideCta } from '@/components/guide/Guide'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://www.ruminatex.com/about' },
@@ -28,86 +30,77 @@ const founderSchema = {
   worksFor: { '@id': SITE.orgId },
 }
 
-const values = [
+// How every film is made, from the pipeline page and the FAQ. Facts, not slogans.
+const rules = [
   {
-    title: 'Story First',
-    description: "Before the shot list, before the format, before the platform: the story. Every project starts with the narrative truth your brand needs to tell. If the story isn't right, nothing else matters.",
+    title: 'Boarded before generated',
+    body: 'The script is written to one message and broken into shots, each with framing, motion and length. Nothing is generated until you approve the script and shot list.',
   },
   {
-    title: 'Every Frame Earned',
-    description: "We don't render filler. Every single frame in every film we produce exists because it earns its place. It advances the story, creates the feeling, or lands the moment. Cinema is not a style. It's a standard.",
+    title: 'People on every film',
+    body: 'Every frame is made with generative AI. The script, the boards, the edit, the sound and the grade are done by people.',
   },
   {
-    title: 'The Impossible Shot',
-    description: "The scene you thought was out of reach (the location that doesn't exist, the physics that can't be filmed, the aesthetic that costs a million dollars) is our starting point. We build the shot list first and solve the 'how' second.",
+    title: 'Your brand from your files',
+    body: 'Your real logo, product and on-screen text are set in the edit from your brand files, never drawn by the generator. Pharma claims and safety text come from copy your reviewers approved.',
   },
   {
-    title: 'Craft at Speed',
-    description: "The best creative work takes time. We disagree. AI has collapsed the gap between idea and execution. We move at the speed of culture without ever moving away from craft.",
-  },
-  {
-    title: 'No Compromise',
-    description: "Traditional agencies compromise. Budgets force cuts. Crews have limits. Schedules slip. We operate without those constraints, which means the version you imagined is the version that gets made.",
-  },
-  {
-    title: 'The Audience Decides',
-    description: "Beautiful films that don't move people are screensavers. Every story we tell is designed to create a specific feeling in a specific viewer at a specific moment. That's craft.",
+    title: 'Every cut you need',
+    body: 'The master plus the cutdowns and aspect ratios each channel needs, such as widescreen, vertical and square, with captions.',
   },
 ]
 
+const brandFrom = PRICES.find((p) => p.offer === 'brand-film')?.from ?? 'US$5,000'
+const linkClass = 'text-white underline decoration-[#ebff00] underline-offset-4 hover:text-[#ebff00]'
+const h2Style = { ...displayStyle, fontSize: 'clamp(40px, 6vw, 84px)' }
 
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="pt-40 pb-16 max-w-7xl mx-auto px-6 lg:px-8">
-        <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Our Story</p>
-        <h1
-          style={{ ...displayStyle, fontSize: 'clamp(60px, 12vw, 150px)' }}
-          className="text-white leading-none mb-6"
-        >
-          ABOUT US
-        </h1>
+      <PageHero
+        label="About"
+        lines={['An AI film studio', 'in Calgary.']}
+        dek={
+          <p>
+            {FOUNDER.name} founded {SITE.name} in {SITE.foundingYear}. It makes brand films and commercials for brands across the
+            US and Canada, from {brandFrom}. {PRODUCTION.summary}
+          </p>
+        }
+      />
+
+      {/* The studio */}
+      <section className="border-t border-[#1a1a1a] py-24">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+          <h2 data-reveal="mask" style={h2Style} className="text-white leading-[0.9]">
+            <span>What we do</span>
+          </h2>
+          <div className="space-y-6 text-[#a3a3a3] text-lg leading-relaxed">
+            <p>{STUDIO_LINE}</p>
+            <p>
+              Brands come to us when the film they want would need a crew, a location, talent and weeks of production,
+              and they want it without a shoot. See{' '}
+              <Link href="/how-we-make-an-ai-brand-film" className={linkClass}>how a film gets made</Link> and{' '}
+              <Link href="/work" className={linkClass}>the films</Link>.
+            </p>
+          </div>
+        </div>
       </section>
 
-      {/* Mission */}
-      <section className="border-t border-[#1a1a1a] py-24">
+      {/* How we work */}
+      <section className="border-t border-[#1a1a1a] py-24 bg-[#050505]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
-            <div>
-              <h2
-                style={{ ...displayStyle, fontSize: 'clamp(40px, 6vw, 75px)' }}
-                className="text-white leading-none mb-8"
-              >
-                WE MAKE FILMS<br />FOR BRANDS.<br />
-                <span style={{ color: '#ebff00' }}>FULL STOP.</span>
-              </h2>
-            </div>
-            <div className="space-y-6 text-[#888888] leading-relaxed">
-              <p>
-                There is a scene in every brand&apos;s story that has never been put on screen.
-                The one that would make people actually feel something. The one that would make
-                them stop, rewatch, and share it without being asked. That scene exists. It just
-                hasn&apos;t been made yet.
-              </p>
-              <p>
-                Ruminate X was built to make that scene. We are a cinematic story studio — not
-                a content factory, not an ad agency, not a video vendor. We approach every brief
-                the way a director approaches a script: with obsessive attention to narrative,
-                to emotion, to the exact frame where everything clicks.
-              </p>
-              <p>
-                AI gives us the production capability to execute any shot list imaginable.
-                But capability without craft is just noise. Story is what separates a film from
-                a file. We bring both.
-              </p>
-              <p>{STUDIO_LINE}</p>
-              <p>
-                Based in Calgary, making films for brands wherever a great story deserves to be told. See{' '}
-                <Link href="/how-we-make-an-ai-brand-film" className="text-[#ebff00] hover:underline">how we make an AI brand film</Link>{' '}
-                and <Link href="/work" className="text-[#ebff00] hover:underline">the work</Link>.
-              </p>
-            </div>
+          <h2 data-reveal="mask" style={h2Style} className="text-white leading-[0.9] mb-12">
+            <span>How every film is made</span>
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#1a1a1a] border border-[#1a1a1a]">
+            {rules.map((r) => (
+              <div key={r.title} className="bg-[#050505] p-8 lg:p-10">
+                <h3 className="text-white mb-3" style={{ ...displayStyle, fontSize: '34px', lineHeight: 1 }}>
+                  {r.title}
+                </h3>
+                <p className="text-[#a3a3a3] leading-relaxed">{r.body}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -115,84 +108,52 @@ export default function AboutPage() {
       {/* Founder */}
       <section id="founder" className="border-t border-[#1a1a1a] py-24">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema) }} />
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           <div>
-            <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Founder</p>
-            <h2 style={{ ...displayStyle, fontSize: 'clamp(40px, 6vw, 75px)' }} className="text-white leading-none">
-              {FOUNDER.name}
+            <p className="text-[#8a8a86] text-[15px] mb-4">Founder</p>
+            <h2 data-reveal="mask" style={h2Style} className="text-white leading-[0.9]">
+              <span>{FOUNDER.name}</span>
             </h2>
           </div>
-          <div className="space-y-6 text-[#888888] leading-relaxed">
+          <div className="space-y-6 text-[#a3a3a3] text-lg leading-relaxed">
             <p>
               {FOUNDER.name} founded {SITE.name} in {SITE.city} in {SITE.foundingYear}, and writes the studio&apos;s guides on
-              how AI brand films and commercials get made. {PRODUCTION.summary}
+              how AI brand films and commercials get made.
             </p>
             <p>
               The same creative group runs{' '}
               {RELATED.map((r, i) => (
                 <span key={r.name}>
                   {i > 0 && ' and '}
-                  <a href={r.url} className="text-[#ebff00] hover:underline" rel="noopener">{r.name}</a>, {r.role}
+                  <a href={r.url} className={linkClass} rel="noopener">{r.name}</a>, {r.role}
                 </span>
               ))}
-              . To talk about a film, email <a href={`mailto:${SITE.email}`} className="text-[#ebff00] hover:underline">{SITE.email}</a>.
+              . To talk about a film, email <a href={`mailto:${SITE.email}`} className={linkClass}>{SITE.email}</a>.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="border-t border-[#1a1a1a] py-24 bg-[#050505]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Our Values</p>
-          <h2
-            style={{ ...displayStyle, fontSize: 'clamp(48px, 8vw, 100px)' }}
-            className="text-white leading-none mb-16"
-          >
-            HOW WE THINK
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {values.map(({ title, description }) => (
-              <div key={title} className="border border-[#1a1a1a] p-8 hover:border-[#ebff00]/20 transition-colors">
-                <h3 style={{ ...displayStyle, fontSize: '28px', color: '#ebff00' }} className="mb-4">
-                  {title}
-                </h3>
-                <p className="text-[#666666] text-sm leading-relaxed">{description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Global reach */}
+      {/* Where we work */}
       <section className="border-t border-[#1a1a1a] py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Our Reach</p>
-              <h2
-                style={{ ...displayStyle, fontSize: 'clamp(48px, 7vw, 90px)' }}
-                className="text-white leading-none mb-8"
-              >
-                CALGARY.<br />
-                <span style={{ color: '#ebff00' }}>THE WORLD.</span>
-              </h2>
-              <p className="text-[#888888] leading-relaxed mb-6">
-                Nothing we make is filmed, so where a brand is based doesn&apos;t change how its film gets made. Briefs,
-                boards and review rounds happen online, from our studio in Calgary.
-              </p>
-              <p className="text-[#888888] leading-relaxed">
-                Time zones don&apos;t slow us down. Neither does distance. What matters is the work.
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+          <div>
+            <h2 data-reveal="mask" style={h2Style} className="text-white leading-[0.9] mb-8">
+              <span>Made in Calgary, for the US and Canada</span>
+            </h2>
+            <p className="text-[#a3a3a3] text-lg leading-relaxed">{MARKETS.line}</p>
+          </div>
+          <div>
+            <p className="text-[#8a8a86] text-[15px] mb-4">What we make</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#1a1a1a] border border-[#1a1a1a]">
               {OFFERS.map((o) => (
                 <Link
                   key={o.key}
                   href={o.path ?? '/services'}
-                  className="border border-[#1a1a1a] px-6 py-4 text-sm uppercase tracking-[0.2em] text-[#666666] hover:text-[#ebff00] hover:border-[#ebff00]/30 transition-colors"
+                  className="group flex items-center justify-between gap-4 bg-[#080808] px-6 py-5 text-[15px] text-[#cfcfcb] hover:text-white transition-colors duration-200"
                 >
                   {o.name}
+                  <span aria-hidden="true" className="w-[5px] h-[5px] bg-[#ebff00] scale-0 group-hover:scale-100 transition-transform duration-300" />
                 </Link>
               ))}
             </div>
@@ -200,24 +161,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-24 border-t border-[#1a1a1a] text-center">
-        <div className="max-w-2xl mx-auto px-6">
-          <h2
-            style={{ ...displayStyle, fontSize: 'clamp(40px, 6vw, 80px)' }}
-            className="text-white leading-none mb-6"
-          >
-            BRING US<br />THE SCENE.<br />
-            <span style={{ color: '#ebff00' }}>WE&apos;LL MAKE IT.</span>
-          </h2>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors"
-          >
-            Get In Touch
-          </Link>
-        </div>
-      </section>
+      <GuideCta
+        title="Send the brief."
+        body={`Tell us what the film has to do, where it will run and when you need it. Every film is quoted from the brief, from ${brandFrom}.`}
+      />
     </>
   )
 }

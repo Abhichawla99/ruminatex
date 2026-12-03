@@ -24,7 +24,7 @@ const organizationSchema = {
   logo: SITE.logo,
   image: `${SITE.url}${SITE.ogImage}`,
   description: `${STUDIO_LINE} ${PRODUCTION.summary}`,
-  slogan: 'No idea is impossible.',
+  slogan: 'Nothing you see here was filmed.',
   email: SITE.email,
   telephone: SITE.phone,
   foundingDate: String(SITE.foundingYear),
@@ -370,43 +370,43 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
               <div>
-                <p className="text-[#ebff00] text-xs uppercase tracking-[0.2em] mb-3">What We Make</p>
+                <p className="text-[#8a8a86] text-[15px] mb-3">What We Make</p>
                 <ul className="space-y-2 text-[#888888]">
                   {OFFERS.map((o) => (
                     <li key={o.key} className="flex items-start gap-2">
-                      <span className="text-[#ebff00] mt-0.5">·</span>
+                      <span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" />
                       {o.path ? <Link href={o.path} className="hover:text-[#ebff00]">{o.name}</Link> : o.name}
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
-                <p className="text-[#ebff00] text-xs uppercase tracking-[0.2em] mb-3">Made For</p>
+                <p className="text-[#8a8a86] text-[15px] mb-3">Made For</p>
                 <ul className="space-y-2 text-[#888888]">
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Consumer brands</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> <Link href="/ai-video-production-healthcare" className="hover:text-[#ebff00]">Pharma &amp; pharmacy companies</Link></li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Labs &amp; medical companies</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> <Link href="/ai-corporate-video-production" className="hover:text-[#ebff00]">Companies of every size</Link></li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Consumer brands</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> <Link href="/ai-video-production-healthcare" className="hover:text-[#ebff00]">Pharma &amp; pharmacy companies</Link></li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Labs &amp; medical companies</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> <Link href="/ai-corporate-video-production" className="hover:text-[#ebff00]">Companies of every size</Link></li>
                 </ul>
               </div>
               <div>
-                <p className="text-[#ebff00] text-xs uppercase tracking-[0.2em] mb-3">Why Ruminate X</p>
+                <p className="text-[#8a8a86] text-[15px] mb-3">Why Ruminate X</p>
                 <ul className="space-y-2 text-[#888888]">
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Every frame made with generative AI</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> No crews, sets or location shoots</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Script, boards, edit, sound and grade by people</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Your real logo and type, set from your files</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Cutdowns and ratios for every channel</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Every frame made with generative AI</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> No crews, sets or location shoots</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Script, boards, edit, sound and grade by people</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Your real logo and type, set from your files</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Cutdowns and ratios for every channel</li>
                 </ul>
               </div>
               <div>
-                <p className="text-[#ebff00] text-xs uppercase tracking-[0.2em] mb-3">Studio Details</p>
+                <p className="text-[#8a8a86] text-[15px] mb-3">Studio Details</p>
                 <ul className="space-y-2 text-[#888888]">
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Type: AI film studio</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Location: Calgary, Alberta</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Serves: <Link href="/markets/ai-video-production-usa" className="hover:text-[#ebff00]">brands in the United States</Link> and Canada</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Pricing: {PRICES.find((p) => p.offer === 'brand-film') ? `brand films and commercials from ${PRICES.find((p) => p.offer === 'brand-film')!.from}` : 'quoted from the brief'}</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Founded: {SITE.foundingYear}</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Type: AI film studio</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Location: Calgary, Alberta</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Serves: <Link href="/markets/ai-video-production-usa" className="hover:text-[#ebff00]">brands in the United States</Link> and Canada</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Pricing: {PRICES.find((p) => p.offer === 'brand-film') ? `brand films and commercials from ${PRICES.find((p) => p.offer === 'brand-film')!.from}` : 'quoted from the brief'}</li>
+                  <li className="flex items-start gap-2"><span aria-hidden="true" className="mt-[0.6em] w-[5px] h-[5px] flex-none bg-[#ebff00]" /> Founded: {SITE.foundingYear}</li>
                 </ul>
               </div>
             </div>
@@ -469,7 +469,7 @@ export default function HomePage() {
                   {item.title}
                 </h3>
                 <p className="text-sm text-[#888888] leading-relaxed mb-6">{item.description}</p>
-                <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-white/80 group-hover:text-[#ebff00] transition-colors duration-200">
+                <span className="inline-flex items-center gap-2 text-sm text-white/80 group-hover:text-[#ebff00] transition-colors duration-200">
                   Read more
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />

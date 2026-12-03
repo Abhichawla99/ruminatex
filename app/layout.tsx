@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: '%s | Ruminate X',
   },
   description:
-    'Ruminate X is an AI film studio in Calgary that makes brand films and AI commercials for consumer brands, pharma and pharmacy companies, labs and medical companies. Every frame is made with AI. No idea is impossible.',
+    'Ruminate X is an AI film studio in Calgary that makes brand films and AI commercials for consumer brands, pharma and pharmacy companies, labs and medical companies. Every frame is made with AI.',
   keywords: [
     'AI film studio',
     'AI video production agency',

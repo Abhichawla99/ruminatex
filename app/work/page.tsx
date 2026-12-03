@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { portfolioItems } from '@/lib/portfolio'
 import FilmCard from '@/components/FilmCard'
-import { PRODUCTION } from '@/lib/seo/facts'
+import { PRICES, PRODUCTION } from '@/lib/seo/facts'
+import PageHero from '@/components/PageHero'
+import { GuideCta } from '@/components/guide/Guide'
 import { videoLd } from '@/lib/seo/schema'
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   },
 }
 
-const displayStyle = { fontFamily: 'var(--font-bebas-neue), sans-serif' }
+const brandFrom = PRICES.find((p) => p.offer === 'brand-film')?.from ?? 'US$5,000'
 
 export default function WorkPage() {
   const ld = portfolioItems.map(videoLd).filter((v) => v !== null)
@@ -25,19 +26,11 @@ export default function WorkPage() {
       {ld.map((obj, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
       ))}
-      {/* Hero */}
-      <section className="pt-40 pb-16 max-w-7xl mx-auto px-6 lg:px-8">
-        <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">The Reel</p>
-        <h1
-          style={{ ...displayStyle, fontSize: 'clamp(60px, 12vw, 150px)' }}
-          className="text-white leading-none mb-6"
-        >
-          THE<br />FILMS.
-        </h1>
-        <p className="text-[#888888] text-lg max-w-xl">
-          Every frame earned. {PRODUCTION.summary} Spec and original films are marked as spec or original.
-        </p>
-      </section>
+      <PageHero
+        label={`${portfolioItems.length} films, best first`}
+        lines={['The films.']}
+        dek={<p>{PRODUCTION.summary} Spec and original films are labeled as spec or original.</p>}
+      />
 
       {/* Films, best first */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-32">
@@ -49,24 +42,10 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="border-t border-[#1a1a1a] py-24 text-center">
-        <div className="max-w-2xl mx-auto px-6">
-          <h2 style={{ ...displayStyle, fontSize: 'clamp(40px, 6vw, 80px)' }} className="text-white leading-none mb-6">
-            READY TO MAKE<br />
-            <span style={{ color: '#ebff00' }}>YOUR FILM?</span>
-          </h2>
-          <p className="text-[#888888] mb-8">
-            Tell us the scene in your head, the one your brand has been trying to tell. We start with story. Always.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors"
-          >
-            Start a Project
-          </Link>
-        </div>
-      </section>
+      <GuideCta
+        title="Send the brief."
+        body={`Tell us what the film has to do, where it will run and when you need it. Every film is quoted from the brief, from ${brandFrom}.`}
+      />
     </>
   )
 }

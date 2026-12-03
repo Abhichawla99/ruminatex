@@ -36,19 +36,19 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="border border-[#ebff00]/30 p-12 text-center">
+      <div className="border border-[#1a1a1a] bg-[#0d0d0c] p-10 md:p-12">
         <span
-          className="block mb-4"
-          style={{ fontFamily: 'var(--font-bebas-neue), sans-serif', fontSize: '60px', color: '#ebff00' }}
+          className="block mb-4 text-white"
+          style={{ fontFamily: 'var(--font-bebas-neue), sans-serif', fontSize: '64px', lineHeight: 0.9 }}
         >
-          SENT.
+          Brief sent.
         </span>
         <p className="text-[#888888] mb-6">
           Your email client should have opened with the details. We&apos;ll be in touch soon.
         </p>
         <button
           onClick={() => setSubmitted(false)}
-          className="text-xs uppercase tracking-[0.2em] text-[#666666] hover:text-white transition-colors"
+          className="text-sm text-[#8a8a86] hover:text-white transition-colors"
         >
           Send another message
         </button>
@@ -58,7 +58,7 @@ export default function ContactForm() {
 
   const inputClass =
     'w-full bg-[#111111] border border-[#1a1a1a] text-white px-4 py-3 text-sm focus:border-[#ebff00]/50 focus:outline-none transition-colors placeholder:text-[#444444]'
-  const labelClass = 'block text-xs uppercase tracking-[0.2em] text-[#ebff00] mb-2'
+  const labelClass = 'block text-[15px] text-[#cfcfcb] mb-2'
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -147,7 +147,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="w-full bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] py-4 hover:bg-white transition-colors"
+        className="rx-btn rx-btn-y rx-btn-lg w-full justify-center"
       >
         Send Message
       </button>
