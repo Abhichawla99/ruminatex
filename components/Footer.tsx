@@ -16,7 +16,7 @@ export default function Footer() {
               RUMINATE X
             </Link>
             <p className="text-[#666666] text-sm leading-relaxed max-w-xs">
-              AI-powered cinematic production for brands that dare to imagine differently. No idea is impossible.
+              An AI film studio in Calgary making brand films and commercials for brands across the US and Canada. Every frame is made with AI; people write, board, cut, score and grade every film.
             </p>
             <div className="flex gap-6 mt-6">
               <a
@@ -43,7 +43,8 @@ export default function Footer() {
             <h3 className="text-xs uppercase tracking-[0.2em] text-[#ebff00] mb-6">Studio</h3>
             <div className="flex flex-col gap-3">
               {[
-                { label: 'Our Work', href: '/work' },
+                { label: 'Films', href: '/work' },
+                { label: "How it's made", href: '/how-we-make-an-ai-brand-film' },
                 { label: 'Services', href: '/services' },
                 { label: 'About', href: '/about' },
                 { label: 'Blog', href: '/blog' },
@@ -77,7 +78,7 @@ export default function Footer() {
                 +1 (587) 804-9266
               </a>
               <p className="text-sm text-[#888888]">Calgary, Alberta, Canada</p>
-              <p className="text-sm text-[#888888]">Serving clients worldwide</p>
+              <p className="text-sm text-[#888888]">Films for brands across the US and Canada</p>
             </div>
           </div>
         </div>
@@ -88,7 +89,7 @@ export default function Footer() {
             © {currentYear} Ruminate X. All rights reserved.
           </p>
           <p className="text-xs text-[#444444]">
-            AI Creative Studio · Calgary, Canada · Serving Brands Worldwide
+            AI film studio, Calgary. Films for brands across the US and Canada.
           </p>
         </div>
       </div>

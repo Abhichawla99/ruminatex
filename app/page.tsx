@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { portfolioItems } from '@/lib/portfolio'
 import FilmCard from '@/components/FilmCard'
+import HeroReel from '@/components/HeroReel'
+import { Roll } from '@/components/Navigation'
 import { FOUNDER, MARKETS, OFFERS, PRICES, PRODUCTION, SITE, STUDIO_LINE, inSentence, priceLine } from '@/lib/seo/facts'
 import { faqLd } from '@/lib/seo/schema'
 
@@ -102,25 +104,12 @@ const HOME_FAQS = [
   },
 ]
 
-const tickerItems = [
-  'BRAND FILMS',
-  'AI PRODUCTION',
-  'COMMERCIALS',
-  'FASHION CONTENT',
-  'SOCIAL CONTENT',
-  'PRODUCT LAUNCHES',
-  'IMPOSSIBLE IDEAS',
-  'CINEMATIC STORIES',
-  'E-COMMERCE BRANDS',
-  'NO LIMITS',
-]
-
 const services = [
   {
     number: '01',
     title: 'Brand Films',
     description:
-      'Not a video. A film. We find the story at the core of your brand, the tension and the reason people should care, and put it on screen with cinema-grade storytelling that makes your brand impossible to forget.',
+      'A film about what your brand stands for. We write it, board every shot, generate it, then cut, score and grade it.',
     category: 'Story-Driven Cinema',
     href: '/ai-brand-film-agency',
   },
@@ -128,7 +117,7 @@ const services = [
     number: '02',
     title: 'AI Commercials',
     description:
-      'The commercial Ridley Scott would make if he had no budget ceiling and no production constraints. Impossible worlds. Perfect physics. Sequences that shouldn\'t exist. AI lets us build the shot list first and worry about "how" second.',
+      "Spots for TV, streaming and social, including shots a shoot can't get: an opera house at capacity, a dragon in a town square.",
     category: 'Cinematic Commercials',
     href: '/ai-commercial-production',
   },
@@ -176,30 +165,9 @@ const services = [
     number: '08',
     title: 'Fashion & Lifestyle',
     description:
-      'Editorial precision. Aspirational by design. Locations that don\'t exist, light that can\'t be replicated, and the look that defines the season, without a single flight or location scout.',
+      "Campaign films and stills set in places that don't exist, lit for the season's look, with no flights or location scouts.",
     category: 'Fashion & Editorial',
     href: '/ai-video-production-fashion',
-  },
-]
-
-const valueProps = [
-  {
-    stat: '0',
-    label: 'Shoot days to book',
-    description:
-      'No crew, set, location, talent or travel. The shot list starts with the idea instead of the budget, and a scene that would need a helicopter costs the same as one at a desk.',
-  },
-  {
-    stat: '∞',
-    label: 'Creative possibilities',
-    description:
-      "No set. No budget ceiling. No 'that's not possible.' If you can imagine it, we make it real.",
-  },
-  {
-    stat: '100%',
-    label: 'Of every frame made with AI',
-    description:
-      'Every shot is boarded before it is generated, then checked against the board and generated again until faces, hands and your product hold. People write, cut, score, mix and grade every film.',
   },
 ]
 
@@ -256,9 +224,19 @@ const intentPaths = [
 
 const displayStyle = { fontFamily: 'var(--font-bebas-neue), sans-serif' }
 
+// The six stages, as the pipeline page (/how-we-make-an-ai-brand-film) describes them.
+const stages = [
+  { name: 'Brief', what: 'You send the product, the audience and the feeling the film has to leave. A creative brief comes back with references, tone and the one message the film must land.', approve: 'the brief and the quote' },
+  { name: 'Brand world', what: 'Palette, light, texture, camera language and casting are fixed before any shot exists.', approve: 'the look' },
+  { name: 'Script and boards', what: 'The script is written to the one message, then broken into shots, each with framing, motion and length.', approve: 'the script and shot list' },
+  { name: 'Generation passes', what: 'Each shot is generated, checked against its board and generated again. Faces, hands, product details and brand colors get extra passes.', approve: 'nothing yet; you see it in the cut' },
+  { name: 'Edit, sound, grade', what: 'Takes are cut to the script. Your logo and on-screen text are set from your brand files, then sound, music and one grade across every shot.', approve: 'the rough cut, then the fine cut' },
+  { name: 'Delivery', what: 'The master plus the cuts the brief calls for, such as widescreen, vertical and square, with captions.', approve: 'the final files' },
+]
+
 export default function HomePage() {
   const featuredVideos = portfolioItems.filter((v) => v.featured)
-  const repeatedTicker = [...tickerItems, ...tickerItems]
+  const brandFrom = PRICES.find((p) => p.offer === 'brand-film')?.from ?? 'US$5,000'
 
   return (
     <>
@@ -268,98 +246,105 @@ export default function HomePage() {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(HOME_FAQS)) }} />
 
-      {/* ─── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative min-h-screen flex flex-col justify-center overflow-hidden">
-        {/* Showreel background: silent loop cut from our films. Poster shows for reduced motion. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(/reel/poster.jpg?v=2)' }}
-        />
-        <video
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover motion-reduce:hidden"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/reel/poster.jpg?v=2"
-        >
-          <source src="/reel/reel-720.mp4?v=3" type="video/mp4" media="(max-width: 768px)" />
-          <source src="/reel/reel-1080.mp4?v=3" type="video/mp4" />
-        </video>
-        {/* Darken so the headline stays readable over any shot */}
-        <div className="absolute inset-0 bg-[#080808]/60" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/90 via-[#080808]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/70 via-transparent to-[#080808]" />
+      {/* ─── HERO: the reel, the line, the slate ──────────────────── */}
+      <HeroReel price={brandFrom} />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 border border-[#ebff00]/30 px-4 py-2 mb-10">
-            <span className="w-1.5 h-1.5 bg-[#ebff00] rounded-full animate-pulse" />
-            <span className="text-[#ebff00] text-xs uppercase tracking-[0.3em]">
-              AI Film Studio · Calgary
-            </span>
-          </div>
-
-          {/* Headline */}
-          <h1
-            className="leading-none tracking-tight text-white mb-8 max-w-5xl"
-            style={{ ...displayStyle, fontSize: 'clamp(70px, 14vw, 190px)' }}
-          >
-            NO IDEA
-            <br />
-            <span style={{ color: '#ebff00' }}>IS IMPOSSIBLE.</span>
-          </h1>
-
-          <p className="text-lg md:text-xl text-[#888888] max-w-xl mb-12 leading-relaxed">
-            Ruminate X makes cinema-grade brand films and AI commercials for consumer brands, pharma, labs and
-            medical companies. Every frame is made with AI, so there is no crew, set or location to book. Every
-            brief is treated like a film.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link
-              href="/work"
-              className="inline-flex items-center justify-center gap-3 bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors duration-200"
-            >
-              See Our Work
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-3 border border-white/20 text-white font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:border-[#ebff00] hover:text-[#ebff00] transition-colors duration-200"
-            >
-              Start a Project
-            </Link>
-          </div>
-
-          {/* Stats row */}
-          <div className="grid grid-cols-3 gap-8 mt-20 pt-12 border-t border-[#1a1a1a]">
-            {[
-              { value: '0', label: 'Crews, sets or location days' },
-              { value: '∞', label: 'Creative possibilities' },
-              { value: '100%', label: 'Of every frame made with AI' },
-            ].map(({ value, label }) => (
-              <div key={label}>
-                <p
-                  className="text-[#ebff00] mb-1"
-                  style={{ ...displayStyle, fontSize: 'clamp(32px, 4vw, 52px)' }}
-                >
-                  {value}
-                </p>
-                <p className="text-xs uppercase tracking-[0.15em] text-[#666666]">{label}</p>
-              </div>
+      {/* ─── FILMS ────────────────────────────────────────────────── */}
+      <section className="pt-24 lg:pt-32 pb-24 max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="flex justify-between items-end gap-6 mb-10 md:mb-14">
+          <h2 data-reveal="mask" className="text-white leading-[0.9]" style={{ ...displayStyle, fontSize: 'clamp(44px, 6.5vw, 96px)' }}>
+            <span>Films</span>
+          </h2>
+          <Link href="/work" className="rx-btn mb-2 shrink-0">
+            <Roll>{`All ${portfolioItems.length} films`}</Roll>
+          </Link>
+        </div>
+        <div className="flex flex-col gap-4 md:gap-6">
+          {featuredVideos[0] && <FilmCard film={featuredVideos[0]} index={0} variant="lead" />}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            {featuredVideos.slice(1, 5).map((video, i) => (
+              <FilmCard key={video.id} film={video} index={i + 1} />
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <span className="text-[#444444] text-[10px] uppercase tracking-[0.3em]">Scroll</span>
-          <div className="w-px h-12 bg-gradient-to-b from-[#ebff00]/50 to-transparent" />
+      {/* ─── HOW A FILM GETS MADE (from the pipeline page) ───────── */}
+      <section className="py-24 lg:py-32 border-t border-[#1a1a1a] bg-[#050505]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-10 lg:gap-20 mb-14">
+            <h2 data-reveal="mask" className="text-white leading-[0.9]" style={{ ...displayStyle, fontSize: 'clamp(44px, 6.5vw, 96px)' }}>
+              <span>Every shot is boarded before it&apos;s generated.</span>
+            </h2>
+            <div className="lg:pt-3">
+              <p className="text-[#a3a3a3] text-lg leading-relaxed mb-6">
+                A film moves through six stages, and you sign off at four of them. Nothing is generated until you have
+                approved the script and the shot list.
+              </p>
+              <Link href="/how-we-make-an-ai-brand-film" className="rx-btn">
+                <Roll>How a film gets made</Roll>
+              </Link>
+            </div>
+          </div>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1a1a1a] border border-[#1a1a1a]">
+            {stages.map((st, i) => (
+              <li key={st.name} className="bg-[#050505] p-7 lg:p-8 flex flex-col">
+                <span className="font-mono-rx text-xs text-[#8a8a86] mb-6">Stage {i + 1} of {stages.length}</span>
+                <h3 className="text-white mb-3" style={{ ...displayStyle, fontSize: '34px', lineHeight: 1 }}>
+                  {st.name}
+                </h3>
+                <p className="text-[#a3a3a3] text-[15px] leading-relaxed mb-6">{st.what}</p>
+                <p className="mt-auto text-sm text-white">
+                  <span className="text-[#8a8a86]">You approve: </span>
+                  {st.approve}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ─── WHAT WE MAKE ─────────────────────────────────────────── */}
+      <section className="py-24 lg:py-32 border-t border-[#1a1a1a]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex justify-between items-end gap-6 mb-12">
+            <h2 data-reveal="mask" className="text-white leading-[0.9]" style={{ ...displayStyle, fontSize: 'clamp(44px, 6.5vw, 96px)' }}>
+              <span>What we make</span>
+            </h2>
+            <span className="mb-2 shrink-0 hidden sm:block">
+              <Link href="/services" className="rx-btn">
+                <Roll>All services</Roll>
+              </Link>
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 border-t border-[#1a1a1a]">
+            {services.map((service) => (
+              <Link
+                key={service.href + service.title}
+                href={service.href}
+                className="group grid grid-cols-[minmax(0,1fr)_auto] gap-6 py-8 border-b border-[#1a1a1a]"
+              >
+                <div>
+                  <h3
+                    className="text-white mb-2 group-hover:text-[#ebff00] transition-colors duration-200"
+                    style={{ ...displayStyle, fontSize: 'clamp(28px, 2.6vw, 36px)', lineHeight: 1 }}
+                  >
+                    {service.title}
+                  </h3>
+                  <p className="text-[#a3a3a3] text-[15px] leading-relaxed">{service.description}</p>
+                </div>
+                <svg
+                  className="w-5 h-5 mt-2 text-[#8a8a86] group-hover:text-[#ebff00] group-hover:translate-x-1 transition-all duration-300"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -368,7 +353,6 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div>
-              <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">About the Studio</p>
               <h2 className="text-white text-xl font-bold mb-4 leading-snug">
                 Ruminate X: the AI film studio for brand films and AI commercials
               </h2>
@@ -430,157 +414,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── TICKER ───────────────────────────────────────────────── */}
-      <section className="border-y border-[#1a1a1a] bg-[#080808] overflow-hidden py-4">
-        <div className="flex animate-marquee whitespace-nowrap">
-          {repeatedTicker.map((item, i) => (
-            <span key={i} className="inline-flex items-center">
-              <span
-                className="px-8 text-white/10"
-                style={{ ...displayStyle, fontSize: 'clamp(32px, 4vw, 48px)', letterSpacing: '0.1em' }}
-              >
-                {item}
-              </span>
-              <span className="text-[#ebff00] text-2xl">·</span>
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* ─── FEATURED WORK ────────────────────────────────────────── */}
-      <section className="py-24 lg:py-32 max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex justify-between items-end mb-16">
-          <div>
-            <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-3">Selected Projects</p>
-            <h2 style={{ ...displayStyle, fontSize: 'clamp(48px, 8vw, 100px)' }} className="text-white leading-none">
-              OUR WORK
-            </h2>
-          </div>
-          <Link
-            href="/work"
-            className="hidden md:inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-[#888888] hover:text-[#ebff00] transition-colors"
-          >
-            View All
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </Link>
-        </div>
-
-        <div className="flex flex-col gap-4 md:gap-6">
-          {featuredVideos[0] && <FilmCard film={featuredVideos[0]} index={0} variant="lead" />}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            {featuredVideos.slice(1, 5).map((video, i) => (
-              <FilmCard key={video.id} film={video} index={i + 1} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── SERVICES ─────────────────────────────────────────────── */}
-      <section className="py-24 lg:py-32 border-t border-[#1a1a1a]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="mb-16">
-            <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-3">What We Do</p>
-            <h2 style={{ ...displayStyle, fontSize: 'clamp(48px, 8vw, 100px)' }} className="text-white leading-none">
-              SERVICES
-            </h2>
-          </div>
-          <div className="divide-y divide-[#1a1a1a]">
-            {services.map((service) => (
-              <Link
-                key={service.number}
-                href={service.href}
-                className="group flex flex-col md:flex-row items-start md:items-center gap-6 py-8 hover:bg-[#0f0f0f] px-4 -mx-4 transition-colors duration-200"
-              >
-                <span
-                  style={{ ...displayStyle, fontSize: '48px', color: '#1a1a1a' }}
-                  className="group-hover:text-[#ebff00] transition-colors duration-300 min-w-[80px] block"
-                >
-                  {service.number}
-                </span>
-                <div className="flex-1">
-                  <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 mb-2">
-                    <h3 style={{ ...displayStyle, fontSize: 'clamp(24px, 3vw, 36px)' }} className="text-white">
-                      {service.title}
-                    </h3>
-                    <span className="text-xs uppercase tracking-[0.2em] text-[#ebff00] border border-[#ebff00]/30 px-3 py-1 self-start">
-                      {service.category}
-                    </span>
-                  </div>
-                  <p className="text-[#666666] text-sm leading-relaxed max-w-2xl">{service.description}</p>
-                </div>
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                  <svg className="w-6 h-6 text-[#ebff00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── WHY RUMINATE X ───────────────────────────────────────── */}
-      <section className="py-24 lg:py-32 border-t border-[#1a1a1a] bg-[#050505]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-3">Why Us</p>
-              <h2
-                className="text-white leading-none mb-8"
-                style={{ ...displayStyle, fontSize: 'clamp(48px, 7vw, 90px)' }}
-              >
-                WE MAKE<br />FILMS.<br />
-                <span style={{ color: '#ebff00' }}>NOT CONTENT.</span>
-              </h2>
-              <p className="text-[#888888] leading-relaxed mb-8">
-                The world doesn&apos;t need more content. It needs more stories worth watching.
-                We approach every brief the way a director approaches a script — with intention,
-                with craft, with the obsessive belief that every single frame should earn its place.
-                AI is our tool. Story is our religion.
-              </p>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-[#ebff00] hover:text-white transition-colors"
-              >
-                About the Studio
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 gap-6">
-              {valueProps.map(({ stat, label, description }) => (
-                <div key={stat} className="border border-[#1a1a1a] p-8 hover:border-[#ebff00]/30 transition-colors">
-                  <div className="flex items-start gap-6">
-                    <span
-                      className="text-[#ebff00] leading-none flex-shrink-0"
-                      style={{ ...displayStyle, fontSize: '48px' }}
-                    >
-                      {stat}
-                    </span>
-                    <div>
-                      <h3 className="text-white font-bold uppercase tracking-wide mb-2 text-sm">{label}</h3>
-                      <p className="text-[#666666] text-sm leading-relaxed">{description}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ─── INDUSTRIES ───────────────────────────────────────────── */}
       <section className="py-24 border-t border-[#1a1a1a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-3">Industries</p>
-          <h2
-            className="text-white leading-none mb-12"
-            style={{ ...displayStyle, fontSize: 'clamp(48px, 7vw, 90px)' }}
-          >
-            WHO WE MAKE FILMS FOR
+          <h2 data-reveal="mask" className="text-white leading-[0.9] mb-12" style={{ ...displayStyle, fontSize: 'clamp(44px, 6.5vw, 96px)' }}>
+            <span>Who we make films for</span>
           </h2>
           <div className="flex flex-wrap gap-3">
             {[
@@ -598,7 +436,7 @@ export default function HomePage() {
               <Link
                 key={label}
                 href={href}
-                className="text-sm uppercase tracking-[0.15em] px-5 py-3 border border-[#1a1a1a] text-[#888888] hover:border-[#ebff00]/30 hover:text-[#ebff00] transition-colors"
+                className="text-[15px] px-5 py-3 border border-[#1a1a1a] text-[#cfcfcb] hover:border-white hover:text-white transition-colors duration-200"
               >
                 {label}
               </Link>
@@ -611,14 +449,8 @@ export default function HomePage() {
       <section className="py-24 border-t border-[#1a1a1a] bg-[#050505]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl mb-14">
-            <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Start Here</p>
-            <h2
-              className="text-white leading-none mb-6"
-              style={{ ...displayStyle, fontSize: 'clamp(40px, 6vw, 84px)' }}
-            >
-              WHAT ARE YOU
-              <br />
-              MAKING?
+            <h2 data-reveal="mask" className="text-white leading-[0.9] mb-6" style={{ ...displayStyle, fontSize: 'clamp(44px, 6.5vw, 96px)' }}>
+              <span>What are you making?</span>
             </h2>
             <p className="text-[#888888] text-lg leading-relaxed">
               Pick the film you need. Each page shows how Ruminate X makes it, what you get and what moves the price.
@@ -630,9 +462,9 @@ export default function HomePage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group border border-[#1a1a1a] bg-[#080808] p-6 hover:border-[#ebff00]/40 hover:bg-[#0b0b0b] transition-colors duration-200"
+                className="group border border-[#1a1a1a] bg-[#080808] p-6 hover:border-white/40 hover:bg-[#0b0b0b] transition-colors duration-200"
               >
-                <p className="text-[#ebff00] text-[11px] uppercase tracking-[0.25em] mb-3">{item.eyebrow}</p>
+                <p className="text-[#8a8a86] text-sm mb-3">{item.eyebrow}</p>
                 <h3 className="text-white text-xl font-semibold leading-snug mb-3 group-hover:text-[#ebff00] transition-colors duration-200">
                   {item.title}
                 </h3>
@@ -652,9 +484,8 @@ export default function HomePage() {
       {/* ─── FAQ (written as FAQPage JSON-LD above) ───────────────── */}
       <section className="py-24 border-t border-[#1a1a1a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-3">Questions</p>
-          <h2 style={{ ...displayStyle, fontSize: 'clamp(48px, 7vw, 90px)' }} className="text-white leading-none mb-12">
-            ABOUT RUMINATE X
+          <h2 data-reveal="mask" className="text-white leading-[0.9] mb-12" style={{ ...displayStyle, fontSize: 'clamp(44px, 6.5vw, 96px)' }}>
+            <span>Questions</span>
           </h2>
           <div className="max-w-3xl divide-y divide-[#1a1a1a] border-y border-[#1a1a1a]">
             {HOME_FAQS.map(({ q, a }) => (
@@ -667,37 +498,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── FINAL CTA ────────────────────────────────────────────── */}
-      <section className="py-32 lg:py-40 border-t border-[#1a1a1a] relative overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-          <span
-            className="text-white/[0.02] whitespace-nowrap"
-            style={{ ...displayStyle, fontSize: '20vw' }}
-          >
-            RUMINATE X
-          </span>
-        </div>
-        <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-8 text-center">
+            {/* ─── SEND THE BRIEF ───────────────────────────────────────── */}
+      <section className="py-28 lg:py-40 border-t border-[#1a1a1a]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-10 lg:gap-20 items-end">
           <h2
-            className="text-white mb-6 leading-none"
-            style={{ ...displayStyle, fontSize: 'clamp(48px, 8vw, 110px)' }}
+            data-reveal="mask"
+            className="text-white leading-[0.88]"
+            style={{ ...displayStyle, fontSize: 'clamp(72px, 13vw, 200px)' }}
           >
-            WHAT STORY<br />DOES YOUR BRAND<br />
-            <span style={{ color: '#ebff00' }}>NEED TO TELL?</span>
+            <span>Send the brief.</span>
           </h2>
-          <p className="text-[#888888] text-lg mb-10 max-w-xl mx-auto">
-            Bring us the brief. The vision. The scene in your head that no one else has been able to pull off.
-            That&apos;s exactly where we start.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-10 py-5 hover:bg-white transition-colors duration-200"
-          >
-            Start a Conversation
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </Link>
+          <div>
+            <p className="text-[#a3a3a3] text-lg leading-relaxed mb-8">
+              Tell us what the film has to do, where it will run and when you need it. Every film is quoted from the
+              brief, from {brandFrom}.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link href="/contact" className="rx-btn rx-btn-y rx-btn-lg">
+                <Roll>Send a brief</Roll>
+              </Link>
+              <a href={`mailto:${SITE.email}`} className="text-white hover:text-[#ebff00] transition-colors">
+                {SITE.email}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </>
