@@ -24,39 +24,25 @@ export default function FilmCard({ film, index, variant = 'tile', showDescriptio
   const number = String(index + 1).padStart(2, '0')
   const meta = [film.category, film.kind ? kindLabel[film.kind] : null].filter(Boolean).join(' · ')
 
-  // Lead plays whenever it is on screen. Tiles play on screen only on touch devices, where hover doesn't exist.
+  // Every film autoplays while it is on screen and pauses when it scrolls away, so only visible clips use bandwidth.
   useEffect(() => {
     const video = videoRef.current
     const card = cardRef.current
     if (!video || !card) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const touch = window.matchMedia('(hover: none)').matches
-    if (!isLead && !touch) return
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) video.play().catch(() => {})
         else video.pause()
       },
-      { threshold: 0.35 },
+      { threshold: 0.25 },
     )
     io.observe(card)
     return () => io.disconnect()
-  }, [isLead])
-
-  const onEnter = () => {
-    if (isLead || !videoRef.current) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    videoRef.current.currentTime = 0
-    videoRef.current.play().catch(() => {})
-  }
-  const onLeave = () => {
-    if (isLead || !videoRef.current) return
-    videoRef.current.pause()
-    setPlaying(false)
-  }
+  }, [])
 
   return (
-    <div ref={cardRef} onMouseEnter={onEnter} onMouseLeave={onLeave}>
+    <div ref={cardRef}>
       <VideoModal
         youtubeId={film.youtubeId}
         title={film.title}
