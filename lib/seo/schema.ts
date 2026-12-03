@@ -114,7 +114,7 @@ export function videoLd(item: PortfolioItem) {
     '@type': 'VideoObject',
     name: item.title,
     description: item.description,
-    thumbnailUrl: [getYoutubeThumbnail(item.youtubeId)],
+    thumbnailUrl: [item.poster ? `${SITE.url}${item.poster}` : getYoutubeThumbnail(item.youtubeId)],
     uploadDate: item.uploadDate,
     ...(item.durationSeconds ? { duration: `PT${item.durationSeconds}S` } : {}),
     embedUrl: `https://www.youtube-nocookie.com/embed/${item.youtubeId}`,

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { portfolioItems, getYoutubeThumbnail } from '@/lib/portfolio'
-import VideoModal from '@/components/VideoModal'
+import { portfolioItems } from '@/lib/portfolio'
+import FilmCard from '@/components/FilmCard'
 import { FOUNDER, MARKETS, OFFERS, PRICES, PRODUCTION, SITE, STUDIO_LINE, inSentence, priceLine } from '@/lib/seo/facts'
 import { faqLd } from '@/lib/seo/schema'
 
@@ -467,75 +467,11 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="flex flex-col gap-4">
-          {/* Hero featured video: full width, tall */}
-          {featuredVideos[0] && (
-            <VideoModal
-              youtubeId={featuredVideos[0].youtubeId}
-              title={featuredVideos[0].title}
-              className="group relative overflow-hidden bg-[#111111] w-full"
-              style={{ aspectRatio: '21/9' }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={getYoutubeThumbnail(featuredVideos[0].youtubeId)}
-                alt={`${featuredVideos[0].title}, ${featuredVideos[0].client}`}
-                className="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:opacity-55 group-hover:scale-105 transition-all duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/20 to-transparent" />
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="w-24 h-24 border-2 border-[#ebff00] flex items-center justify-center backdrop-blur-sm">
-                  <svg className="w-10 h-10 text-[#ebff00] ml-2" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
-                <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-2">
-                  {featuredVideos[0].category} · Featured
-                </p>
-                <h3
-                  style={{ ...displayStyle, fontSize: 'clamp(32px, 5vw, 72px)' }}
-                  className="text-white leading-none mb-2"
-                >
-                  {featuredVideos[0].title}
-                </h3>
-                <p className="text-[#888888] text-sm">{featuredVideos[0].client}</p>
-              </div>
-            </VideoModal>
-          )}
-
-          {/* Remaining featured videos: 3-column grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {featuredVideos.slice(1).map((video) => (
-              <VideoModal
-                key={video.id}
-                youtubeId={video.youtubeId}
-                title={video.title}
-                className="group relative overflow-hidden bg-[#111111] aspect-video"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={getYoutubeThumbnail(video.youtubeId)}
-                  alt={`${video.title}, ${video.client}`}
-                  className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-50 group-hover:scale-105 transition-all duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent" />
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="w-16 h-16 border-2 border-[#ebff00] flex items-center justify-center backdrop-blur-sm">
-                    <svg className="w-6 h-6 text-[#ebff00] ml-1" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <p className="text-[#ebff00] text-xs uppercase tracking-[0.2em] mb-1">{video.category}</p>
-                  <h3 style={{ ...displayStyle, fontSize: 'clamp(20px, 2.5vw, 30px)' }} className="text-white">
-                    {video.title}
-                  </h3>
-                  <p className="text-[#888888] text-sm mt-1">{video.client}</p>
-                </div>
-              </VideoModal>
+        <div className="flex flex-col gap-4 md:gap-6">
+          {featuredVideos[0] && <FilmCard film={featuredVideos[0]} index={0} variant="lead" />}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            {featuredVideos.slice(1, 5).map((video, i) => (
+              <FilmCard key={video.id} film={video} index={i + 1} />
             ))}
           </div>
         </div>

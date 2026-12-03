@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { portfolioItems, getYoutubeThumbnail } from '@/lib/portfolio'
-import VideoModal from '@/components/VideoModal'
+import { portfolioItems } from '@/lib/portfolio'
+import FilmCard from '@/components/FilmCard'
 import { PRODUCTION } from '@/lib/seo/facts'
 import { videoLd } from '@/lib/seo/schema'
 
@@ -17,8 +17,6 @@ export const metadata: Metadata = {
 }
 
 const displayStyle = { fontFamily: 'var(--font-bebas-neue), sans-serif' }
-
-const kindLabel = { client: 'Client work', spec: 'Spec work', original: 'Original film' } as const
 
 export default function WorkPage() {
   const ld = portfolioItems.map(videoLd).filter((v) => v !== null)
@@ -41,60 +39,12 @@ export default function WorkPage() {
         </p>
       </section>
 
-      {/* Portfolio Grid */}
+      {/* Films, best first */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {portfolioItems.map((video, i) => (
-            <VideoModal
-              key={video.id}
-              youtubeId={video.youtubeId}
-              title={video.title}
-              className={`group relative overflow-hidden bg-[#111111] ${
-                i === 0 ? 'md:col-span-2' : 'aspect-video'
-              }`}
-              style={i === 0 ? { aspectRatio: '21/9' } : undefined}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={getYoutubeThumbnail(video.youtubeId)}
-                alt={`${video.title} — ${video.client}`}
-                className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-50 group-hover:scale-105 transition-all duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/20 to-transparent" />
-
-              {/* Play button */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="w-16 h-16 border-2 border-[#ebff00] flex items-center justify-center backdrop-blur-sm">
-                  <svg className="w-6 h-6 text-[#ebff00] ml-1" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-              </div>
-
-              {/* Info */}
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <div className="flex flex-wrap gap-2 mb-3">
-                  <span className="text-[#ebff00] text-xs uppercase tracking-[0.2em] border border-[#ebff00]/30 px-3 py-1">
-                    {video.category}
-                  </span>
-                  {video.tags.slice(0, 2).map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[#666666] text-xs uppercase tracking-[0.2em] border border-[#333] px-3 py-1"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h2 style={{ ...displayStyle, fontSize: 'clamp(24px, 4vw, 40px)' }} className="text-white mb-1">
-                  {video.title}
-                </h2>
-                <p className="text-[#888888] text-sm">
-                  {video.client}
-                  {video.kind ? ` · ${kindLabel[video.kind]}` : ''}
-                </p>
-              </div>
-            </VideoModal>
+        {portfolioItems[0] && <FilmCard film={portfolioItems[0]} index={0} variant="lead" />}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-14 mt-14">
+          {portfolioItems.slice(1).map((video, i) => (
+            <FilmCard key={video.id} film={video} index={i + 1} showDescription />
           ))}
         </div>
       </section>
