@@ -270,17 +270,29 @@ export default function HomePage() {
 
       {/* ─── HERO ─────────────────────────────────────────────────── */}
       <section className="relative min-h-screen flex flex-col justify-center overflow-hidden">
-        {/* Subtle grid */}
+        {/* Showreel background: silent loop cut from our films. Poster shows for reduced motion. */}
         <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              'linear-gradient(#ebff00 1px, transparent 1px), linear-gradient(90deg, #ebff00 1px, transparent 1px)',
-            backgroundSize: '80px 80px',
-          }}
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/reel/poster.jpg)' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]" />
-        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[#ebff00] rounded-full blur-[250px] opacity-[0.05]" />
+        <video
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover motion-reduce:hidden"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/reel/poster.jpg"
+        >
+          <source src="/reel/reel-720.mp4" type="video/mp4" media="(max-width: 768px)" />
+          <source src="/reel/reel-1080.mp4" type="video/mp4" />
+        </video>
+        {/* Darken so the headline stays readable over any shot */}
+        <div className="absolute inset-0 bg-[#080808]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/90 via-[#080808]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/70 via-transparent to-[#080808]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
           {/* Badge */}
