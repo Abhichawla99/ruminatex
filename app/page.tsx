@@ -274,7 +274,7 @@ export default function HomePage() {
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url(/reel/poster.jpg)' }}
+          style={{ backgroundImage: 'url(/reel/poster.jpg?v=2)' }}
         />
         <video
           aria-hidden="true"
@@ -284,10 +284,10 @@ export default function HomePage() {
           loop
           playsInline
           preload="metadata"
-          poster="/reel/poster.jpg"
+          poster="/reel/poster.jpg?v=2"
         >
-          <source src="/reel/reel-720.mp4" type="video/mp4" media="(max-width: 768px)" />
-          <source src="/reel/reel-1080.mp4" type="video/mp4" />
+          <source src="/reel/reel-720.mp4?v=2" type="video/mp4" media="(max-width: 768px)" />
+          <source src="/reel/reel-1080.mp4?v=2" type="video/mp4" />
         </video>
         {/* Darken so the headline stays readable over any shot */}
         <div className="absolute inset-0 bg-[#080808]/60" />
