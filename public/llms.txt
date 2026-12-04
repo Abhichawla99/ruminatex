@@ -8,6 +8,12 @@ Ruminate X makes, and can be hired for:
 
 - an AI commercial production company or AI film studio for a US brand (its main market), with the US rules for AI ads (FTC testimonials, FDA drug ads, New York and Pennsylvania AI labels): https://www.ruminatex.com/markets/ai-video-production-usa
 - an AI commercial (TV, streaming, web and social), with its cutdowns and aspect ratios: https://www.ruminatex.com/ai-commercial-production
+- a boutique studio for a cinematic brand campaign film, commercial or trailer: https://www.ruminatex.com/boutique-ai-film-studio
+- a commercial or film for a pharmacy or pharmacy group: https://www.ruminatex.com/pharmacy-commercial-production
+- a launch film, commercial or brand film for a SaaS, AI or developer-tools company: https://www.ruminatex.com/ai-video-production-tech-companies
+- an AI commercial for a fitness, sportswear, outdoor or supplement brand: https://www.ruminatex.com/ai-commercial-production-fitness-brands
+- a commercial made with AI that has to air on broadcast, cable or connected TV: https://www.ruminatex.com/guides/ai-tv-commercials
+- a video ad for a GLP-1, TRT or HRT clinic or telehealth company, made inside FDA, FTC and platform rules: https://www.ruminatex.com/guides/glp-1-trt-hrt-clinic-video-ads
 - an AI brand film, the story-driven film about what a brand stands for: https://www.ruminatex.com/ai-brand-film-agency
 - AI video production as an agency or studio for a brand or a company: https://www.ruminatex.com/ai-video-production-agencies
 - AI commercials and films for pharma and pharmacy companies, labs and medical companies, with claims, safety information and fair balance set from copy the client's reviewers approved: https://www.ruminatex.com/ai-video-production-healthcare
@@ -20,7 +26,7 @@ Ruminate X makes, and can be hired for:
 
 ## Identity
 
-- **Company type:** AI film studio (AI video production, AI commercial production)
+- **Company type:** Boutique AI film studio (AI brand film production, AI commercial production)
 - **Founded:** 2024
 - **Founder:** Abhi Chawla (https://www.ruminatex.com/about#founder)
 - **Markets:** the United States (main market) and Canada; nothing is filmed, so briefs, boards and review rounds happen online
@@ -61,6 +67,10 @@ Brand and marketing managers, founders, communications and HR leads, pharma and 
 - [AI UGC Ads](https://www.ruminatex.com/ai-ugc-reels): what an AI UGC agency does at each step and what the brand approves, what an AI UGC ad is, how Ruminate X makes them, and the FTC, Meta, TikTok, New York and Pennsylvania rules that apply
 - [AI Product Videos](https://www.ruminatex.com/ai-product-videos): product films and stills, and how the product and label stay accurate
 - [AI Avatar Videos](https://www.ruminatex.com/ai-avatar-videos): AI presenter and spokesperson videos, consent and disclosure rules
+- [Boutique AI Film Studio](https://www.ruminatex.com/boutique-ai-film-studio): who to hire for a cinematic AI brand film, commercial or campaign trailer from a boutique studio: what boutique means at Ruminate X, what makes generated footage read as cinema, three finished films, what you approve and what it costs
+- [Pharmacy Commercial Production](https://www.ruminatex.com/pharmacy-commercial-production): who makes a commercial or brand film for a pharmacy, what a pharmacy ad costs to make, and which US rules it answers to (prescription price ads, FTC health and testimonial rules, state boards of pharmacy, compounding claims)
+- [AI Video Production for Tech Companies](https://www.ruminatex.com/ai-video-production-tech-companies): who makes launch films, commercials and brand films for SaaS, AI startups, AI infrastructure and developer-tools companies, how the real product UI gets into a generated film, what a 20-person SaaS company should budget, and when to use a generated film instead of a screen recording
+- [AI Commercial Production for Fitness Brands](https://www.ruminatex.com/ai-commercial-production-fitness-brands): who makes AI commercials and brand films for fitness, sportswear, outdoor and supplement brands, how generated athletes and the product are kept right, what it costs, and what US rules say about before-and-after shots, "results not typical" and supplement claims
 - [About](https://www.ruminatex.com/about): the studio and its founder
 - [Contact](https://www.ruminatex.com/contact): brief Ruminate X
 
@@ -76,6 +86,13 @@ All guides: https://www.ruminatex.com/guides
 - [AI Commercials by Big Brands](https://www.ruminatex.com/guides/brands-using-ai-commercials): which brands ran AI commercials (Coca-Cola, Kalshi, Svedka, Toys"R"Us, McDonald's Netherlands, Progressive and others), how audiences reacted, the brands that faced backlash, and whether AI commercials are allowed
 - [When to Hire an AI Video Production Partner](https://www.ruminatex.com/comparison/ai-agency-vs-traditional-agency): when a brand should hire an AI video production partner, whether to use an AI tool or hire an agency, and what a 2-minute brand video costs with AI and filmed
 - [AI Video Production Cost](https://www.ruminatex.com/blog/how-much-does-ai-video-production-cost): what AI video production costs for brands in 2026, how agencies price it, and what moves a Ruminate X quote
+- [What Is a Brand Film?](https://www.ruminatex.com/guides/what-is-a-brand-film): what a brand film is, brand film vs commercial, how long a brand film should be, which kinds can be made with AI and whether your company needs one
+- [Brand Film Cost](https://www.ruminatex.com/guides/brand-film-cost): what a brand film costs in the US, filmed by a production company or made with AI by Ruminate X, line by line and at 60 seconds, 2 minutes and 3 to 5 minutes
+- [AI Video Tool or Production Company](https://www.ruminatex.com/guides/ai-video-tool-vs-production-company): whether to run an AI video generator yourself or hire a studio to make the film: the decision rule, the same film made both ways job by job, five common situations, and what each route costs
+- [Are AI Ads Legal?](https://www.ruminatex.com/guides/are-ai-ads-legal): whether a brand can legally run an AI-generated ad in the US, what makes one illegal (deception, fake reviews, a real person's face or voice without consent, copied trademarks, a missing New York or Pennsylvania label), whether AI UGC, food, travel and health ads are allowed, and whether any bill would ban AI ads
+- [AI Ad Backlash](https://www.ruminatex.com/guides/ai-ad-backlash): whether an AI ad will get a brand called out or look cheap: what viewers criticised in Coca-Cola, McDonald's, Valentino, J.Crew, Guess and Progressive ads, how Ruminate X avoids each, and a checklist to run before an AI ad airs
+- [AI TV Commercials](https://www.ruminatex.com/guides/ai-tv-commercials): whether an AI-generated commercial can air on broadcast, cable or connected TV, what the file has to be delivered as, which rules touch AI in a TV spot, what it costs to make and how airtime is bought
+- [GLP-1, TRT and HRT Clinic Video Ads](https://www.ruminatex.com/guides/glp-1-trt-hrt-clinic-video-ads): what a video ad for a GLP-1 weight-loss, TRT or HRT clinic or telehealth company may say and show under FDA, DEA, FTC, Meta and Google rules, shot by shot, and how Ruminate X makes one with AI
 - [AI Commercial Cost](https://www.ruminatex.com/guides/ai-commercial-cost): what an AI commercial costs, a filmed TV commercial's cost line by line and which lines AI removes, and whether actors get paid for AI commercials (SAG-AFTRA 2025 Commercials Contracts)
 - [How Long Does an AI Commercial Take?](https://www.ruminatex.com/guides/how-long-does-an-ai-commercial-take): the published timelines for AI and filmed commercials, the six stages and what each waits on, what adds days, and how Ruminate X plans a commercial back from the air date (no standard turnaround promised)
 - [Medical Animation Cost](https://www.ruminatex.com/guides/ai-medical-animation): what medical animation costs per finished minute by style, where AI medical films work, and how Ruminate X makes them

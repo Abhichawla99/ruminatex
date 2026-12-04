@@ -65,11 +65,11 @@ const ALLOWED_LINK_DOMAINS = [
   // laws, regulators, courts and standards bodies outside .gov
   'law.cornell.edu', 'finra.org', 'palegis.us', 'adstandards.ca', 'paab.ca', 'asa.org.uk', 'cippic.ca', 'sagaftra.org', 'aicp.com', 'atsc.org', 'tech.ebu.ch', 'iab.com',
   // platform policy, help and ad-spec pages
-  'support.google.com', 'blog.google', 'transparency.meta.com', 'facebook.com', 'about.fb.com', 'meta.com', 'tiktok.com', 'advertising.amazon.com',
+  'support.google.com', 'blog.google', 'transparency.meta.com', 'facebook.com', 'about.fb.com', 'meta.com', 'tiktok.com', 'advertising.amazon.com', 'help.x.com',
   // studies, wage data, law firms and payroll data cited for one fact each
   'news.gallup.com', 'nielseniq.com', 'niq.com', 'ide.mit.edu', 'mitsloan.mit.edu', 'mynextmove.org', 'wrapbook.com', 'dlapiper.com', 'cooley.com',
   // news and trade outlets
-  'nbcnews.com', 'adweek.com', 'adage.com', 'hollywoodreporter.com', 'engadget.com', 'yahoo.com', 'forbes.com', 'mashable.com', 'npr.org', 'reuters.com', 'apnews.com', 'nytimes.com', 'wsj.com', 'bloomberg.com', 'cnn.com', 'cnbc.com', 'bbc.com', 'bbc.co.uk', 'theverge.com', 'techcrunch.com', 'businessinsider.com', 'washingtonpost.com', 'theguardian.com', 'variety.com', 'fastcompany.com', 'axios.com', 'semafor.com', 'fiercepharma.com', 'mediapost.com', 'ajmc.com', 'pharmexec.com', 'statnews.com', 'marketingdive.com', 'campaignlive.com', 'campaignlive.co.uk', 'thedrum.com', 'marketingweek.com', 'mashed.com', 'ispot.tv', 'prnewswire.com', 'businesswire.com',
+  'nbcnews.com', 'adweek.com', 'adage.com', 'hollywoodreporter.com', 'engadget.com', 'yahoo.com', 'forbes.com', 'fortune.com', 'mashable.com', 'npr.org', 'reuters.com', 'apnews.com', 'nytimes.com', 'wsj.com', 'bloomberg.com', 'cnn.com', 'cnbc.com', 'bbc.com', 'bbc.co.uk', 'theverge.com', 'techcrunch.com', 'businessinsider.com', 'washingtonpost.com', 'theguardian.com', 'variety.com', 'fastcompany.com', 'axios.com', 'semafor.com', 'fiercepharma.com', 'mediapost.com', 'ajmc.com', 'pharmexec.com', 'statnews.com', 'marketingdive.com', 'campaignlive.com', 'campaignlive.co.uk', 'thedrum.com', 'marketingweek.com', 'mashed.com', 'ispot.tv', 'prnewswire.com', 'businesswire.com',
   // local and independent news, newsletters and academic news
   'abc7news.com', 'popville.com', 'readfeedme.com', 'theconversation.com', 'startups.co.uk', 'mmm-online.com',
   // trade bodies and law firms cited for one rule or policy each

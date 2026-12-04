@@ -251,6 +251,12 @@ export default function Page() {
           and HRT clinics on <Link href="/ai-video-production-healthcare#clinics">AI video production for healthcare</Link>.
           This is not legal advice.
         </p>
+        <p>
+          What a pharmacy film is used for, how one is made and the rules it answers to are on <Link href="/pharmacy-commercial-production">pharmacy commercial production</Link>.
+        </p>
+        <p>
+          The rules for GLP-1, TRT and HRT clinic ads are on <Link href="/guides/glp-1-trt-hrt-clinic-video-ads">GLP-1, TRT and HRT clinic video ads</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection id="filmed-vs-ai" eyebrow="Filmed or AI" title="Which lines AI takes out of a drug ad, and which stay">

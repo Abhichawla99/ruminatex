@@ -304,6 +304,12 @@ export default function Page() {
           Published filmed prices for 30 seconds to 5 minutes are set against AI prices in{' '}
           <Link href="/blog/how-much-does-ai-video-production-cost#by-length">what a 2 or 3 minute video costs</Link>.
         </p>
+        <p>
+          Filmed prices at 60 seconds, 2 minutes and 3 to 5 minutes, and the lines behind them, are in <Link href="/guides/brand-film-cost#by-length">brand film cost</Link>.
+        </p>
+        <p>
+          The same film made in-house with a generator and by {studio}, job by job, is on <Link href="/guides/ai-video-tool-vs-production-company">AI video tool or production company</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="Side by side" title="AI video vs traditional video production, line by line" alt>

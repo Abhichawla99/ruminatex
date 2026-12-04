@@ -232,6 +232,9 @@ export default function Page() {
           <a href="#tech">AI commercial production for tech companies</a> below. Every film {studio} has made is on the{' '}
           <Link href="/work">work page</Link>, with spec work and original films labelled as such.
         </p>
+        <p>
+          For a spot going to broadcast, cable or connected TV, what a station checks before it airs and the file it has to be delivered as are in <Link href="/guides/ai-tv-commercials">AI TV commercials</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="How it is made" title={`How ${studio} makes an AI commercial, shot by shot`} alt>
@@ -290,6 +293,9 @@ export default function Page() {
           tells you little about how your pack shot will hold up. Our guides on{' '}
           <Link href="/guides/ai-commercial-product-accuracy">keeping the product and label accurate</Link> and the{' '}
           <Link href="/guides/ai-video-quality-control">checks to run before an AI ad airs</Link> go through each row.
+        </p>
+        <p>
+          If your boss asks whether an AI ad will get the brand called out, the cases and a pre-flight checklist are in <Link href="/guides/ai-ad-backlash">AI ad backlash</Link>.
         </p>
       </GuideSection>
 
@@ -489,6 +495,9 @@ export default function Page() {
           any of those shots on request, so they come out of the script, which you approve before anything is generated.
           This is not legal advice.
         </p>
+        <p>
+          The full page for fitness, sportswear, outdoor and supplement brands, with the FTC and FDA rules on results and claims, is <Link href="/ai-commercial-production-fitness-brands">AI commercial production for fitness brands</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection id="tech" eyebrow="Tech companies" title="AI commercial production for tech companies" alt>
@@ -578,6 +587,9 @@ export default function Page() {
           exemption from the laws on the books.&rdquo; A generated shot of your product doing something it cannot yet do
           is the same problem in pictures, so {studio} boards each feature as it ships, from your own screens of it. This
           is not legal advice.
+        </p>
+        <p>
+          The launch film, the budget for a 20-person SaaS company and when a generated film beats a screen recording are on <Link href="/ai-video-production-tech-companies">AI video production for tech companies</Link>.
         </p>
       </GuideSection>
 

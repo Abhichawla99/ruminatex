@@ -296,6 +296,9 @@ export default function Page() {
           board decide. What a pharmacy commercial costs to make, and what a prescription price ad may say, is on{' '}
           <Link href="/guides/pharmaceutical-commercial-cost#pharmacy">pharmacy advertising costs</Link>.
         </p>
+        <p>
+          How {studio} makes a pharmacy commercial, with three state boards&apos; rules side by side, is on <Link href="/pharmacy-commercial-production">pharmacy commercial production</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="The rules" title="What FDA rules apply to an AI-made drug ad" alt>

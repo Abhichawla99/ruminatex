@@ -203,6 +203,9 @@ export default function Page() {
           one cinematic film to hold a product, a face and a look across dozens of shots should not have to learn the
           chain on its launch.
         </p>
+        <p>
+          The rule for deciding, and five common situations worked through, are on <Link href="/guides/ai-video-tool-vs-production-company">AI video tool or production company</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="Layer 2, for brands" title="Where Overs comes in">

@@ -178,6 +178,9 @@ export default function Page() {
           generation passes. The stage-by-stage process is on{' '}
           <Link href="/how-we-make-an-ai-brand-film">how we make an AI brand film</Link>.
         </p>
+        <p>
+          An athlete is the hardest cast to hold, because the body has to match from shot to shot as well as the face; see <Link href="/ai-commercial-production-fitness-brands#athletes-in-motion">where generated athletes break</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="The campaign" title="One person across the film and the photos" alt>

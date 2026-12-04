@@ -121,6 +121,9 @@ export default function Page() {
           So the check runs frame by frame where it matters, and it runs before the edit, because a bad shot found after
           the grade costs a regeneration, an edit, a mix and a grade.
         </p>
+        <p>
+          What viewers have called out in other brands&apos; AI ads is in <Link href="/guides/ai-ad-backlash">AI ad backlash</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="Pass one" title="The shot-by-shot checklist" alt>

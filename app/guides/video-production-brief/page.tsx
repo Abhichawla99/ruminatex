@@ -133,6 +133,9 @@ export default function Page() {
           is ten files, and each needs its own framing. The full channel-by-channel list is in{' '}
           <Link href="/guides/ad-campaign-deliverables">ad campaign deliverables</Link>.
         </p>
+        <p>
+          Whether the brief is for a brand film or for a commercial changes the length and the deliverables; the difference is on <Link href="/guides/what-is-a-brand-film">what is a brand film</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="The four AI lines" title="What changes when you brief an AI video studio" alt>

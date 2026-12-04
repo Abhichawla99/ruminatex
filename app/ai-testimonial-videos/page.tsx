@@ -133,6 +133,9 @@ export default function Page() {
           health claims carry FDA and Health Canada rules on top; those are on{' '}
           <Link href="/ai-video-production-healthcare">AI video for pharma and healthcare</Link>.
         </p>
+        <p>
+          Weight-loss, testosterone and hormone clinics have before-and-after and patient-story rules of their own, on <Link href="/guides/glp-1-trt-hrt-clinic-video-ads">GLP-1, TRT and HRT clinic video ads</Link>. For fitness and supplement brands, the rules on before-and-after shots and results claims are on <Link href="/ai-commercial-production-fitness-brands#before-and-after">AI commercial production for fitness brands</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="Before it airs" title="What to require before a review goes on screen" alt>

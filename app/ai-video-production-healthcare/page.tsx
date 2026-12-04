@@ -59,7 +59,7 @@ const PAGE = {
   title: 'Pharmaceutical Video Production with AI',
   description: `Pharmaceutical video production from ${studio}, an AI film studio: ${healthOffers} for ${healthBuyers} across the ${markets}. Every frame is generated with AI, and every claim, the ISI and the fair-balance text are set in the edit from MLR-approved copy. Which pharma video formats AI can make, what they cost, biotech and clinic videos, and the FDA rules.`,
   published: '2026-03-07',
-  updated: '2026-11-27',
+  updated: '2026-12-05',
   keywords: [
     'pharmaceutical video production company',
     'pharmaceutical video production',
@@ -128,7 +128,7 @@ const FAQS = [
   },
   {
     q: 'Can an AI video ad be made for a GLP-1, TRT or HRT clinic?',
-    a: `Yes, with the claims kept inside what FDA and the ad platforms allow. ${studio}, an AI film studio in ${city}, makes video ads for medical clinics with generated people and settings, and sets every claim and disclosure in the edit from copy the clinic's counsel approved. FDA's page for telehealth companies promoting compounded drugs says an ad must not call a compounded drug a generic or the same as an approved drug, call it FDA-approved, claim it is clinically proven to work like an approved drug, or say it comes from an FDA-approved pharmacy (FDA, checked November 2026). Meta also requires telehealth advertisers of prescription drugs to be certified with LegitScript and bars side-by-side weight-loss before-and-after images. This is not legal or regulatory advice.`,
+    a: `Yes, with the claims kept inside what FDA and the ad platforms allow. ${studio}, an AI film studio in ${city}, makes video ads for medical clinics with generated people and settings, and sets every claim and disclosure in the edit from copy the clinic's counsel approved. FDA's page for telehealth companies promoting compounded drugs says an ad must not call a compounded drug a generic or the same as an approved drug, call it FDA-approved, claim it is clinically proven to work like an approved drug, or say it comes from an FDA-approved pharmacy (FDA, checked November 2026). Meta also requires telehealth advertisers of prescription drugs to be certified with LegitScript and bars weight-loss ads that promise an outcome in a set time without qualifiers. This is not legal or regulatory advice.`,
   },
   {
     q: "What are the FDA's rules for prescription drug ads?",
@@ -328,10 +328,11 @@ export default function Page() {
           Meta&apos;s <a href={META_RX}>drugs and pharmaceuticals policy</a> requires online pharmacies and telehealth
           providers advertising prescription drugs to be certified with LegitScript, authorized by Meta, and to target
           only people 18 or older in the United States, Canada or New Zealand. Its{' '}
-          <a href={META_HEALTH}>health and wellness policy</a> bars side-by-side before-and-after weight-loss comparisons
-          and ads that try to make people feel bad about their bodies. Google requires{' '}
+          <a href={META_HEALTH}>health and wellness policy</a> bars statements that a viewer&apos;s appearance is
+          inferior, close-ups of pinched fat and promised outcomes in a set time without qualifiers; the line on
+          side-by-side before-and-after comparisons was removed in July 2026. Google requires{' '}
           <a href={GOOGLE_RX}>certification for prescription drug services</a>, including online pharmacies and
-          telemedicine providers (all checked November 2026). Certification is the clinic&apos;s job and comes before the
+          telemedicine providers (Meta&apos;s pages checked December 2026, Google&apos;s November 2026). Certification is the clinic&apos;s job and comes before the
           media buy; the creative still has to pass review ad by ad.
         </p>
         <h3>What a generated clinic ad shows</h3>
@@ -341,6 +342,9 @@ export default function Page() {
           never speaks as your clinician. What the ad can carry is the service, the process (a consult, a prescription
           when appropriate, follow-up) and the price, all typeset from approved copy. {priceLine('commercial')}. This is
           not legal or regulatory advice; your counsel decides what each ad says.
+        </p>
+        <p>
+          What FDA, DEA, the FTC, Meta and Google each say about these ads, with a shot-by-shot table, is on <Link href="/guides/glp-1-trt-hrt-clinic-video-ads">GLP-1, TRT and HRT clinic video ads</Link>.
         </p>
       </GuideSection>
 
@@ -416,6 +420,9 @@ export default function Page() {
         <p>
           All sources checked September 2026. This is not legal or regulatory advice. Your MLR team and counsel decide
           what your film can say and show, and {studio} does not certify any ad as compliant.
+        </p>
+        <p>
+          The page for pharmacy owners and pharmacy marketing leads is <Link href="/pharmacy-commercial-production">pharmacy commercial production</Link>.
         </p>
       </GuideSection>
 

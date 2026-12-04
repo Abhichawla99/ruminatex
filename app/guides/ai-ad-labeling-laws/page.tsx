@@ -22,7 +22,7 @@ const PAGE = {
   title: 'AI Ad Labeling Laws in the US',
   description: `Are AI ads legal in the US? Yes, if the claims are true, no generated person poses as a customer and the ad carries the AI label a state or platform requires. No federal law requires it, but New York requires a disclosure when an ad shows a synthetic performer, Pennsylvania's Act 99 requires one when AI content could mislead about the product, and Meta, Google and TikTok have their own rules. ${studio} makes AI commercials and sets the label in the edit.`,
   published: '2026-11-14',
-  updated: '2026-12-03',
+  updated: '2026-12-05',
   keywords: [
     'do commercials have to disclose ai',
     'are ai ads illegal',
@@ -56,6 +56,8 @@ const META_ADS = 'https://www.meta.com/help/artificial-intelligence/355108217670
 const TIKTOK = 'https://www.tiktok.com/community-guidelines/en/integrity-authenticity'
 const FDA_PLAIN = 'https://www.govinfo.gov/content/pkg/FR-2023-11-21/pdf/2023-25428.pdf'
 const EU_ART50 = 'https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50'
+/** California SB 1050 (Chapter 246, Statutes of 2026), signed September 16, 2026: Business and Professions Code 17610. Read December 5, 2026. */
+const CA_SB1050 = 'https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1050'
 const CA_AITA = 'https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=8.&title=&part=&chapter=25.&article='
 
 const FAQS = [
@@ -65,7 +67,7 @@ const FAQS = [
   },
   {
     q: 'Do AI ads have to be labeled in the US?',
-    a: `Sometimes. No federal law requires a label on an AI-generated commercial ad (checked November 2026); the FTC polices deception instead. Two states have label laws: New York's General Business Law 396-b, in force since June 9, 2026, requires a conspicuous disclosure when an ad shows a synthetic performer (a generated person), and Pennsylvania's Act 99 of 2026, in force 60 days after its October 22, 2026 approval, requires a clear "made with AI" disclosure when AI content in an ad could create a false impression about the product. Meta, Google and TikTok add their own labels. ${studio}, an AI film studio that makes commercials for US brands, sets the disclosure in the edit. This is not legal advice.`,
+    a: `Sometimes. No federal law requires a label on an AI-generated commercial ad (checked November 2026); the FTC polices deception instead. Three states have label laws. California's SB 1050 requires a disclosure when an audio or video ad prominently includes a synthetic performer, a generated voice included, from January 1, 2027. New York's General Business Law 396-b, in force since June 9, 2026, requires a conspicuous disclosure when an ad shows a synthetic performer (a generated person), and Pennsylvania's Act 99 of 2026, in force 60 days after its October 22, 2026 approval, requires a clear "made with AI" disclosure when AI content in an ad could create a false impression about the product. Meta, Google and TikTok add their own labels. ${studio}, an AI film studio that makes commercials for US brands, sets the disclosure in the edit. This is not legal advice.`,
   },
   {
     q: 'Do commercials have to disclose AI?',
@@ -81,11 +83,11 @@ const FAQS = [
   },
   {
     q: 'Which states require AI disclosure in ads?',
-    a: 'Two, as of November 24, 2026. New York requires a conspicuous disclosure when a commercial ad shows a synthetic performer (General Business Law 396-b, in force since June 9, 2026). Pennsylvania requires a clear "made with AI" statement when AI content in an ad could create a false impression about the product (Act 99 of 2026, from December 21, 2026). California\'s AI Transparency Act is often listed with them, but it puts its duties on the companies that make AI models and on large online platforms, not on advertisers: from January 1, 2027, platforms with more than 2 million monthly users must show users the provenance data embedded in AI-generated content. Political ads fall under separate state laws. This is not legal advice.',
+    a: 'Three, as of December 5, 2026. New York requires a conspicuous disclosure when a commercial ad shows a synthetic performer (General Business Law 396-b, in force since June 9, 2026). Pennsylvania requires a clear "made with AI" statement when AI content in an ad could create a false impression about the product (Act 99 of 2026, from December 21, 2026). California requires a clear and conspicuous disclosure when an audio, video or audiovisual ad prominently includes a synthetic performer, a generated voice included (SB 1050, Business and Professions Code 17610, signed September 16, 2026, from January 1, 2027). California\'s AI Transparency Act is a separate law that puts its duties on the companies that make AI models and on large online platforms, not on advertisers: from January 1, 2027, platforms with more than 2 million monthly users must show users the provenance data embedded in AI-generated content. Political ads fall under separate state laws. This is not legal advice.',
   },
   {
     q: 'Does California require AI labels on ads?',
-    a: 'Not on the advertiser, as of November 24, 2026. California\'s AI Transparency Act (Business and Professions Code 22757 and after) requires a company whose generative AI system is publicly available in California to embed a latent disclosure (the provider, the system and its version) in the images, video and audio the system makes, and to offer a free tool that detects it. From January 1, 2027, a large online platform (a social network, file-sharing site, messaging platform or search engine with more than 2 million monthly users) must detect that provenance data and show users whether the content was generated or substantially altered by AI and by which system. So an AI ad may show a provenance notice on a large platform even when the ad itself carries no label. The Attorney General, a city attorney or a county counsel enforces it against the companies it covers. This is not legal advice.',
+    a: 'Yes, from January 1, 2027, when an ad prominently includes a synthetic performer. SB 1050, signed September 16, 2026, adds Business and Professions Code 17610: an audio, video or audiovisual ad that prominently includes a synthetic performer, a generated voice included, needs a clear and conspicuous disclosure in wording substantially similar to "this performance features a synthetic performer" or "no human performer is depicted". A violation is treated as false advertising under California law. The AI Transparency Act is a separate law with no duty on the advertiser. California\'s AI Transparency Act (Business and Professions Code 22757 and after) requires a company whose generative AI system is publicly available in California to embed a latent disclosure (the provider, the system and its version) in the images, video and audio the system makes, and to offer a free tool that detects it. From January 1, 2027, a large online platform (a social network, file-sharing site, messaging platform or search engine with more than 2 million monthly users) must detect that provenance data and show users whether the content was generated or substantially altered by AI and by which system. So an AI ad may show a provenance notice on a large platform even when the ad itself carries no label. The Attorney General, a city attorney or a county counsel enforces it against the companies it covers. This is not legal advice.',
   },
   {
     q: 'Do AI ads have to be labeled on Facebook?',
@@ -124,11 +126,13 @@ export default function Page() {
 
       <GuideAnswer>
         <p>
-          No federal law requires a label on an AI-generated commercial ad in the US, but two states do in specific cases.
+          No federal law requires a label on an AI-generated commercial ad in the US, but three states do in specific cases.
           New York requires a conspicuous disclosure when an ad shows a synthetic performer, a generated person (General
           Business Law 396-b, in force since June 9, 2026). Pennsylvania&apos;s Act 99 of 2026 requires a clear statement
           that the ad contains AI-generated or AI-modified content when that content could create a false impression about
-          the product, from December 21, 2026, 60 days after its October 22 approval. California&apos;s AI Transparency Act
+          the product, from December 21, 2026, 60 days after its October 22 approval. California requires a disclosure
+          when an ad prominently includes a synthetic performer, a generated voice included, from January 1, 2027 (SB
+          1050); its separate AI Transparency Act
           puts its duties on AI model makers and, from January 1, 2027, on large platforms, not on advertisers. Meta, Google and TikTok add their own labels, and
           the FTC bans misleading ads and fake testimonials whether or not they are labeled.
         </p>
@@ -180,6 +184,9 @@ export default function Page() {
           made with AI still needs FDA&apos;s major statement and fair balance; an unbranded disease awareness ad that
           never names the drug does not (see{' '}
           <Link href="/guides/unbranded-pharma-campaigns">unbranded pharma campaigns</Link>). This is not legal advice.
+        </p>
+        <p>
+          What makes an AI ad unlawful, rule by rule and with who enforces each, is in <Link href="/guides/are-ai-ads-legal">are AI ads legal?</Link>.
         </p>
       </GuideSection>
 
@@ -275,9 +282,20 @@ export default function Page() {
         </p>
       </GuideSection>
 
-      <GuideSection id="california" eyebrow="California" title="California's AI Transparency Act: provenance data, not an ad label">
+      <GuideSection id="california" eyebrow="California" title="California: a synthetic performer label from 2027, and the AI Transparency Act">
         <p>
-          California comes up in every search about AI labels, so here is what its law does. The{' '}
+          California has two laws that come up here. The first is an ad label.{' '}
+          <a href={CA_SB1050}>SB 1050</a> (Chapter 246, Statutes of 2026, signed September 16, 2026; read December 5,
+          2026) adds Business and Professions Code 17610. From January 1, 2027, it is unlawful to create and publish an
+          advertisement that prominently includes a synthetic performer without a clear and conspicuous disclosure. An
+          advertisement covers audio, video and audiovisual messages, a synthetic performer includes a generated voice,
+          and the disclosure uses wording substantially similar to &quot;this performance features a synthetic
+          performer&quot; or &quot;no human performer is depicted&quot;. A violation counts as false advertising under
+          section 17500 and can be enforced under the unfair competition law. Every person in a {studio} film is
+          generated, so a film that runs in California from 2027 carries that line, typeset in the edit.
+        </p>
+        <p>
+          The second is about files. The{' '}
           <a href={CA_AITA}>California AI Transparency Act</a> (Business and Professions Code 22757 to 22757.6, as amended
           by AB 853 in 2025 and SB 1000, effective September 30, 2026; read November 24, 2026) does not require a brand
           to put a label in its ad. It works one layer down, on the files:

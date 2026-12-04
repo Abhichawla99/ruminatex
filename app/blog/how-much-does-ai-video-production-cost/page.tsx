@@ -201,6 +201,9 @@ export default function Page() {
           costs is a separate question). At any length, a{' '}
           {studio} quote counts the scenes, product shots, versions and review rounds in your brief. {quote}.
         </p>
+        <p>
+          For a brand film in particular, the filmed and AI budgets are set line by line in <Link href="/guides/brand-film-cost">brand film cost</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="Budgets" title="How much does AI video production cost for brands in 2026? Three budgets">
@@ -254,6 +257,9 @@ export default function Page() {
           <Link href="/ai-corporate-video-production">about-us and company films</Link> and{' '}
           <Link href="/ai-avatar-videos">avatar presenter videos</Link>, with every frame generated and people on the
           script, edit, sound and grade. {quote}.
+        </p>
+        <p>
+          What a tech film includes and what moves its quote is on <Link href="/ai-video-production-tech-companies">AI video production for tech companies</Link>.
         </p>
       </GuideSection>
 

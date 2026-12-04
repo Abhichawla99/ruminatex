@@ -246,6 +246,9 @@ export default function Page() {
           <Link href="/comparison/ai-agency-vs-traditional-agency">AI agency vs traditional production comparison</Link>{' '}
           covers that choice.
         </p>
+        <p>
+          If you are weighing an AI tool against a studio, <Link href="/guides/ai-video-tool-vs-production-company">AI video tool or production company</Link> covers that choice.
+        </p>
       </GuideSection>
 
       <GuideFit

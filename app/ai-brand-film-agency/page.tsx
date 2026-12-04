@@ -165,6 +165,9 @@ export default function Page() {
           id="LYA3Do3KEN0"
           caption={`${trail.title}, an original ${studio} film (not client work). ${trail.durationSeconds} seconds, every shot generated, no location shoot.`}
         />
+        <p>
+          The format itself, with a brand film vs commercial table and how long one should run, is on <Link href="/guides/what-is-a-brand-film">what is a brand film</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="How it is made" title={`How ${studio} makes an AI brand film`} alt>
@@ -244,6 +247,9 @@ export default function Page() {
           different scenes. If the light, the lens look and the colour hold, someone directed it. If each frame looks like
           a different generator setting, the shots were picked one at a time. {trail.title}, near the top of this page,
           runs {trail.durationSeconds} seconds.
+        </p>
+        <p>
+          What boutique means at {studio}, and three finished films to check it against, are on <Link href="/boutique-ai-film-studio">boutique AI film studio</Link>.
         </p>
       </GuideSection>
 
@@ -335,6 +341,9 @@ export default function Page() {
           real logo and on-screen text set from your files, sound, grade and every cutdown. {priceLine('brand-film')}; the
           other formats {studio} makes are listed with their prices on{' '}
           <Link href="/services">AI video production services</Link>.
+        </p>
+        <p>
+          What a filmed brand film costs line by line and by length is in <Link href="/guides/brand-film-cost">brand film cost</Link>.
         </p>
       </GuideSection>
 

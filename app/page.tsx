@@ -366,6 +366,8 @@ export default function HomePage() {
               <p className="text-[#666666] text-sm leading-relaxed">
                 Founded in {SITE.foundingYear} by <Link href="/about" className="text-white hover:text-[#ebff00]">{FOUNDER.name}</Link>.
                 Based in {SITE.city}, making films for brands across <Link href="/markets/ai-video-production-usa" className="text-white hover:text-[#ebff00]">the United States</Link> and Canada.
+                What boutique means here, and what you approve before a frame is generated, is on{' '}
+                <Link href="/boutique-ai-film-studio" className="text-white hover:text-[#ebff00]">boutique AI film studio</Link>.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">

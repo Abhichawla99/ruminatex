@@ -101,7 +101,10 @@ export default function AboutPage() {
                 But capability without craft is just noise. Story is what separates a film from
                 a file. We bring both.
               </p>
-              <p>{STUDIO_LINE}</p>
+              <p>
+                {STUDIO_LINE} What that means for a brand hiring the studio is on{' '}
+                <Link href="/boutique-ai-film-studio" className="text-[#ebff00] hover:underline">boutique AI film studio</Link>.
+              </p>
               <p>
                 Based in Calgary, making films for brands wherever a great story deserves to be told. See{' '}
                 <Link href="/how-we-make-an-ai-brand-film" className="text-[#ebff00] hover:underline">how we make an AI brand film</Link>{' '}

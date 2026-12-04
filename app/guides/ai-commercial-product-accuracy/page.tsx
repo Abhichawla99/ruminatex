@@ -188,6 +188,9 @@ export default function Page() {
           id="Zytga7zsShI"
           caption="Keen Footwear spec ad by Ruminate X (spec work, not commissioned by Keen). A 32-second product commercial in which the shoe has to stay the same shoe in every shot."
         />
+        <p>
+          For software the product is an interface, and the same rule covers every screen: see <Link href="/ai-video-production-tech-companies#interface">AI video production for tech companies</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="The rules" title="An AI product shot is still a claim" alt>

@@ -238,6 +238,9 @@ export default function Page() {
             ['2026', "Grubb's Pharmacy (Washington, DC), marketing imagery", 'Not reported', 'The pharmacy apologized for the AI imagery'],
           ]}
         />
+        <p>
+          Everything that makes an AI ad unlawful in the US, in one table, is in <Link href="/guides/are-ai-ads-legal">are AI ads legal?</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="2026" title="AI commercials on TV in 2026: Svedka at the Super Bowl" alt>
@@ -318,6 +321,9 @@ export default function Page() {
           Platforms add their own labels on top, and drug, alcohol and financial ads keep their own rules. This is not
           legal advice; your own legal team, or MLR team in pharma, decides for your ad. The pharma rules are on{' '}
           <Link href="/guides/ai-pharma-commercials">AI pharma commercials</Link>.
+        </p>
+        <p>
+          What a station looks at before it airs an AI spot, and the specs the file has to meet, are in <Link href="/guides/ai-tv-commercials">AI TV commercials</Link>.
         </p>
       </GuideSection>
 
@@ -465,6 +471,9 @@ export default function Page() {
           running ads that celebrate their work as human-made (<a href={CONVERSATION_HUMAN}>The Conversation, November
           2025</a>). For a brand selling to the same audience, &quot;made by people&quot; is now a claim a competitor can
           make against you.
+        </p>
+        <p>
+          What each complaint means for your own ad, and the checks to run before it airs, are in <Link href="/guides/ai-ad-backlash">AI ad backlash: what gets brands called out</Link>.
         </p>
       </GuideSection>
 

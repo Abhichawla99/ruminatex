@@ -166,6 +166,9 @@ export default function Page() {
           review rounds and versions in it. Agencies pricing an AI commercial for a client can see how {studio} works
           with agencies in <Link href="/guides/white-label-ai-video-production">white-label AI video production</Link>.
         </p>
+        <p>
+          How TV and connected TV time is bought, and the file each station or platform asks for, is in <Link href="/guides/ai-tv-commercials">AI TV commercials</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="Against a shoot" title="AI commercial vs traditional commercial cost" alt>

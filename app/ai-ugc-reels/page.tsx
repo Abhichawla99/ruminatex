@@ -253,6 +253,9 @@ export default function Page() {
           on <Link href="/ai-video-production-healthcare">AI video for pharma and healthcare</Link>. Penalties and the rest of
           the presenter rules are on <Link href="/ai-avatar-videos">AI avatar videos</Link>.
         </p>
+        <p>
+          Fake reviews, real people&apos;s likenesses and the rules for food, travel and health ads are in <Link href="/guides/are-ai-ads-legal">are AI ads legal?</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection eyebrow="Where it breaks" title="Where AI UGC ads break, and what fixes them" alt>

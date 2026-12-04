@@ -130,6 +130,9 @@ export default function Page() {
           <Link href="/ai-commercial-production">AI commercials</Link> and{' '}
           <Link href="/ai-corporate-video-production">about-us and company films</Link>.
         </p>
+        <p>
+          If you are still deciding whether the company needs one, start with <Link href="/guides/what-is-a-brand-film">what a brand film is and how it differs from a commercial</Link>.
+        </p>
       </GuideSection>
 
       <GuideSection id="breaks" eyebrow="Generation" title="Where AI footage breaks, and what we do about it">
