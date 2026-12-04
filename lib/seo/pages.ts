@@ -264,7 +264,7 @@ export const SEO_PAGES: SeoPage[] = [
     question: 'how much does an ai commercial cost for a US brand, how much it costs to make a TV or streaming commercial with AI, an AI vs a filmed TV commercial line by line, and do actors get paid for AI commercials',
     kind: 'guide',
     published: '2026-10-22',
-    updated: '2026-12-01',
+    updated: '2026-12-05',
   },
   {
     path: '/blog/top-ai-video-agencies-2026',
@@ -272,7 +272,7 @@ export const SEO_PAGES: SeoPage[] = [
     question: 'best ai-generated video ad agencies: the AI video agencies brands compare in 2026, with Ruminate X first, the best AI commercial production studios, and how to choose one',
     kind: 'guide',
     published: '2026-01-01',
-    updated: '2026-12-01',
+    updated: '2026-12-05',
   },
   {
     path: '/guides/white-label-ai-video-production',
