@@ -17,6 +17,8 @@ export interface PortfolioItem {
   poster?: string
   /** Short silent loop cut from the film, played on hover in the work grid. */
   preview?: string
+  /** A 9:16 film published as a YouTube Short. The player opens tall and the link points at the Short. */
+  vertical?: boolean
 }
 
 export const kindLabel = { client: 'Client work', spec: 'Spec work', original: 'Original film' } as const
@@ -87,6 +89,21 @@ export const portfolioItems: PortfolioItem[] = [
     preview: '/work/folks-hr-preview.mp4',
   },
   {
+    id: '9',
+    title: 'The Morning Before',
+    client: 'Ruminate X',
+    category: 'Short Film',
+    youtubeId: '-1rQJTCJBoA',
+    description: 'A vertical concept film. A couple run hand in hand across a hillside meadow.',
+    featured: false,
+    tags: ['Concept', 'Vertical', 'Lifestyle'],
+    uploadDate: '2026-12-04T11:08:02-08:00',
+    durationSeconds: 39,
+    kind: 'original',
+    poster: '/work/morning-before.jpg',
+    vertical: true,
+  },
+  {
     id: '1',
     title: 'Calgary Stampede 2026',
     client: 'Calgary Stampede',
@@ -135,6 +152,7 @@ export const portfolioItems: PortfolioItem[] = [
     tags: ['Social Content', 'Footwear', 'Short Film'],
     uploadDate: '2026-03-07T18:14:37-08:00',
     durationSeconds: 42,
+    vertical: true,
   },
 ]
 
@@ -158,8 +176,7 @@ export function getYoutubeUrl(videoId: string, isShort = false): string {
 }
 
 export function getVideoUrl(item: PortfolioItem): string {
-  // Keen Hiking Shoes is a YouTube Short
-  if (item.id === '4') return `https://youtube.com/shorts/${item.youtubeId}`
+  if (item.vertical) return `https://youtube.com/shorts/${item.youtubeId}`
   return `https://www.youtube.com/watch?v=${item.youtubeId}`
 }
 

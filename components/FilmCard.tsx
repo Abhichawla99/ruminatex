@@ -46,6 +46,7 @@ export default function FilmCard({ film, index, variant = 'tile', showDescriptio
       <VideoModal
         youtubeId={film.youtubeId}
         title={film.title}
+        vertical={film.vertical}
         className={`group relative block overflow-hidden bg-[#0d0d0d] w-full outline-none focus-visible:ring-2 focus-visible:ring-[#ebff00] ${
           isLead ? 'aspect-[4/5] sm:aspect-video lg:aspect-[21/9]' : 'aspect-video'
         }`}

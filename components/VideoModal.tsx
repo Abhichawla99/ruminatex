@@ -1,16 +1,19 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 
 interface VideoModalProps {
   youtubeId: string
   title: string
+  /** A 9:16 film: the player opens tall instead of wide. */
+  vertical?: boolean
   className?: string
   style?: React.CSSProperties
   children: React.ReactNode
 }
 
-export default function VideoModal({ youtubeId, title, className, style, children }: VideoModalProps) {
+export default function VideoModal({ youtubeId, title, vertical = false, className, style, children }: VideoModalProps) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -38,12 +41,17 @@ export default function VideoModal({ youtubeId, title, className, style, childre
         {children}
       </div>
 
-      {open && (
+      {/* Portaled to <body>: a film card's reveal clip-path would otherwise crop the player to the card. */}
+      {open && createPortal(
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-black/95 backdrop-blur-md"
           onClick={() => setOpen(false)}
         >
-          <div className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+          <div
+            className={`relative w-full ${vertical ? '' : 'max-w-5xl'}`}
+            style={vertical ? { maxWidth: 'calc((100dvh - 7rem) * 9 / 16)' } : undefined}
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               onClick={() => setOpen(false)}
               className="absolute -top-10 right-0 flex items-center gap-2 text-white/60 hover:text-[#ebff00] text-xs uppercase tracking-[0.2em] transition-colors"
@@ -53,7 +61,7 @@ export default function VideoModal({ youtubeId, title, className, style, childre
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <div className="aspect-video w-full bg-black">
+            <div className={`${vertical ? 'aspect-[9/16]' : 'aspect-video'} w-full bg-black`}>
               <iframe
                 src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`}
                 title={title}
@@ -63,7 +71,8 @@ export default function VideoModal({ youtubeId, title, className, style, childre
               />
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   )
