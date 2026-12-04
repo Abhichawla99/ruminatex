@@ -33,7 +33,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { portfolioItems, type PortfolioItem } from '@/lib/portfolio'
+import FilmPlayer from '@/components/FilmPlayer'
+import { getPoster, portfolioItems, type PortfolioItem } from '@/lib/portfolio'
 import { FOUNDER, MARKETS, SITE } from '@/lib/seo/facts'
 import { absolute, articleLd, breadcrumbLd, faqLd, serviceLd, videoLd, type Crumb, type Faq, type PageMeta, type ServiceMeta } from '@/lib/seo/schema'
 
@@ -286,14 +287,18 @@ export function GuideFilm({ id, caption }: { id: string; caption?: ReactNode }) 
   return (
     <figure className="guide-film my-10 max-w-4xl">
       <div className="relative aspect-video bg-[#111111] border border-[#1a1a1a]">
-        <iframe
-          className="absolute inset-0 h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}?rel=0`}
-          title={item.title}
-          loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
+        {item.film ? (
+          <FilmPlayer src={item.film} poster={getPoster(item)} title={item.title} autoPlay={false} />
+        ) : (
+          <iframe
+            className="absolute inset-0 h-full w-full"
+            src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}?rel=0`}
+            title={item.title}
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        )}
       </div>
       <figcaption className="mt-3 text-sm text-[#666666] leading-relaxed">{caption ?? `${item.title}. ${item.description}`}</figcaption>
     </figure>

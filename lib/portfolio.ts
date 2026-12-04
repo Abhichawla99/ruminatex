@@ -17,6 +17,8 @@ export interface PortfolioItem {
   poster?: string
   /** Short silent loop cut from the film, played on hover in the work grid. */
   preview?: string
+  /** Self-hosted film file. When set, the site plays it in its own player instead of the YouTube embed. */
+  film?: string
   /** A 9:16 film published as a YouTube Short. The player opens tall and the link points at the Short. */
   vertical?: boolean
 }
@@ -40,6 +42,7 @@ export const portfolioItems: PortfolioItem[] = [
     kind: 'original',
     poster: '/work/fizz.jpg',
     preview: '/work/fizz-preview.mp4',
+    film: '/films/fizz.mp4',
   },
   {
     id: '7',
@@ -71,6 +74,7 @@ export const portfolioItems: PortfolioItem[] = [
     kind: 'original',
     poster: '/work/last-resort.jpg',
     preview: '/work/last-resort-preview.mp4',
+    film: '/films/last-resort.mp4',
   },
   {
     id: '8',
@@ -87,6 +91,7 @@ export const portfolioItems: PortfolioItem[] = [
     kind: 'spec',
     poster: '/work/folks-hr.jpg',
     preview: '/work/folks-hr-preview.mp4',
+    film: '/films/folks-hr.mp4',
   },
   {
     id: '9',

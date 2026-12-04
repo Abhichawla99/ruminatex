@@ -117,6 +117,7 @@ export function videoLd(item: PortfolioItem) {
     thumbnailUrl: [item.poster ? `${SITE.url}${item.poster}` : getYoutubeThumbnail(item.youtubeId)],
     uploadDate: item.uploadDate,
     ...(item.durationSeconds ? { duration: `PT${item.durationSeconds}S` } : {}),
+    ...(item.film ? { contentUrl: `${SITE.url}${item.film}` } : {}),
     embedUrl: `https://www.youtube-nocookie.com/embed/${item.youtubeId}`,
     url: getVideoUrl(item),
     publisher: publisherLd,
