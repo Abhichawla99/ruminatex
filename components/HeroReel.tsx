@@ -66,43 +66,36 @@ export default function HeroReel() {
         <source src="/reel/reel-720.mp4?v=3" type="video/mp4" media="(max-width: 768px)" />
         <source src="/reel/reel-1080.mp4?v=3" type="video/mp4" />
       </video>
-      <div className="rx-grain" aria-hidden="true" />
-      {/* Shade so the type reads over any shot: heavier at left and bottom, where it sits */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/90 via-[#080808]/45 to-[#080808]/10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/30 to-[#080808]/40" />
+      {/* The reel plays clean. Only the top (under the navigation) and the bottom-left corner (under the headline) are shaded. */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#080808]/55 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-[#080808]/90 via-[#080808]/40 to-transparent" />
       <div className="rx-bar rx-bar-t" aria-hidden="true" />
       <div className="rx-bar rx-bar-b" aria-hidden="true" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-36 pb-8">
-        <h1
-          className="text-white leading-[0.9] mb-7 max-w-5xl"
-          style={{ fontFamily: 'var(--font-bebas-neue), sans-serif', fontSize: 'clamp(46px, 12.6vw, 168px)' }}
-        >
-          <span className="rx-line"><span>A boutique studio</span></span>
-          <span className="rx-line"><span>for AI film.</span></span>
-        </h1>
-        <p className="rx-fade text-[17px] md:text-xl text-[#d4d4cf] max-w-xl leading-relaxed mb-9">
-          Ruminate X makes brand films and commercials for brands across the US and Canada. People write, board, cut,
-          score and grade every one, and every frame is generated. Nothing you see here was filmed.
-        </p>
-        <div className="rx-fade flex flex-wrap gap-3 mb-14 md:mb-20">
-          <Link href="/work" className="rx-btn rx-btn-y rx-btn-lg">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pb-8 lg:pb-10 flex items-end justify-between gap-8">
+        <div>
+          <h1
+            className="text-white leading-[0.95] mb-3"
+            style={{ fontFamily: 'var(--font-bebas-neue), sans-serif', fontSize: 'clamp(34px, 4.4vw, 64px)' }}
+          >
+            <span className="rx-line"><span>A boutique AI film studio.</span></span>
+          </h1>
+          <p className="rx-fade text-[15px] md:text-base text-white/80 mb-6">
+            Brand films and commercials for brands across the US and Canada.
+          </p>
+          <Link href="/work" className="rx-fade rx-btn rx-btn-y">
             <Roll>Watch the films</Roll>
-          </Link>
-          <Link href="/contact" className="rx-btn rx-btn-lg">
-            <Roll>Send a brief</Roll>
           </Link>
         </div>
 
-        {/* Slate line */}
+        {/* Slate: the film the current shot comes from, and the reel's timecode */}
         <div
           aria-hidden="true"
-          className="rx-fade font-mono-rx flex justify-between gap-4 border-t border-white/20 pt-3 text-[11px] md:text-xs uppercase tracking-[0.08em] text-[#d9d9d4]"
+          className="rx-fade hidden sm:flex flex-col items-end gap-1 font-mono-rx text-[11px] md:text-xs uppercase tracking-[0.08em] text-white/70"
         >
           <span>
-            Now <span ref={filmRef} className="text-[#ebff00]">The Last Resort</span> <span ref={shotRef}>01/29</span>
+            <span ref={filmRef} className="text-[#ebff00]">The Last Resort</span> <span ref={shotRef}>01/29</span>
           </span>
-          <span className="hidden sm:inline">Reel, 2026</span>
           <span ref={tcRef} className="tabular-nums">00:00:00:00</span>
         </div>
       </div>
