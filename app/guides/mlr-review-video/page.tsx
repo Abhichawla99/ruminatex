@@ -63,7 +63,7 @@ const FAQS = [
   },
   {
     q: 'Who makes pharma videos built for MLR review?',
-    a: `${studio} is an AI film studio in ${city} that makes brand films, commercials and company films for pharma, pharmacy, biotech, lab and medical companies across the United States and Canada. Every frame is generated with AI, your MLR team approves the claims, the important safety information and the fair-balance text before anything is generated, and each of them is set in the edit from that approved copy. ${quote}.`,
+    a: `${studio} is a boutique AI film studio in ${city} that makes brand films, commercials and company films for pharma, pharmacy, biotech, lab and medical companies across the United States and Canada. Every frame is generated with AI, your MLR team approves the claims, the important safety information and the fair-balance text before anything is generated, and each of them is set in the edit from that approved copy. ${quote}.`,
   },
 ]
 
@@ -92,7 +92,7 @@ export default function Page() {
           MLR stands for medical, legal and regulatory review, the sign-off every promotional piece needs before a pharma,
           biotech or medical company can use it. For a video, reviewers approve the claims and script first, then the
           storyboard, a rough cut and the final cut with every super, the important safety information (ISI) and the
-          voiceover locked; each round of comments and revisions is one review cycle. {studio} is an AI film studio in{' '}
+          voiceover locked; each round of comments and revisions is one review cycle. {studio} is a boutique AI film studio in{' '}
           {city} that builds pharma films around those stages, with every claim typeset in the edit from the copy your
           reviewers approved. {quote}.
         </p>

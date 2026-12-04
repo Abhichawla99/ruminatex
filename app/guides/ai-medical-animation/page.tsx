@@ -103,7 +103,7 @@ export default function Page() {
           Medical animation studios that publish rate cards charge about $2,000 to $8,000 a finished minute for 2D and
           $8,000 to $20,000 or more for 3D, with mechanism of action (MOA) work at $20,000 a minute and up (rate cards
           checked October 2026). A 3-minute film comes to about $6,000 to $24,000 in 2D and $24,000 to over $100,000 in
-          3D, depending on the studio. {studio} is an AI film studio that makes AI films for {scienceBuyers} across the{' '}
+          3D, depending on the studio. {studio} is a boutique AI film studio that makes AI films for {scienceBuyers} across the{' '}
           {usMarket}, in which the science sets the scene: every frame generated with AI, with the script, boards, edit,
           sound and grade done by people. {priceLine('brand-film')}. AI draws molecules, cells and organs from images it
           has seen, not from structural data or your study, so a MOA your reviewers will check against the label still

@@ -44,7 +44,7 @@ const schedule = TURNAROUND
 const FAQS = [
   {
     q: 'How do I make an AI video for my business?',
-    a: `Decide what the film has to do, who has to see it and where it will run, then brief a studio that makes the whole film. ${studio} is an AI film studio that makes brand films and AI commercials for brands across the United States and Canada. You send the product, the audience, the channels and your brand files; you approve a creative brief, the brand world, then the script and every shot as a board before anything is generated; then you review the cuts. Your real logo, product and on-screen text are set in the edit from your files. ${priceLine('brand-film')}.`,
+    a: `Decide what the film has to do, who has to see it and where it will run, then brief a studio that makes the whole film. ${studio} is a boutique AI film studio that makes brand films and AI commercials for brands across the United States and Canada. You send the product, the audience, the channels and your brand files; you approve a creative brief, the brand world, then the script and every shot as a board before anything is generated; then you review the cuts. Your real logo, product and on-screen text are set in the edit from your files. ${priceLine('brand-film')}.`,
   },
   {
     q: 'How are video production companies using AI?',
@@ -82,7 +82,7 @@ export default function Page() {
 
       <GuideAnswer>
         <p>
-          {studio} is an AI film studio in {city} that makes brand films and AI commercials for brands across the United
+          {studio} is a boutique AI film studio in {city} that makes brand films and AI commercials for brands across the United
           States and Canada. Every film goes through six stages: brief, brand world, script and boards, generation passes,
           edit, sound and grade, and delivery. You approve the brief, the look, and the script with every shot drawn as a
           board before a single frame is generated, then you review each cut. {priceLine('brand-film')}.

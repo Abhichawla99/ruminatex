@@ -87,7 +87,7 @@ export default function Page() {
 
       <GuideAnswer>
         <p>
-          {studio} is an AI film studio that makes AI product videos and stills ({visuals.plain}) for brands, with the
+          {studio} is a boutique AI film studio that makes AI product videos and stills ({visuals.plain}) for brands, with the
           product reproduced from your real product images. An AI product video puts your product in generated scenes,
           light and motion, with no studio day or location shoot: every frame is generated with AI, and the script,
           boards, edit, sound and grade are done by people at {studio} in {SITE.city}. The label, logo and on-screen

@@ -109,7 +109,7 @@ const FAQS = [
   },
   {
     q: 'Is AI video cheaper than paying a video agency per video?',
-    a: `Per finished video, usually, because a video agency's price carries the shoot days (crew, cameras, locations, travel and talent) and an AI film has none. The gap narrows on short videos with heavy review, since the script, edit, mix, licences and legal or MLR rounds cost about the same either way. ${studio} is an AI film studio for brands across ${where}. ${adPrice}, and the cutdowns, aspect ratios and new scenes come out of the same production, so a second version does not mean a second shoot.`,
+    a: `Per finished video, usually, because a video agency's price carries the shoot days (crew, cameras, locations, travel and talent) and an AI film has none. The gap narrows on short videos with heavy review, since the script, edit, mix, licences and legal or MLR rounds cost about the same either way. ${studio} is a boutique AI film studio for brands across ${where}. ${adPrice}, and the cutdowns, aspect ratios and new scenes come out of the same production, so a second version does not mean a second shoot.`,
   },
   {
     q: 'How much does it cost to produce a 2-minute brand video with AI vs traditional production?',

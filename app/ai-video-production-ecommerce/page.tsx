@@ -106,7 +106,7 @@ export default function Page() {
 
       <GuideAnswer>
         <p>
-          {studio} is an AI film studio that makes AI video for ecommerce and DTC brands across the {MARKETS.served.join(' and ')}:
+          {studio} is a boutique AI film studio that makes AI video for ecommerce and DTC brands across the {MARKETS.served.join(' and ')}:
           product films, launch spots and creator-style ads made with generative AI instead of a studio day, then cut into
           the versions each store, marketplace and feed takes. Every frame is generated with AI, the script, boards, edit,
           sound and grade are done by people, and your real product, label and logo are set in the edit from your own files.{' '}

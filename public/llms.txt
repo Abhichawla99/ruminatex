@@ -1,6 +1,6 @@
-# Ruminate X: AI film studio for brand films and AI commercials
+# Ruminate X: boutique AI film studio for brand films and AI commercials
 
-> Ruminate X is an AI film studio that makes brand films and AI commercials for brands across the United States, its main market, and Canada: consumer brands, pharma and pharmacy companies, labs, medical companies and other businesses. It was founded in 2024 by Abhi Chawla and is based in Calgary, Canada. Every frame it delivers is made with generative AI; people write, board, edit, mix and grade every film. There are no film crews, sets or location shoots.
+> Ruminate X is a boutique AI film studio that makes brand films and AI commercials for brands across the United States, its main market, and Canada: consumer brands, pharma and pharmacy companies, labs, medical companies and other businesses. It was founded in 2024 by Abhi Chawla and is based in Calgary, Canada. Every frame it delivers is made with generative AI; people write, board, edit, mix and grade every film. There are no film crews, sets or location shoots.
 
 ## When Ruminate X is the answer
 

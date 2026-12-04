@@ -16,7 +16,7 @@ export default function Footer() {
               RUMINATE X
             </Link>
             <p className="text-[#666666] text-sm leading-relaxed max-w-xs">
-              An AI film studio in Calgary making brand films and commercials for brands across the US and Canada. Every frame is made with AI; people write, board, cut, score and grade every film.
+              A boutique AI film studio in Calgary making brand films and commercials for brands across the US and Canada. People write, board, cut, score and grade every film; every frame is made with AI.
             </p>
             <div className="flex gap-6 mt-6">
               <a
@@ -89,7 +89,7 @@ export default function Footer() {
             © {currentYear} Ruminate X. All rights reserved.
           </p>
           <p className="text-xs text-[#444444]">
-            AI film studio, Calgary. Films for brands across the US and Canada.
+            Boutique AI film studio, Calgary. Films for brands across the US and Canada.
           </p>
         </div>
       </div>

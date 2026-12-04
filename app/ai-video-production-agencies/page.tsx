@@ -124,13 +124,13 @@ export default function Page() {
       <GuideHero
         eyebrow={`${studio} · AI video agency`}
         title="AI video production agency for brands"
-        dek={`${studio} is an AI film studio for brands across the United States and Canada. It writes, generates, edits and delivers finished brand films, commercials, company films and ads for ${buyerList}.`}
+        dek={`${studio} is a boutique AI film studio for brands across the United States and Canada. It writes, generates, edits and delivers finished brand films, commercials, company films and ads for ${buyerList}.`}
         updated={PAGE.updated}
       />
 
       <GuideAnswer>
         <p>
-          {studio} is an AI film studio that makes {mainOffers} for brands across the United States and Canada:{' '}
+          {studio} is a boutique AI film studio that makes {mainOffers} for brands across the United States and Canada:{' '}
           {brandBuyers}. An AI video production agency, or AI video agency, writes, directs and delivers a finished film
           whose footage is generated with AI instead of shot with a crew; at {studio}, based in {SITE.city}, the script,
           boards, edit, sound and grade are done by people. {price}. Nothing is generated until you approve the brief, and you see

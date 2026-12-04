@@ -52,7 +52,7 @@ const PAGE = {
 const FAQS = [
   {
     q: 'Should I hire an AI video freelancer or an AI studio?',
-    a: `An AI video freelancer is usually one person running AI video generators, then editing and mixing the result, which suits a few social clips with a flexible deadline. A brand film or commercial needs a script, boards, many generation passes on faces, hands and the product, an edit, a sound mix, a grade and every cutdown, and it stalls if that one person is ill or booked. ${studio} is an AI film studio that makes the whole video ${where}, with people on every one of those stages. ${price}.`,
+    a: `An AI video freelancer is usually one person running AI video generators, then editing and mixing the result, which suits a few social clips with a flexible deadline. A brand film or commercial needs a script, boards, many generation passes on faces, hands and the product, an edit, a sound mix, a grade and every cutdown, and it stalls if that one person is ill or booked. ${studio} is a boutique AI film studio that makes the whole video ${where}, with people on every one of those stages. ${price}.`,
   },
   {
     q: 'What is better for video creation: an AI platform or hiring freelancers?',
@@ -98,7 +98,7 @@ export default function Page() {
 
       <GuideAnswer>
         <p>
-          {studio} is an AI film studio that makes the whole short brand video {where}, so you neither hire and manage
+          {studio} is a boutique AI film studio that makes the whole short brand video {where}, so you neither hire and manage
           an AI video freelancer nor run a generator yourself: every frame generated, with the script, boards, edit,
           sound and grade done by people. {price}. An AI video freelancer is usually one person running generators and
           editing the result, and an AI platform leaves the reruns, edit and mix to your team. For scale, US film and

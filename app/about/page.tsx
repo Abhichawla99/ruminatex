@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.ruminatex.com/about' },
   title: 'About Ruminate X: AI Film Studio in Calgary',
   description:
-    'Ruminate X is an AI film studio in Calgary, founded in 2024 by Abhi Chawla. It makes brand films and AI commercials for consumer brands, pharma and pharmacy companies, labs and medical companies, with every frame made by AI.',
+    'Ruminate X is a boutique AI film studio in Calgary, founded in 2024 by Abhi Chawla. It makes brand films and AI commercials for consumer brands, pharma and pharmacy companies, labs and medical companies, with every frame made by AI.',
   keywords: [
     'Ruminate X',
     'AI film studio Calgary',

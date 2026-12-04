@@ -106,7 +106,7 @@ export default function Page() {
 
       <GuideAnswer>
         <p>
-          {studio} is an AI film studio that makes AI commercials for brands across the United States and Canada, to run
+          {studio} is a boutique AI film studio that makes AI commercials for brands across the United States and Canada, to run
           on TV, streaming, web and social: every frame generated with AI, with the script, boards, edit, sound and grade
           done by people. {quote}. In the wider market, AI studios that publish prices charge from about USD 1,500 to 2,500
           for one 15 to 60 second commercial (published prices, checked October 2026), and a filmed TV commercial

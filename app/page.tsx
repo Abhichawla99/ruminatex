@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.ruminatex.com/' },
   title: { absolute: 'Ruminate X: AI Film Studio for Brand Films and Commercials' },
   description:
-    'Ruminate X is an AI film studio in Calgary that makes brand films, AI commercials, pharma and medical films, company films, UGC-style ads and product visuals. Every frame is made with AI. No crew, no set, no shoot.',
+    'Ruminate X is a boutique AI film studio in Calgary. It makes brand films, AI commercials, and pharma and medical films for brands across the US and Canada. People write, board, cut and grade each film; every frame is made with AI.',
 }
 
 const organizationSchema = {
@@ -236,7 +236,6 @@ const stages = [
 
 export default function HomePage() {
   const featuredVideos = portfolioItems.filter((v) => v.featured)
-  const brandFrom = PRICES.find((p) => p.offer === 'brand-film')?.from ?? 'US$5,000'
 
   return (
     <>
@@ -247,7 +246,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(HOME_FAQS)) }} />
 
       {/* ─── HERO: the reel, the line, the slate ──────────────────── */}
-      <HeroReel price={brandFrom} />
+      <HeroReel />
 
       {/* ─── FILMS ────────────────────────────────────────────────── */}
       <section className="pt-24 lg:pt-32 pb-24 max-w-7xl mx-auto px-6 lg:px-8">
@@ -354,12 +353,12 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div>
               <h2 className="text-white text-xl font-bold mb-4 leading-snug">
-                Ruminate X: the AI film studio for brand films and AI commercials
+                Ruminate X: the boutique AI film studio for brand films and AI commercials
               </h2>
               <p className="text-[#888888] text-sm leading-relaxed mb-4">{STUDIO_LINE}</p>
               <p className="text-[#888888] text-sm leading-relaxed mb-4">
-                Brands hire Ruminate X when the film they want would need a crew, a location, talent and weeks of
-                production, and they want it without a shoot. The story gets written and boarded first. Every shot is
+                Brands hire Ruminate X for the film a shoot could not get them: an opera house at capacity, a city on
+                fire, a monster made of paperwork. The story gets written and boarded first. Every shot is
                 then generated, checked and generated again until faces, hands and the product hold, and your real logo
                 and on-screen text go in during the edit.
               </p>
@@ -392,9 +391,9 @@ export default function HomePage() {
               <div>
                 <p className="text-[#ebff00] text-xs uppercase tracking-[0.2em] mb-3">Why Ruminate X</p>
                 <ul className="space-y-2 text-[#888888]">
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Every frame made with generative AI</li>
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> No crews, sets or location shoots</li>
                   <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Script, boards, edit, sound and grade by people</li>
+                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Every shot boarded before it is generated</li>
+                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Every frame made with generative AI</li>
                   <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Your real logo and type, set from your files</li>
                   <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Cutdowns and ratios for every channel</li>
                 </ul>
@@ -402,7 +401,7 @@ export default function HomePage() {
               <div>
                 <p className="text-[#ebff00] text-xs uppercase tracking-[0.2em] mb-3">Studio Details</p>
                 <ul className="space-y-2 text-[#888888]">
-                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Type: AI film studio</li>
+                  <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Type: Boutique AI film studio</li>
                   <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Location: Calgary, Alberta</li>
                   <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Serves: <Link href="/markets/ai-video-production-usa" className="hover:text-[#ebff00]">brands in the United States</Link> and Canada</li>
                   <li className="flex items-start gap-2"><span className="text-[#ebff00] mt-0.5">·</span> Pricing: {PRICES.find((p) => p.offer === 'brand-film') ? `brand films and commercials from ${PRICES.find((p) => p.offer === 'brand-film')!.from}` : 'quoted from the brief'}</li>
@@ -510,8 +509,8 @@ export default function HomePage() {
           </h2>
           <div>
             <p className="text-[#a3a3a3] text-lg leading-relaxed mb-8">
-              Tell us what the film has to do, where it will run and when you need it. Every film is quoted from the
-              brief, from {brandFrom}.
+              Tell us what the film has to do, where it will run and when you need it. We come back with a creative
+              brief and a quote.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link href="/contact" className="rx-btn rx-btn-y rx-btn-lg">

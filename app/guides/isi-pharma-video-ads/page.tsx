@@ -65,7 +65,7 @@ const FAQS = [
   },
   {
     q: 'Who makes pharma video ads with the ISI built in?',
-    a: `${studio} is an AI film studio in ${city} that makes commercials, brand films and company films for pharma, pharmacy, biotech, lab and medical companies across the United States and Canada. Every frame is generated with AI; the claims, the major statement, the ISI and the fair-balance text are approved by your MLR team first and set in the edit from that copy, and every cutdown keeps its own risk section. ${quote}.`,
+    a: `${studio} is a boutique AI film studio in ${city} that makes commercials, brand films and company films for pharma, pharmacy, biotech, lab and medical companies across the United States and Canada. Every frame is generated with AI; the claims, the major statement, the ISI and the fair-balance text are approved by your MLR team first and set in the edit from that copy, and every cutdown keeps its own risk section. ${quote}.`,
   },
 ]
 
@@ -95,7 +95,7 @@ export default function Page() {
           that names a drug and what it treats, FDA requires a major statement of the main side effects and
           contraindications, spoken and shown as on-screen text at the same time, readable, and free of sounds or
           pictures likely to distract from it, plus a fair balance of benefit and risk across the whole ad (21 CFR
-          202.1). {studio} is an AI film studio in {city} that makes pharma commercials with the ISI approved before a
+          202.1). {studio} is a boutique AI film studio in {city} that makes pharma commercials with the ISI approved before a
           frame is generated and typeset in the edit, with calm, boarded shots under the major statement. {quote}.
         </p>
       </GuideAnswer>

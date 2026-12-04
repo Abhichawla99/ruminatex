@@ -68,7 +68,7 @@ const FAQS = [
   },
   {
     q: 'Who makes unbranded disease awareness films for pharma companies?',
-    a: `${studio} is an AI film studio in ${city} that makes disease awareness films, commercials and brand films for pharma, pharmacy, biotech, lab and medical companies across the United States and Canada. Every frame is generated with AI, so there is no casting, location or shoot; the script, the "see your doctor" line and every super are approved by your review team first and typeset in the edit. ${quote}.`,
+    a: `${studio} is a boutique AI film studio in ${city} that makes disease awareness films, commercials and brand films for pharma, pharmacy, biotech, lab and medical companies across the United States and Canada. Every frame is generated with AI, so there is no casting, location or shoot; the script, the "see your doctor" line and every super are approved by your review team first and typeset in the edit. ${quote}.`,
   },
 ]
 
@@ -103,7 +103,7 @@ export default function Page() {
           An unbranded pharma campaign is about the disease, never the drug: it describes a condition, tells people to
           see their doctor, and does not name or suggest a product. FDA&apos;s 2004 draft guidance treats that as
           neither labeling nor advertising, so the risk disclosure rules do not apply, unless the film implies the drug
-          or looks so much like the branded ads that viewers read them as one. {studio} is an AI film studio in {city}{' '}
+          or looks so much like the branded ads that viewers read them as one. {studio} is a boutique AI film studio in {city}{' '}
           that makes disease awareness films for pharma and biotech brands across the United States and Canada, each built
           in its own visual world, apart from the branded campaign. {quote}.
         </p>

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: '%s | Ruminate X',
   },
   description:
-    'Ruminate X is an AI film studio in Calgary that makes brand films and AI commercials for consumer brands, pharma and pharmacy companies, labs and medical companies. Every frame is made with AI. No idea is impossible.',
+    'Ruminate X is a boutique AI film studio in Calgary that makes brand films and AI commercials for consumer brands, pharma and pharmacy companies, labs and medical companies. People write, board, cut and grade each film; every frame is made with AI.',
   keywords: [
     'AI film studio',
     'AI video production agency',
@@ -60,13 +60,13 @@ export const metadata: Metadata = {
     siteName: 'Ruminate X',
     title: 'Ruminate X: AI Film Studio for Brand Films and Commercials',
     description:
-      'Brand films and AI commercials for consumer brands, pharma, labs and medical companies. Every frame made with AI, no shoot.',
+      'A boutique AI film studio making brand films and commercials for consumer brands, pharma, labs and medical companies. Every frame is made with AI.',
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Ruminate X, AI film studio',
+        alt: 'Ruminate X, boutique AI film studio',
       },
     ],
   },
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Ruminate X: AI Film Studio for Brand Films and Commercials',
     description:
-      'Brand films and AI commercials for consumer brands, pharma, labs and medical companies. Every frame made with AI, no shoot.',
+      'A boutique AI film studio making brand films and commercials for consumer brands, pharma, labs and medical companies. Every frame is made with AI.',
     images: ['/og-image.jpg'],
   },
   robots: {

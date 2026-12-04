@@ -70,7 +70,7 @@ const FAQS = [
   },
   {
     q: 'Is there an AI film production studio I can hire?',
-    a: `Yes. ${studio} is an AI film studio in Calgary, Canada that takes a brief and delivers a finished film the way a production company does, except that every frame is generated with AI and there are no film crews, sets or location shoots. People write the script, board every shot, choose the takes, and do the edit, sound and grade. ${studio} makes ${offerList} for ${buyerList}.`,
+    a: `Yes. ${studio} is a boutique AI film studio in Calgary, Canada that takes a brief and delivers a finished film the way a production company does, except that every frame is generated with AI and there are no film crews, sets or location shoots. People write the script, board every shot, choose the takes, and do the edit, sound and grade. ${studio} makes ${offerList} for ${buyerList}.`,
   },
 ]
 

@@ -15,7 +15,7 @@ const SHOTS: [keyof typeof FILM, number][] = [
 const ENDS = SHOTS.reduce<number[]>((acc, [, d]) => [...acc, (acc[acc.length - 1] ?? 0) + d], [])
 const pad = (n: number) => String(n).padStart(2, '0')
 
-export default function HeroReel({ price }: { price: string }) {
+export default function HeroReel() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const filmRef = useRef<HTMLSpanElement>(null)
   const shotRef = useRef<HTMLSpanElement>(null)
@@ -78,12 +78,12 @@ export default function HeroReel({ price }: { price: string }) {
           className="text-white leading-[0.9] mb-7 max-w-5xl"
           style={{ fontFamily: 'var(--font-bebas-neue), sans-serif', fontSize: 'clamp(46px, 12.6vw, 168px)' }}
         >
-          <span className="rx-line"><span>Nothing you see</span></span>
-          <span className="rx-line"><span>here was filmed.</span></span>
+          <span className="rx-line"><span>A boutique studio</span></span>
+          <span className="rx-line"><span>for AI film.</span></span>
         </h1>
         <p className="rx-fade text-[17px] md:text-xl text-[#d4d4cf] max-w-xl leading-relaxed mb-9">
-          Ruminate X makes brand films and commercials with generative AI, for brands across the US and Canada. People
-          write, board, cut, score and grade every one. From {price}.
+          Ruminate X makes brand films and commercials for brands across the US and Canada. People write, board, cut,
+          score and grade every one, and every frame is generated. Nothing you see here was filmed.
         </p>
         <div className="rx-fade flex flex-wrap gap-3 mb-14 md:mb-20">
           <Link href="/work" className="rx-btn rx-btn-y rx-btn-lg">

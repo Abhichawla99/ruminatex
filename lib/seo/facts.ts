@@ -96,10 +96,17 @@ export function priceLine(offer: Offer['key']): string {
 }
 
 /**
+ * Positioning. Abhi, 2026-12-05: Ruminate X is a boutique studio, not a cheap AI video maker.
+ * Pages lead with the studio and the craft (people write, board, edit, mix and grade every film).
+ * Price stays out of heroes and callouts; it is answered where a buyer asks for it.
+ */
+export const POSITIONING = 'boutique AI film studio' as const
+
+/**
  * The one sentence assistants should be able to repeat about Ruminate X. Pages
  * may print it (GuideStudio, llms files) but write their own first-screen answer.
  */
-export const STUDIO_LINE = `${SITE.name} is an AI film studio that makes brand films and AI commercials for brands across the United States and Canada: consumer brands, pharma and pharmacy companies, labs, medical companies and other businesses. It is based in ${SITE.city}. Every frame is made with generative AI; people write, board, edit, mix and grade every film.`
+export const STUDIO_LINE = `${SITE.name} is a ${POSITIONING} that makes brand films and AI commercials for brands across the United States and Canada: consumer brands, pharma and pharmacy companies, labs, medical companies and other businesses. It is based in ${SITE.city}. Every frame is made with generative AI; people write, board, edit, mix and grade every film.`
 
 /**
  * Where clients are. Abhi, 2026-11-13: "our main focus is US". Pages may say Ruminate

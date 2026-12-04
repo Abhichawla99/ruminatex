@@ -97,7 +97,7 @@ export default function ServicesPage() {
 
       <GuideAnswer>
         <p>
-          {studio} is an AI film studio in {SITE.city} that sells AI video production as finished films: brand films,
+          {studio} is a boutique AI film studio in {SITE.city} that sells AI video production as finished films: brand films,
           AI commercials, company films, UGC-style ads, product visuals and avatar videos, for consumer brands, pharma
           and pharmacy companies, labs and medical companies. {PRODUCTION.summary} {priceLine('commercial')}; brand
           films start at the same figure, and the other services are quoted from the brief.

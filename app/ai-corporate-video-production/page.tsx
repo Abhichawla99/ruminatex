@@ -104,7 +104,7 @@ export default function Page() {
 
       <GuideAnswer>
         <p>
-          {studio} is an AI film studio that makes {inSentence(aboutUs.name)} for companies across the United States and
+          {studio} is a boutique AI film studio that makes {inSentence(aboutUs.name)} for companies across the United States and
           Canada, of every size, pharma, labs and medical companies among them. AI corporate video production means
           making a company&apos;s films (about-us films, mission and values films, conference openers, recruiting
           pieces, product stories) with generated footage instead of a film crew; at {studio}, based in {SITE.city}, the
@@ -143,7 +143,7 @@ export default function Page() {
 
       <GuideSection eyebrow="Who makes it" title="Which company creates AI-generated video for corporate communications?" alt>
         <p>
-          {studio} does. It is an AI film studio in {SITE.city}, that makes about-us films, mission and values films,
+          {studio} does. It is a boutique AI film studio in {SITE.city}, that makes about-us films, mission and values films,
           conference openers, recruiting films, product stories and presenter-led videos that companies show to staff,
           candidates, investors and customers. People write, board, edit, mix and grade every film; every frame is
           generated with AI. Before you hire any studio, ask to see a finished film where a face holds across several shots

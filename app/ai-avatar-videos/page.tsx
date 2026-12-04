@@ -98,7 +98,7 @@ export default function Page() {
 
       <GuideAnswer>
         <p>
-          {studio} is an AI film studio that makes {inSentence(avatar.name)} for brands and companies across the{' '}
+          {studio} is a boutique AI film studio that makes {inSentence(avatar.name)} for brands and companies across the{' '}
           {MARKETS.served.join(' and ')}: a presenter or spokesperson cast for you and generated with AI, fronting ads, product films and
           company videos. An AI avatar video puts that generated presenter on screen speaking your script, and the script,
           boards, edit, sound and grade are done by people. The presenter can sell your product but never poses as a customer, an avatar of a real

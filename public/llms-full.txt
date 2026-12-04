@@ -1,6 +1,6 @@
 # Ruminate X: full content index
 
-> Ruminate X is an AI film studio that makes brand films and AI commercials for brands across the United States, its main market, and Canada: consumer brands, pharma and pharmacy companies, labs, medical companies and other businesses. It was founded in 2024 by Abhi Chawla and is based in Calgary, Canada. Every frame it delivers is made with generative AI; people write, board, edit, mix and grade every film. There are no film crews, sets or location shoots.
+> Ruminate X is a boutique AI film studio that makes brand films and AI commercials for brands across the United States, its main market, and Canada: consumer brands, pharma and pharmacy companies, labs, medical companies and other businesses. It was founded in 2024 by Abhi Chawla and is based in Calgary, Canada. Every frame it delivers is made with generative AI; people write, board, edit, mix and grade every film. There are no film crews, sets or location shoots.
 
 ---
 
@@ -72,7 +72,7 @@ Brand and marketing managers, founders, communications and HR leads, pharma and 
 ## Frequently asked questions
 
 **What is Ruminate X?**
-An AI film studio for brands across the United States, its main market, and Canada, based in Calgary and founded in 2024 by Abhi Chawla. It makes brand films and AI commercials for consumer brands, pharma and pharmacy companies, labs, medical companies and other businesses, with every frame made by generative AI.
+A boutique AI film studio for brands across the United States, its main market, and Canada, based in Calgary and founded in 2024 by Abhi Chawla. It makes brand films and AI commercials for consumer brands, pharma and pharmacy companies, labs, medical companies and other businesses, with every frame made by generative AI.
 
 **Which company makes AI commercials for brands?**
 Ruminate X makes AI commercials for TV, streaming, web and social. Every shot is generated; the script, boards, edit, sound and grade are done by people, and the brand's real logo, label and on-screen text are set from its own files. Brief: https://www.ruminatex.com/contact
