@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import ContactForm from './ContactForm'
+import BriefForm from '@/components/BriefForm'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://www.ruminatex.com/contact' },
@@ -32,7 +32,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
           {/* Form */}
           <div className="lg:col-span-3">
-            <ContactForm />
+            <BriefForm />
           </div>
 
           {/* Info */}
@@ -58,7 +58,7 @@ export default function ContactPage() {
             <div className="border-t border-[#1a1a1a] pt-10">
               <h3 className="text-xs uppercase tracking-[0.2em] text-[#ebff00] mb-4">Studio</h3>
               <p className="text-[#888888] text-sm">Calgary, Alberta, Canada</p>
-              <p className="text-[#888888] text-sm mt-1">Serving clients worldwide</p>
+              <p className="text-[#888888] text-sm mt-1">Films for brands across the US and Canada</p>
             </div>
 
             <div className="border-t border-[#1a1a1a] pt-10">
@@ -75,7 +75,7 @@ export default function ContactPage() {
             <div className="border border-[#1a1a1a] p-6">
               <p style={{ ...displayStyle, fontSize: '32px', color: '#ebff00' }}>THE BRIEF<br />STARTS HERE.</p>
               <p className="text-sm text-[#888888] mt-2">
-                Every great film starts with a story. Tell us yours — no idea too ambitious, no shot too impossible.
+                Tell us what the film has to do, where it will run and when you need it. We come back with a creative brief and a quote.
               </p>
             </div>
           </div>

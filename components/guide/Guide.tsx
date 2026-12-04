@@ -33,6 +33,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import BriefLink from '@/components/BriefLink'
 import FilmPlayer from '@/components/FilmPlayer'
 import { getPoster, portfolioItems, type PortfolioItem } from '@/lib/portfolio'
 import { FOUNDER, MARKETS, SITE } from '@/lib/seo/facts'
@@ -246,9 +247,9 @@ export function GuideFit({ title = `Why brands hire ${SITE.name}`, hire, get = D
             {list([...get, MARKETS.get])}
           </div>
         </div>
-        <Link href="/contact" className="mt-10 inline-flex items-center justify-center bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors">
+        <BriefLink className="mt-10 inline-flex items-center justify-center bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors">
           Brief {SITE.name}
-        </Link>
+        </BriefLink>
       </div>
     </section>
   )
@@ -269,9 +270,9 @@ export function GuideStudio({ title, children }: { title: ReactNode; children: R
         </p>
         <div className="text-[#a3a3a3] leading-relaxed mb-6 [&_a]:text-[#ebff00] [&_a:hover]:underline">{children}</div>
         <div className="flex flex-col sm:flex-row gap-3">
-          <Link href="/contact" className="inline-flex items-center justify-center bg-[#ebff00] text-[#080808] font-bold text-xs uppercase tracking-[0.2em] px-6 py-3 hover:bg-white transition-colors">
+          <BriefLink className="inline-flex items-center justify-center bg-[#ebff00] text-[#080808] font-bold text-xs uppercase tracking-[0.2em] px-6 py-3 hover:bg-white transition-colors">
             Start a project
-          </Link>
+          </BriefLink>
           <Link href="/work" className="inline-flex items-center justify-center border border-white/20 text-white font-bold text-xs uppercase tracking-[0.2em] px-6 py-3 hover:border-[#ebff00] hover:text-[#ebff00] transition-colors">
             See the work
           </Link>
@@ -360,9 +361,9 @@ export function GuideCta({
         </h2>
         <p className="text-[#888888] mb-8">{body}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/contact" className="inline-flex items-center justify-center bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors">
+          <BriefLink className="inline-flex items-center justify-center bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors">
             Start a project
-          </Link>
+          </BriefLink>
           <Link href="/work" className="inline-flex items-center justify-center border border-white/20 text-white font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:border-[#ebff00] hover:text-[#ebff00] transition-colors">
             See the work
           </Link>

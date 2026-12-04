@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { portfolioItems } from '@/lib/portfolio'
 import FilmCard from '@/components/FilmCard'
 import HeroReel from '@/components/HeroReel'
+import BriefLink from '@/components/BriefLink'
 import { Roll } from '@/components/Navigation'
 import { FOUNDER, MARKETS, OFFERS, PRICES, PRODUCTION, SITE, STUDIO_LINE, inSentence, priceLine } from '@/lib/seo/facts'
 import { faqLd } from '@/lib/seo/schema'
@@ -513,9 +514,9 @@ export default function HomePage() {
               brief and a quote.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Link href="/contact" className="rx-btn rx-btn-y rx-btn-lg">
+              <BriefLink className="rx-btn rx-btn-y rx-btn-lg">
                 <Roll>Send a brief</Roll>
-              </Link>
+              </BriefLink>
               <a href={`mailto:${SITE.email}`} className="text-white hover:text-[#ebff00] transition-colors">
                 {SITE.email}
               </a>

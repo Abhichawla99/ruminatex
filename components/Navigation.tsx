@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import BriefLink from '@/components/BriefLink'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -8,7 +9,7 @@ const LINKS = [
   { label: 'Films', href: '/work', note: 'Eight films, best first. Every frame made with AI.', clip: '/work/fizz-preview.mp4' },
   { label: "How it's made", href: '/how-we-make-an-ai-brand-film', note: 'Brief, brand world, boards, generation, edit, delivery.', clip: '/work/last-resort-preview.mp4' },
   { label: 'Studio', href: '/about', note: 'A boutique AI film studio in Calgary, for brands across the US and Canada.', clip: '/work/makers-mark-preview.mp4' },
-  { label: 'Send a brief', href: '/contact', note: 'Films from US$5,000, quoted from the brief.', clip: '/work/folks-hr-preview.mp4' },
+  { label: 'Send a brief', href: '/contact', note: 'Tell us what the film has to do. We come back with a creative brief and a quote.', clip: '/work/folks-hr-preview.mp4' },
 ]
 
 /** Button label that rolls up on hover. The second copy is hidden from screen readers. */
@@ -91,9 +92,9 @@ export default function Navigation() {
 
           <div className="flex items-center gap-3">
             <span className="hidden sm:block">
-              <Link href="/contact" className="rx-btn rx-btn-y">
+              <BriefLink className="rx-btn rx-btn-y">
                 <Roll>Send a brief</Roll>
-              </Link>
+              </BriefLink>
             </span>
             <button
               type="button"

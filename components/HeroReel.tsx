@@ -78,7 +78,7 @@ export default function HeroReel() {
             className="text-white leading-[0.95] mb-3"
             style={{ fontFamily: 'var(--font-bebas-neue), sans-serif', fontSize: 'clamp(34px, 4.4vw, 64px)' }}
           >
-            <span className="rx-line"><span>A boutique AI film studio.</span></span>
+            <span className="rx-line"><span>A boutique film studio.</span></span>
           </h1>
           <p className="rx-fade text-[15px] md:text-base text-white/80 mb-6">
             Brand films and commercials for brands across the US and Canada.
