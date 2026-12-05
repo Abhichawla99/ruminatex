@@ -147,6 +147,19 @@ a:hover > .rx-roll > span + span, button:hover > .rx-roll > span + span { transf
 .rx-seen .rx-bar { display: none; }
 .rx-seen .rx-line > span, .rx-seen .rx-fade { animation: none; }
 
+/* Film stack (homepage): one film per screen. Each stage sticks; the next slides over it.
+   --p runs 0 to 1 as the next film covers this one (set by FilmStack). */
+.rx-stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; justify-content: center;
+  padding: 88px clamp(16px, 3vw, 48px) 28px; --p: 0; }
+.rx-stage-card { position: relative; display: block; overflow: hidden; background: #0d0d0d;
+  width: min(100%, calc((100svh - 116px) * 16 / 9)); aspect-ratio: 16 / 9;
+  transform-origin: 50% 0; transform: scale(calc(1 - var(--p) * .07)); will-change: transform; }
+.rx-stage-dim { position: absolute; inset: 0; background: #000; opacity: calc(var(--p) * .78); pointer-events: none; }
+@media (max-width: 767px) {
+  .rx-stage { padding: 80px 12px 20px; }
+  .rx-stage-card { width: 100%; aspect-ratio: 3 / 4; max-height: calc(100svh - 100px); }
+}
+
 /* Play cursor: a yellow tag that follows the pointer over films (desktop only) */
 .rx-cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; background: var(--rx-y); color: #080808;
   font: 600 12px/1 var(--font-mono), monospace; padding: 7px 10px; white-space: nowrap; opacity: 0; transition: opacity 180ms; }

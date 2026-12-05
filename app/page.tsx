@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { portfolioItems } from '@/lib/portfolio'
-import FilmCard from '@/components/FilmCard'
+import FilmStack from '@/components/FilmStack'
 import HeroReel from '@/components/HeroReel'
 import BriefLink from '@/components/BriefLink'
 import { Roll } from '@/components/Navigation'
@@ -244,7 +244,8 @@ const stages = [
 ]
 
 export default function HomePage() {
-  const featuredVideos = portfolioItems.filter((v) => v.featured)
+  // The stack plays each film's loop at full width, so it takes the featured films that have one.
+  const stackFilms = portfolioItems.filter((v) => v.featured && v.preview)
 
   return (
     <>
@@ -257,23 +258,16 @@ export default function HomePage() {
       {/* ─── HERO: the reel, the line, the slate ──────────────────── */}
       <HeroReel />
 
-      {/* ─── FILMS ────────────────────────────────────────────────── */}
-      <section className="pt-24 lg:pt-32 pb-24 max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex justify-between items-end gap-6 mb-10 md:mb-14">
-          <h2 data-reveal="mask" className="text-white leading-[0.9]" style={{ ...displayStyle, fontSize: 'clamp(44px, 6.5vw, 96px)' }}>
-            <span>Films</span>
-          </h2>
-          <Link href="/work" className="rx-btn mb-2 shrink-0">
+      {/* ─── FILMS: one per screen, stacked ───────────────────────── */}
+      <section aria-labelledby="films-heading">
+        <h2 id="films-heading" className="text-center text-[11px] uppercase tracking-[0.3em] text-white/40 pt-20 lg:pt-28">
+          Films
+        </h2>
+        <FilmStack films={stackFilms} />
+        <div className="flex justify-center pt-4 pb-24 lg:pb-32">
+          <Link href="/work" className="rx-btn">
             <Roll>{`All ${portfolioItems.length} films`}</Roll>
           </Link>
-        </div>
-        <div className="flex flex-col gap-4 md:gap-6">
-          {featuredVideos[0] && <FilmCard film={featuredVideos[0]} index={0} variant="lead" />}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            {featuredVideos.slice(1, 5).map((video, i) => (
-              <FilmCard key={video.id} film={video} index={i + 1} />
-            ))}
-          </div>
         </div>
       </section>
 

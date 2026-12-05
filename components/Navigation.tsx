@@ -77,19 +77,6 @@ export default function Navigation() {
             RUMINATE X
           </Link>
 
-          <div className="hidden lg:flex items-center gap-9 text-[13px] text-[#cfcfcb]">
-            {LINKS.slice(0, 3).map((l) => (
-              <Link key={l.href} href={l.href} className="group inline-flex items-center gap-2 hover:text-white transition-colors">
-                <span
-                  className={`w-[5px] h-[5px] bg-[#ebff00] transition-transform duration-300 ${
-                    isOn(l.href) ? 'scale-100' : 'scale-0 group-hover:scale-100'
-                  }`}
-                />
-                {l.label}
-              </Link>
-            ))}
-          </div>
-
           <div className="flex items-center gap-3">
             <span className="hidden sm:block">
               <BriefLink className="rx-btn rx-btn-y">

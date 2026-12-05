@@ -1,8 +1,6 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Link from 'next/link'
-import { Roll } from '@/components/Navigation'
 
 // The reel's cut list: one entry per shot, in order, with the film it comes from and its length in seconds.
 // If the reel is recut, update this from ffprobe on each segment.
@@ -80,12 +78,9 @@ export default function HeroReel() {
           >
             <span className="rx-line"><span>A boutique film studio.</span></span>
           </h1>
-          <p className="rx-fade text-[15px] md:text-base text-white/80 mb-6">
+          <p className="rx-fade text-[15px] md:text-base text-white/80">
             Brand films and commercials for brands across the US and Canada.
           </p>
-          <Link href="/work" className="rx-fade rx-btn rx-btn-y">
-            <Roll>Watch the films</Roll>
-          </Link>
         </div>
 
         {/* Slate: the film the current shot comes from, and the reel's timecode */}
