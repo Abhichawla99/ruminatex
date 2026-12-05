@@ -35,8 +35,8 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import BriefLink from '@/components/BriefLink'
 import FilmPlayer from '@/components/FilmPlayer'
-import { getPoster, portfolioItems, type PortfolioItem } from '@/lib/portfolio'
-import { FOUNDER, MARKETS, SITE } from '@/lib/seo/facts'
+import { getPoster, portfolioItems, specNote, type PortfolioItem } from '@/lib/portfolio'
+import { DIRECTION, FOUNDER, MARKETS, SITE } from '@/lib/seo/facts'
 import { absolute, articleLd, breadcrumbLd, faqLd, serviceLd, videoLd, type Crumb, type Faq, type PageMeta, type ServiceMeta } from '@/lib/seo/schema'
 
 const display = { fontFamily: 'var(--font-bebas-neue), sans-serif' }
@@ -244,7 +244,7 @@ export function GuideFit({ title = `Why brands hire ${SITE.name}`, hire, get = D
           </div>
           <div className="border border-[#1a1a1a] p-8">
             <p className={eyebrowClass}>What you get</p>
-            {list([...get, MARKETS.get])}
+            {list([...get, DIRECTION.get, MARKETS.get])}
           </div>
         </div>
         <BriefLink className="mt-10 inline-flex items-center justify-center bg-[#ebff00] text-[#080808] font-bold text-sm uppercase tracking-[0.2em] px-8 py-4 hover:bg-white transition-colors">
@@ -285,6 +285,9 @@ export function GuideStudio({ title, children }: { title: ReactNode; children: R
 /** Embeds a film from lib/portfolio.ts. List the same id in <Guide films>. */
 export function GuideFilm({ id, caption }: { id: string; caption?: ReactNode }) {
   const item = film(id)
+  const text = caption ?? `${item.title}. ${item.description}`
+  /** A spec film always says so. Added here when the page's own caption does not. */
+  const note = typeof text === 'string' && /\bspec\b/i.test(text) ? null : specNote(item)
   return (
     <figure className="guide-film my-10 max-w-4xl">
       <div className="relative aspect-video bg-[#111111] border border-[#1a1a1a]">
@@ -301,7 +304,10 @@ export function GuideFilm({ id, caption }: { id: string; caption?: ReactNode }) 
           />
         )}
       </div>
-      <figcaption className="mt-3 text-sm text-[#666666] leading-relaxed">{caption ?? `${item.title}. ${item.description}`}</figcaption>
+      <figcaption className="mt-3 text-sm text-[#666666] leading-relaxed">
+        {text}
+        {note ? ` ${note}` : null}
+      </figcaption>
     </figure>
   )
 }

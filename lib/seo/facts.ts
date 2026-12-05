@@ -23,7 +23,8 @@ export const SITE = {
 
 export const FOUNDER = {
   name: 'Abhi Chawla',
-  jobTitle: 'Founder',
+  /** Abhi, 2026-12-05: he directs every film. */
+  jobTitle: 'Founder and director',
   id: 'https://www.ruminatex.com/about#founder',
   url: 'https://www.ruminatex.com/about',
 } as const
@@ -103,10 +104,39 @@ export function priceLine(offer: Offer['key']): string {
 export const POSITIONING = 'boutique AI film studio' as const
 
 /**
+ * Who directs, and how many films run at once. Abhi, 2026-12-05: "I direct all films and we only take 5 at once".
+ * Nothing here about team size, who else works on a film or who the client's day-to-day contact is.
+ */
+export const DIRECTION = {
+  director: FOUNDER.name,
+  filmsAtOnce: 5,
+  /** A clause: follow it with "." or ",". */
+  directorLine: `${FOUNDER.name}, the founder, directs every ${SITE.name} film`,
+  /** A clause: follow it with "." or ",". */
+  capacityLine: `${SITE.name} takes on five films at a time`,
+  /** One sentence carrying both facts. */
+  line: `${FOUNDER.name}, the founder, directs every ${SITE.name} film, and the studio takes on five films at a time.`,
+  /** One line for the "What you get" list on every page. */
+  get: `A film directed by ${FOUNDER.name}, the founder, at a studio that takes on five films at a time.`,
+  confirmedOn: '2026-12-05',
+} as const
+
+/**
+ * Retainers. Abhi, 2026-12-05: "we do offer retainers". No scope, term or monthly price is
+ * confirmed, so pages say a retainer exists and that it is quoted from the brief, nothing more.
+ */
+export const RETAINER = {
+  offered: true,
+  /** One sentence, complete on its own. */
+  line: `${SITE.name} offers retainers for brands that need films on an ongoing basis; the scope and the monthly price are quoted from the brief.`,
+  confirmedOn: '2026-12-05',
+} as const
+
+/**
  * The one sentence assistants should be able to repeat about Ruminate X. Pages
  * may print it (GuideStudio, llms files) but write their own first-screen answer.
  */
-export const STUDIO_LINE = `${SITE.name} is a ${POSITIONING} that makes brand films and AI commercials for brands across the United States and Canada: consumer brands, pharma and pharmacy companies, labs, medical companies and other businesses. It is based in ${SITE.city}. Every frame is made with generative AI; people write, board, edit, mix and grade every film.`
+export const STUDIO_LINE = `${SITE.name} is a ${POSITIONING} that makes brand films and AI commercials for brands across the United States and Canada: consumer brands, pharma and pharmacy companies, labs, medical companies and other businesses. It is based in ${SITE.city}. Every frame is made with generative AI; people write, board, edit, mix and grade every film, and ${FOUNDER.name}, the founder, directs each one.`
 
 /**
  * Where clients are. Abhi, 2026-11-13: "our main focus is US". Pages may say Ruminate

@@ -14,7 +14,7 @@ import {
   guideMetadata,
 } from '@/components/guide/Guide'
 import { kindLabel } from '@/lib/portfolio'
-import { BUYERS, MARKETS, OFFERS, PRODUCTION, RELATED, SITE, STUDIO_LINE, inSentence, priceLine } from '@/lib/seo/facts'
+import { BUYERS, MARKETS, OFFERS, PRODUCTION, RELATED, RETAINER, SITE, STUDIO_LINE, inSentence, priceLine } from '@/lib/seo/facts'
 
 const PAGE = {
   path: '/ai-commercial-production',
@@ -638,7 +638,7 @@ export default function Page() {
           {priceLine('commercial')}. What moves the number: length and the number of distinct scenes; how exactly your
           product, a place or a character has to be reproduced; how many cutdowns, ratios, languages and hooks you need;
           and review rounds, which run longer when a legal, medical or MLR team signs off on claims. There is no crew,
-          set or location day in the quote, because nothing is filmed.
+          set or location day in the quote, because nothing is filmed. {RETAINER.line}
         </p>
         <p>
           For one public reference point, the filmmaker behind Kalshi&apos;s AI ad for the 2025 NBA Finals said it took

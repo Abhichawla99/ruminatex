@@ -5,7 +5,7 @@ import FilmCard from '@/components/FilmCard'
 import HeroReel from '@/components/HeroReel'
 import BriefLink from '@/components/BriefLink'
 import { Roll } from '@/components/Navigation'
-import { FOUNDER, MARKETS, OFFERS, PRICES, PRODUCTION, SITE, STUDIO_LINE, inSentence, priceLine } from '@/lib/seo/facts'
+import { DIRECTION, FOUNDER, MARKETS, OFFERS, PRICES, PRODUCTION, RETAINER, SITE, STUDIO_LINE, inSentence, priceLine } from '@/lib/seo/facts'
 import { faqLd } from '@/lib/seo/schema'
 
 export const metadata: Metadata = {
@@ -77,7 +77,7 @@ const offerList = OFFERS.map((o) => inSentence(o.name))
 const HOME_FAQS = [
   {
     q: 'What is Ruminate X?',
-    a: `${STUDIO_LINE} ${FOUNDER.name} founded it in ${SITE.foundingYear}.`,
+    a: `${STUDIO_LINE} The studio was founded in ${SITE.foundingYear}.`,
   },
   {
     q: 'What does Ruminate X make?',
@@ -94,6 +94,14 @@ const HOME_FAQS = [
   {
     q: 'How much does a Ruminate X film cost?',
     a: `${priceLine('brand-film')}. Send what the film is for, where it will run, the lengths you need and the date it has to be ready. Length, the number of scenes, how exactly your product has to be reproduced, the number of versions and the review rounds move the number.`,
+  },
+  {
+    q: 'Who directs Ruminate X films, and how many does the studio take on?',
+    a: DIRECTION.line,
+  },
+  {
+    q: 'Does Ruminate X offer retainers?',
+    a: `Yes. ${RETAINER.line} A single film is quoted on its own.`,
   },
   {
     q: 'Where is Ruminate X based, and who does it work with?',

@@ -238,7 +238,7 @@ export default function Page() {
           caption={`${KEEN.title}, by ${studio} (${kindOf(KEEN)}, not commissioned by Keen). A ${KEEN.durationSeconds}-second product commercial in which the shoe has to stay the same shoe in every shot.`}
         />
         <p>
-          {SHORT.title}, a {SHORT.durationSeconds}-second vertical film from the {studio} portfolio, puts the same kind
+          {SHORT.title}, a {SHORT.durationSeconds}-second vertical film from the {studio} portfolio (also spec work), puts the same kind
           of product in a 9:16 frame. It is on the <Link href="/work">work page</Link> with every other film, spec work
           and original films labeled as such. The full method for a product and its label is in{' '}
           <Link href="/guides/ai-commercial-product-accuracy">product and label accuracy in AI commercials</Link>.

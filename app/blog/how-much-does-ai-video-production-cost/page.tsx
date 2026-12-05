@@ -14,7 +14,7 @@ import {
   film,
   guideMetadata,
 } from '@/components/guide/Guide'
-import { MARKETS, PRICES, PRODUCTION, REFERENCE_PROJECT, SITE, priceLine } from '@/lib/seo/facts'
+import { MARKETS, PRICES, PRODUCTION, REFERENCE_PROJECT, RETAINER, SITE, priceLine } from '@/lib/seo/facts'
 
 const PAGE = {
   path: '/blog/how-much-does-ai-video-production-cost',
@@ -71,7 +71,7 @@ const FAQS = [
   },
   {
     q: 'How much does an AI video subscription cost?',
-    a: `Two different things go by that name. A self-serve AI video tool costs about USD 20 to 300 a month, and you write, generate and edit the videos yourself. An agency retainer or subscription buys finished work each month: AI studios that publish retainers start around USD 3,000 a month for four to eight assets, and creative subscriptions at large agencies start around USD 15,000 a month plus a software fee on an annual term (checked October 2026). ${studio} makes finished brand films and AI commercials. ${quote}.`,
+    a: `Two different things go by that name. A self-serve AI video tool costs about USD 20 to 300 a month, and you write, generate and edit the videos yourself. An agency retainer or subscription buys finished work each month: AI studios that publish retainers start around USD 3,000 a month for four to eight assets, and creative subscriptions at large agencies start around USD 15,000 a month plus a software fee on an annual term (checked October 2026). ${studio} makes finished brand films and AI commercials. ${quote}. ${RETAINER.line}`,
   },
   {
     q: 'How much should a 20 person SaaS company budget for AI video?',
@@ -307,7 +307,7 @@ export default function Page() {
           A single launch fits a per-video or campaign price. A monthly fee only pays off when you will use the volume
           every month, and the larger ones lock you in with annual terms or three to six month minimums. A brand film or
           a commercial that runs under your name is usually priced per project, because its length, scenes, product shots
-          and review rounds differ from the last one. {quote}, for exactly that reason.
+          and review rounds differ from the last one. {quote}, for exactly that reason. {RETAINER.line}
         </p>
         <h3>What an agency price does not tell you</h3>
         <p>

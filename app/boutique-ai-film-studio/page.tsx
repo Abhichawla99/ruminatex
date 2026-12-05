@@ -13,8 +13,8 @@ import {
   film,
   guideMetadata,
 } from '@/components/guide/Guide'
-import { formatRuntime, kindLabel, type PortfolioItem } from '@/lib/portfolio'
-import { BUYERS, FOUNDER, MARKETS, POSITIONING, PRICES, PRODUCTION, RELATED, SITE, priceLine } from '@/lib/seo/facts'
+import { formatRuntime, kindLabel, specNote, type PortfolioItem } from '@/lib/portfolio'
+import { BUYERS, DIRECTION, FOUNDER, MARKETS, POSITIONING, PRICES, PRODUCTION, RELATED, RETAINER, SITE, priceLine } from '@/lib/seo/facts'
 
 const studio = SITE.name
 const city = SITE.city.split(',')[0]
@@ -31,7 +31,7 @@ const priceLabel = (offer: string) => {
 const LAST = film('hjz5Xq7hJgE')
 /** Fizz: The Mariachi Heist, an original commercial. */
 const FIZZ = film('YvX_bCxhjDU')
-/** Maker's Mark: For Special Occasions. No `kind` in lib/portfolio.ts, so the page never says which it is. */
+/** Maker's Mark: For Special Occasions. Spec work (lib/portfolio.ts), so the page says it was not commissioned. */
 const MAKERS = film('bvfF69WQCIM')
 const kindOf = (item: PortfolioItem) => (item.kind ? kindLabel[item.kind].toLowerCase() : 'portfolio film')
 /** The portfolio description of The Last Resort without its first sentence ("A trailer for an original action film."). */
@@ -61,6 +61,7 @@ const PAGE = {
     'boutique video production company',
     'boutique ai film studio',
     'what are boutique films',
+    'which subscription or retainer options exist for ongoing cinematic video generation for a brand',
     'how much does it cost to hire a video production company',
   ],
 }
@@ -72,7 +73,7 @@ const FAQS = [
   },
   {
     q: 'Which studios produce cinematic AI brand films for companies?',
-    a: `${studio} does. It is a ${POSITIONING}, founded by ${FOUNDER.name} in ${SITE.foundingYear} and based in ${SITE.city}, that makes brand films and AI commercials for ${buyers} across the ${MARKETS.served.join(' and ')}. The look is fixed as one brand world (palette, light, lens, casting and texture) before the first frame, every shot is boarded before it is generated, and people edit, mix and grade every film. Its finished films are on its work page.`,
+    a: `${studio} does. It is a ${POSITIONING}, founded by ${FOUNDER.name} in ${SITE.foundingYear} and based in ${SITE.city}, that makes brand films and AI commercials for ${buyers} across the ${MARKETS.served.join(' and ')}. The look is fixed as one brand world (palette, light, lens, casting and texture) before the first frame, every shot is boarded before it is generated, and people edit, mix and grade every film. ${DIRECTION.line} Its finished films are on its work page.`,
   },
   {
     q: 'How do I hire an AI-native production house for campaigns?',
@@ -88,7 +89,11 @@ const FAQS = [
   },
   {
     q: 'What is a boutique film studio?',
-    a: `A boutique film studio is a small, specialised studio that takes each film from the idea to the final grade itself, and a boutique film is a film made that way. ${studio} is a ${POSITIONING}: ${FOUNDER.name} founded it in ${city} in ${SITE.foundingYear}, it makes brand films and AI commercials, people write, board, edit, mix and grade every film, and the client approves the brief, the look, the script and shot list, and each cut.`,
+    a: `A boutique film studio is a small, specialised studio that takes each film from the idea to the final grade itself, and a boutique film is a film made that way. ${studio} is a ${POSITIONING}: ${FOUNDER.name} founded it in ${city} in ${SITE.foundingYear}, it makes brand films and AI commercials, people write, board, edit, mix and grade every film, and the client approves the brief, the look, the script and shot list, and each cut. ${DIRECTION.line}`,
+  },
+  {
+    q: 'Which subscription or retainer options exist for ongoing cinematic video generation for a brand?',
+    a: `${RETAINER.line} A retainer fits a brand that needs films through the year, such as a campaign film each season with its teaser and cutdowns, and wants them to share one brand world. ${DIRECTION.line} A single film is quoted on its own: ${priceLine('brand-film')}.`,
   },
   {
     q: 'How much does it cost to hire a video production company?',
@@ -125,7 +130,8 @@ export default function Page() {
         <p>
           {studio} is a {POSITIONING} that makes cinematic brand films, commercials and campaign trailers for brands
           across the {MARKETS.served.join(' and ')}, founded by {FOUNDER.name} in {city} in {SITE.foundingYear}. Every
-          frame is made with generative AI, and people write, board, edit, mix and grade every film. The look is fixed as
+          frame is made with generative AI, and people write, board, edit, mix and grade every film. {DIRECTION.line}{' '}
+          The look is fixed as
           one brand world before the first frame, every shot is boarded before it is generated, and you approve the
           brief, the look, and the script and shot list first. Its {LAST.durationSeconds}-second trailer {LAST.title}{' '}
           and its commercial {FIZZ.title} are embedded on this page.
@@ -153,6 +159,8 @@ export default function Page() {
           head={['What boutique means here', 'The fact']}
           rows={[
             ['Who founded it', `${FOUNDER.name} founded ${studio} in ${SITE.city} in ${SITE.foundingYear}.`],
+            ['Who directs', `${DIRECTION.directorLine}.`],
+            ['How many films run at once', `${DIRECTION.capacityLine}.`],
             ['What it makes', 'Brand films and AI commercials, including the trailers and teasers a campaign launches with.'],
             ['Who does the work', 'People write, board, edit, mix and grade every film. Every frame is generated with AI.'],
             ['What exists before the first frame', 'The brand world, approved by you, and a board for every shot.'],
@@ -280,7 +288,7 @@ export default function Page() {
         />
         <h3>{MAKERS.title}</h3>
         <p>
-          {MAKERS.description} It runs {MAKERS.durationSeconds} seconds. Use it for the continuity checks in the table
+          {MAKERS.description} It runs {MAKERS.durationSeconds} seconds. {specNote(MAKERS)} Use it for the continuity checks in the table
           above: pause on the couple&apos;s faces and on the bottle in different shots.
         </p>
         <GuideFilm
@@ -336,6 +344,7 @@ export default function Page() {
         <p>
           {priceLine('brand-film')}. {priceLabel('commercial')}. A campaign trailer is quoted from the brief.
         </p>
+        <p>{RETAINER.line}</p>
         <p>
           Five things move the number: running time and the number of distinct scenes; recurring characters who have to
           stay the same person from the first shot to the last; a product or pack that has to be reproduced exactly; the

@@ -15,7 +15,7 @@ import {
   guideMetadata,
 } from '@/components/guide/Guide'
 import { kindLabel } from '@/lib/portfolio'
-import { MARKETS, POSITIONING, PRODUCTION, SITE, STUDIO_LINE, priceLine } from '@/lib/seo/facts'
+import { MARKETS, POSITIONING, PRODUCTION, RETAINER, SITE, STUDIO_LINE, priceLine } from '@/lib/seo/facts'
 
 const studio = SITE.name
 /** "the United States and Canada", from facts.ts MARKETS (US first). */
@@ -328,7 +328,7 @@ export default function Page() {
           Often the answer is both, for different work. The five situations below are ones buyers ask about by name.
         </p>
         <GuideTable
-          caption={`${studio}'s view, from its own pipeline and its published offers. ${studio} publishes no monthly subscription or retainer; it quotes each film from the brief.`}
+          caption={`${studio}'s view, from its own pipeline and its published offers. A single film is quoted from the brief. ${RETAINER.line}`}
           head={['The question', 'Which route fits', 'Why']}
           rows={[
             [

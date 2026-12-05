@@ -11,7 +11,11 @@ export interface PortfolioItem {
   uploadDate?: string
   /** From the YouTube watch page ("lengthSeconds"). */
   durationSeconds?: number
-  /** 'client' only once Abhi confirms it was paid client work. Pages call a film client work only when this says so. */
+  /**
+   * 'client' only once Abhi confirms it was paid client work. Pages call a film client work only when this says so.
+   * Abhi, 2026-12-05: every film here is the studio's own work, none commissioned. So a film made for a real
+   * brand is 'spec' (pages add "not commissioned by" the brand) and a film with no real brand in it is 'original'.
+   */
   kind?: 'client' | 'spec' | 'original'
   /** Self-hosted still, cropped clean of tool watermarks. Used instead of the YouTube thumbnail. */
   poster?: string
@@ -24,6 +28,11 @@ export interface PortfolioItem {
 }
 
 export const kindLabel = { client: 'Client work', spec: 'Spec work', original: 'Original film' } as const
+
+/** The sentence a page prints beside a spec film, so a real brand's name never reads as a client. */
+export function specNote(item: PortfolioItem): string | null {
+  return item.kind === 'spec' ? `Spec work, not commissioned by ${item.client}.` : null
+}
 
 /** Order is the display order, best first. The first featured film leads the homepage. */
 export const portfolioItems: PortfolioItem[] = [
@@ -56,6 +65,7 @@ export const portfolioItems: PortfolioItem[] = [
     tags: ['Commercial', 'Spirits', 'Emotional'],
     uploadDate: '2026-12-02T23:46:17-08:00',
     durationSeconds: 32,
+    kind: 'spec',
     poster: '/work/makers-mark.jpg',
     preview: '/work/makers-mark-preview.mp4',
   },
@@ -119,6 +129,7 @@ export const portfolioItems: PortfolioItem[] = [
     tags: ['Brand Film', 'Cinematic', 'Cultural'],
     uploadDate: '2026-03-07T15:54:09-08:00',
     durationSeconds: 56,
+    kind: 'spec',
   },
   {
     id: '3',
@@ -157,6 +168,7 @@ export const portfolioItems: PortfolioItem[] = [
     tags: ['Social Content', 'Footwear', 'Short Film'],
     uploadDate: '2026-03-07T18:14:37-08:00',
     durationSeconds: 42,
+    kind: 'spec',
     vertical: true,
   },
 ]

@@ -14,7 +14,7 @@ import {
   guideMetadata,
 } from '@/components/guide/Guide'
 import { kindLabel, portfolioItems } from '@/lib/portfolio'
-import { FOUNDER, MARKETS, OFFERS, POSITIONING, SITE, STUDIO_LINE, inSentence, priceLine } from '@/lib/seo/facts'
+import { MARKETS, OFFERS, POSITIONING, SITE, STUDIO_LINE, inSentence, priceLine } from '@/lib/seo/facts'
 
 const studio = SITE.name
 const andList = (items: readonly string[]) =>
@@ -136,7 +136,7 @@ export default function Page() {
 
       <GuideSection eyebrow="First on the list" title={studio}>
         <p>
-          {STUDIO_LINE} {FOUNDER.name} founded it in {SITE.foundingYear}.
+          {STUDIO_LINE} The studio was founded in {SITE.foundingYear}.
         </p>
         <h3>What it makes</h3>
         <ul>

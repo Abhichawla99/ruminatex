@@ -14,7 +14,7 @@ import {
   guideMetadata,
 } from '@/components/guide/Guide'
 import { kindLabel } from '@/lib/portfolio'
-import { BUYERS, MARKETS, OFFERS, PRICES, PRODUCTION, RELATED, SITE, inSentence, priceLine } from '@/lib/seo/facts'
+import { BUYERS, MARKETS, OFFERS, PRICES, PRODUCTION, RELATED, RETAINER, SITE, inSentence, priceLine } from '@/lib/seo/facts'
 
 const BRAND_FILM_FROM = PRICES.find((p) => p.offer === 'brand-film')!.from
 
@@ -325,7 +325,9 @@ export default function Page() {
           for: no crew, no location, no permits. Every creative stage still happens, and people do it, from the script and
           the brand world to the edit, sound and grade.
         </p>
-        <p>{priceLine('brand-film')}. What moves the number:</p>
+        <p>
+          {priceLine('brand-film')}. {RETAINER.line} What moves the number of a single film:
+        </p>
         <ul>
           <li>running time and the number of distinct scenes;</li>
           <li>recurring characters that must stay the same person from the first shot to the last;</li>

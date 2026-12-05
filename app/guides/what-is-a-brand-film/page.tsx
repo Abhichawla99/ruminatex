@@ -46,10 +46,10 @@ const quote = priceLine('brand-film')
 
 /** The Love of Trail Running: a Ruminate X original (lib/portfolio.ts). */
 const trail = film('LYA3Do3KEN0')
-/** Calgary Stampede 2026: no `kind` in lib/portfolio.ts, so the page describes it in the portfolio's words only. */
+/** Calgary Stampede 2026: spec work (lib/portfolio.ts), not commissioned by the Stampede. */
 const stampede = film('d-s9SxA4Klk')
 const stampedeLine = stampede.description.replace(/\.$/, '').replace(/^An /, 'an ')
-/** Maker's Mark: For Special Occasions: a commercial, no `kind` in lib/portfolio.ts. */
+/** Maker's Mark: For Special Occasions: a spec commercial (lib/portfolio.ts). */
 const makers = film('bvfF69WQCIM')
 
 const FAQS = [
@@ -200,7 +200,7 @@ export default function Page() {
           ]}
         />
         <p>
-          {makers.title}, below, is a commercial in the {studio} portfolio. It runs {makers.durationSeconds} seconds and
+          {makers.title}, below, is a spec commercial in the {studio} portfolio. It runs {makers.durationSeconds} seconds and
           has one product and one occasion. Set it beside {trail.title} above, which takes {trail.durationSeconds}{' '}
           seconds and is about a sport.
         </p>
@@ -267,7 +267,8 @@ export default function Page() {
           The films in the {studio} portfolio show the spread. {trail.title}, a {studio} original, runs{' '}
           {trail.durationSeconds} seconds. {stampede.title}, {stampedeLine}, runs {stampede.durationSeconds}. Its job is
           gratitude, which makes it a brand film at under a minute. {makers.title}, a commercial, runs{' '}
-          {makers.durationSeconds}. All three are on the <Link href="/work">work page</Link>.
+          {makers.durationSeconds}. Those two are spec work, not commissioned by the brands in them. All three are on
+          the <Link href="/work">work page</Link>.
         </p>
         <p>
           Length costs differently in a generated film. Generators make clips a few seconds long, so every extra 30

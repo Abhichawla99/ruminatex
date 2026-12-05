@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { FOUNDER, OFFERS, PRODUCTION, RELATED, SITE, STUDIO_LINE } from '@/lib/seo/facts'
+import { DIRECTION, FOUNDER, OFFERS, PRODUCTION, RELATED, RETAINER, SITE, STUDIO_LINE } from '@/lib/seo/facts'
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://www.ruminatex.com/about' },
@@ -120,7 +120,7 @@ export default function AboutPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema) }} />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
           <div>
-            <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">Founder</p>
+            <p className="text-[#ebff00] text-xs uppercase tracking-[0.3em] mb-4">{FOUNDER.jobTitle}</p>
             <h2 style={{ ...displayStyle, fontSize: 'clamp(40px, 6vw, 75px)' }} className="text-white leading-none">
               {FOUNDER.name}
             </h2>
@@ -129,6 +129,9 @@ export default function AboutPage() {
             <p>
               {FOUNDER.name} founded {SITE.name} in {SITE.city} in {SITE.foundingYear}, and writes the studio&apos;s guides on
               how AI brand films and commercials get made. {PRODUCTION.summary}
+            </p>
+            <p>
+              {DIRECTION.line} {RETAINER.line}
             </p>
             <p>
               The same creative group runs{' '}
